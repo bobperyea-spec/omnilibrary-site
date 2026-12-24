@@ -15,6 +15,8 @@ function size() {
   // the doorway is a real hole in the wall, so the hall shows through
   const l = x + gw * .165, r = x + gw * .84, t = y + gh * .28, b = y + gh * .99;
   wall.style.clipPath = `polygon(0 0,100% 0,100% 100%,0 100%,0 0,${l}px ${t}px,${l}px ${b}px,${r}px ${b}px,${r}px ${t}px,${l}px ${t}px)`;
+  // the bronze pieces hang in the middle of whatever wall shows on each side
+  gate.querySelectorAll('.gate-bronze').forEach(i => { const sign = i.classList.contains('sign'), bw = Math.min(x * (sign ? 1.06 : .86), gh * (sign ? .62 : .46)); i.style.cssText = x < 150 ? '' : `display:block;width:${bw}px;top:${h * .47}px;left:${sign ? x * .5 : w - x * .5}px`; });
   stage.style.transformOrigin = `50% ${(t + Math.min(b, h)) / 2}px`;
   gate.style.setProperty('--walk', Math.max(w / (r - l), h / (Math.min(b, h) - t)) * 1.35);
 }

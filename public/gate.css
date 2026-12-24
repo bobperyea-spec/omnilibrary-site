@@ -13,6 +13,8 @@
 .gate-fire{position:absolute;top:27%;width:26%;height:20%;border-radius:50%;background:radial-gradient(#ffb04a66,#ff8a1f22 45%,transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:fire 2.7s ease-in-out infinite alternate}
 .gate-fire.left{left:-9%}.gate-fire.right{right:-9%;animation-duration:3.3s;animation-delay:-1.4s}
 @keyframes fire{0%{opacity:.45}22%{opacity:.8}41%{opacity:.55}63%{opacity:1}80%{opacity:.65}100%{opacity:.9}}
+/* The bronze sign and globe on the walls. gate.js sizes them to the wall that shows, and hides them on narrow screens. */
+.gate-bronze{position:absolute;display:none;transform:translate(-50%,-50%);height:auto;user-select:none;-webkit-user-drag:none}
 #gateOpen{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,3vh);min-height:56px;padding:10px 30px;white-space:nowrap;border-radius:4px;border:2px solid #f0d391;background:#caa65e;color:#22160b;font:22px/1.2 Georgia,"Palatino Linotype",serif;cursor:pointer;box-shadow:0 6px 26px #000c;transition:opacity .3s}
 #gateOpen:hover{background:#e0bd74}
 #gate.opening #gateOpen{opacity:0;pointer-events:none}
