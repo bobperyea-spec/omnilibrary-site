@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Omni Library</title>
+<link rel="stylesheet" href="library.css?v=28">
+<link rel="stylesheet" href="hall.css?v=28">
+<link rel="stylesheet" href="gate.css?v=28">
+</head>
+<body>
+<div id="gate" hidden>
+  <div class="gate-stage"><div class="gate-wall"></div><div class="gate-body"><img class="gate-leaf left" src="gate/door-left.webp?v=28" alt=""><img class="gate-leaf right" src="gate/door-right.webp?v=28" alt=""><img class="gate-side left" src="gate/wall-left.webp?v=28" alt=""><img class="gate-side right" src="gate/wall-right.webp?v=28" alt=""><img class="gate-frame" src="gate/gate-frame.webp?v=28" alt=""><i class="gate-fire left"></i><i class="gate-fire right"></i></div></div>
+  <button type="button" id="gateOpen">Open the doors</button>
+</div>
+<section id="hall" aria-label="Front hall">
+  <div class="hall-view">
+    <header class="hall-top"><h1 tabindex="-1">Omni Library</h1><p>Step into a room, or ask at the desk.</p></header>
+    <form class="hall-desk" role="search">
+      <label for="hallBox">What are you looking for?</label>
+      <span><input id="hallBox" type="search" enterkeyhint="search" autocomplete="off" placeholder="Try haunted houses"><button type="submit">Search</button></span>
+    </form>
+    <div class="hall-scene"></div>
+    <div class="hall-scene2"></div>
+    <nav class="hall-links" aria-label="More ways to browse">
+      <button type="button" data-hall="shelves" hidden>Back to the shelves</button>
+      <button type="button" data-hall="front" hidden>Front hall</button>
+      <button type="button" data-hall="new">New books</button>
+      <button type="button" data-hall="free">Free books</button>
+      <button type="button" data-hall="map">Map</button>
+      <button type="button" data-hall="list">List of every shelf</button>
+      <button type="button" data-hall="stack">My stack</button>
+      <button type="button" data-hall="surprise">Surprise me</button>
+    </nav>
+  </div>
+  <div class="hall-map" hidden></div>
+  <div class="hall-room" hidden></div>
+  <footer class="hall-credits" style="padding:18px 20px 22px;background:#1d0f06;color:#e8d9b8;font:16px/1.5 Georgia,serif;text-align:center"><div style="max-width:860px;margin:0 auto">
+  <p style="margin:0 0 8px"><strong>A big thank you to</strong> <a href="https://openlibrary.org/" rel="noopener" target="_blank" style="color:inherit">Open Library</a> and the <a href="https://archive.org/" rel="noopener" target="_blank" style="color:inherit">Internet Archive</a>, which runs it, for book covers and catalog details; <a href="https://books.google.com/" rel="noopener" target="_blank" style="color:inherit">Google Books</a> for the previews; and <a href="https://www.gutenberg.org/" rel="noopener" target="_blank" style="color:inherit">Project Gutenberg</a> for the free books.</p>
+  <p style="margin:0">Some sound effects via <a href="https://pixabay.com/" rel="noopener" target="_blank" style="color:inherit">Pixabay</a>. The front door picture was made with ChatGPT, inspired by Auguste Rodin's <em>The Gates of Hell</em>. The back cover descriptions were written for this library.</p>
+  </div></footer>
+</section>
+<a class="skip" href="#case">Skip to the shelves</a>
+<header class="top">
+  <h1>Omni Library</h1>
+  <p class="lede">Wander the shelves. Tap a spine to pull a book out.</p>
+</header>
+
+<nav class="bar" aria-label="Library tools">
+  <div class="sections" role="group" aria-label="Find your way">
+    <button type="button" id="hallBtn">Front hall</button>
+    <button type="button" id="mapBtn" aria-haspopup="dialog">Map</button>
+    <button type="button" id="searchBtn" aria-haspopup="dialog">Search</button>
+    <span class="room-now" id="roomNow" aria-live="polite"></span>
+    <span class="room-shelves" id="roomShelves" role="group" aria-label="Shelves in this room"></span>
+  </div>
+  <div class="tools">
+    <button type="button" id="surprise">Surprise me</button>
+    <button type="button" id="stackBtn" aria-haspopup="dialog">My stack <span class="count" id="stackCount">0</span></button>
+    <button type="button" id="bigText" aria-pressed="false">Larger text</button>
+    <button type="button" id="sound" aria-pressed="false">Sound off</button>
+  </div>
+</nav>
+
+<p class="sr-only" id="howto">Each shelf is one stop for the Tab key. Use the left and right arrow keys to move along a shelf, Home and End to jump to its ends, and Enter to pull a book out.</p>
+
+<main id="case" class="bookcase" tabindex="-1" aria-describedby="howto"></main>
+
+<footer class="foot">
+  <p style="margin:0 0 8px"><strong>A big thank you to</strong> <a href="https://openlibrary.org/" rel="noopener" target="_blank" style="color:inherit">Open Library</a> and the <a href="https://archive.org/" rel="noopener" target="_blank" style="color:inherit">Internet Archive</a>, which runs it, for book covers and catalog details; <a href="https://books.google.com/" rel="noopener" target="_blank" style="color:inherit">Google Books</a> for the previews; and <a href="https://www.gutenberg.org/" rel="noopener" target="_blank" style="color:inherit">Project Gutenberg</a> for the free books.</p>
+  <p style="margin:0">Some sound effects via <a href="https://pixabay.com/" rel="noopener" target="_blank" style="color:inherit">Pixabay</a>. The front door picture was made with ChatGPT, inspired by Auguste Rodin's <em>The Gates of Hell</em>. The back cover descriptions were written for this library.</p>
+</footer>
+
+<dialog id="bookView" aria-labelledby="bvTitle">
+  <div class="bv-stage" aria-hidden="true"></div>
+  <section class="bv-info">
+    <h2 id="bvTitle"></h2>
+    <p class="bv-sub"></p>
+    <p class="bv-author"></p>
+    <dl class="bv-facts"></dl>
+    <div class="bv-acts">
+      <button type="button" class="btn" data-act="turn">Turn it over</button>
+      <button type="button" class="btn" data-act="peek">Look inside</button>
+      <button type="button" class="btn" data-act="stack" aria-pressed="false">Set it aside</button>
+      <a class="btn free-btn" data-act="free" rel="noopener" hidden>Read it free</a>
+      <div class="borrow" role="group" aria-labelledby="borrowLbl"><p id="borrowLbl">Buy it, or borrow it with a library card</p>
+        <a class="btn main" data-act="buy" rel="noopener">Amazon Kindle</a>
+        <a class="btn" data-act="libby" rel="noopener">Libby</a>
+        <a class="btn" data-act="hoopla" rel="noopener">Hoopla</a></div>
+      <a class="btn half" data-act="print" rel="noopener">Amazon print copy</a>
+      <button type="button" class="btn back half" data-act="close">Put it back</button>
+    </div>
+    <p class="bv-free" hidden></p>
+    <p class="bv-note" role="status" aria-live="polite"></p>
+  </section>
+  <section class="bv-peek" hidden aria-label="Look inside"></section>
+</dialog>
+
+<dialog id="mapView" aria-labelledby="mapTitle">
+  <div class="mv-head"><h2 id="mapTitle">Map of the library</h2><button type="button" class="btn back mv-close" data-close>Close</button></div>
+  <form class="mv-call" role="search" autocomplete="off">
+    <label for="callBox">Go to a call number</label>
+    <span class="mv-call-row"><input id="callBox" inputmode="decimal" placeholder="For example 133.1"><button type="submit" class="btn main">Go</button></span>
+    <span class="mv-call-note" role="status"></span>
+  </form>
+  <div class="mv-body">
+    <div class="mv-plan"></div>
+    <nav class="mv-list" aria-label="Rooms and shelves"></nav>
+  </div>
+</dialog>
+
+<dialog id="searchView" aria-labelledby="srTitle">
+  <div class="mv-head"><h2 id="srTitle">Search the library</h2><button type="button" class="btn back mv-close" data-close>Close</button></div>
+  <form class="sr-form" role="search" autocomplete="off">
+    <label for="srBox">What are you looking for?</label>
+    <input id="srBox" type="search" enterkeyhint="search" placeholder="A topic, a title, an author or a call number">
+  </form>
+  <div class="sr-results" aria-live="polite"></div>
+</dialog>
+
+<dialog id="stackView" aria-labelledby="stTitle">
+  <h2 id="stTitle">My stack</h2>
+  <p class="st-empty">Nothing set aside yet. Pull a book out and choose "Set it aside".</p>
+  <ul class="st-list"></ul>
+  <p class="st-note"></p>
+  <button type="button" class="btn back" id="stackClose">Close</button>
+</dialog>
+
+<script src="moved.js?v=1"></script>
+<script src="search.js?v=28"></script>
+<script src="hall.js?v=29"></script>
+<script src="gate.js?v=28"></script>
+<script src="sounds.js?v=4"></script>
+<script src="library.js?v=29"></script>
+</body>
+</html>

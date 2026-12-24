@@ -1,0 +1,7058 @@
+{
+ "version": 3,
+ "built": "2026-12-24",
+ "total": 17689,
+ "fiction": 9822,
+ "rooms": [
+  {
+   "id": "000",
+   "name": "Knowledge and Mysteries",
+   "touch": "globe",
+   "description": "General knowledge, curiosities and the great unsolved mysteries."
+  },
+  {
+   "id": "100",
+   "name": "Mind and Spirit",
+   "touch": "candles",
+   "description": "Thinking, the mind, and the strange and supernatural."
+  },
+  {
+   "id": "200",
+   "name": "Religion",
+   "touch": "window",
+   "description": "Faiths of the world, their stories and their history."
+  },
+  {
+   "id": "300",
+   "name": "Society",
+   "touch": "table",
+   "description": "People, communities, money and politics."
+  },
+  {
+   "id": "400",
+   "name": "Language",
+   "touch": "desk",
+   "description": "Words, grammar and the languages of the world."
+  },
+  {
+   "id": "500",
+   "name": "Science and Nature",
+   "touch": "telescope",
+   "description": "Stars, animals, plants and how the natural world works."
+  },
+  {
+   "id": "600",
+   "name": "Health, Home and Cooking",
+   "touch": "stove",
+   "description": "Cooking, gardening, health, pets and the home."
+  },
+  {
+   "id": "700",
+   "name": "Arts and Fun",
+   "touch": "easel",
+   "description": "Crafts, music, movies, sports and games."
+  },
+  {
+   "id": "800",
+   "name": "Stories and Poems",
+   "touch": "armchair",
+   "description": "Poetry, plays and great writing."
+  },
+  {
+   "id": "900",
+   "name": "Travel and History",
+   "touch": "wallmap",
+   "description": "Places to go and the story of how we got here."
+  },
+  {
+   "id": "F",
+   "name": "Fiction",
+   "touch": "armchair",
+   "description": "Novels and stories, shelved by kind and by author."
+  },
+  {
+   "id": "FA",
+   "name": "Fiction A to Z",
+   "touch": "armchair",
+   "description": "Every fiction book again, in order by the author's last name."
+  }
+ ],
+ "sections": [
+  {
+   "id": "001.9",
+   "label": "Mysteries, UFOs and Bigfoot",
+   "room": "000",
+   "range": "001.9",
+   "ranges": [
+    [
+     "001.9",
+     "001.9"
+    ]
+   ],
+   "about": "Unsolved puzzles, flying saucers, lake monsters and famous hoaxes, from believers and doubters alike.",
+   "words": "ufo|ufos|flying saucers|aliens|bigfoot|sasquatch|yeti|loch ness|loch ness monster|cryptids|sea monsters|atlantis|bermuda triangle|hoax|hoaxes|ancient astronauts|mothman|roswell|area 51|crop circles",
+   "nook": "",
+   "door": "133.1",
+   "door_sign": "To the Candlelit Alcove: ghosts and spirits",
+   "count": 56
+  },
+  {
+   "id": "002",
+   "label": "Books and Libraries",
+   "room": "000",
+   "range": "002, 010 to 028",
+   "ranges": [
+    [
+     "002",
+     "002"
+    ],
+    [
+     "010",
+     "028"
+    ]
+   ],
+   "about": "Books about books, reading, libraries and the people who love them.",
+   "words": "books about books|reading|libraries|librarians|book lovers|bookstores",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 57
+  },
+  {
+   "id": "004",
+   "label": "Computers and AI",
+   "room": "000",
+   "range": "004 to 006, 003",
+   "ranges": [
+    [
+     "004",
+     "006"
+    ],
+    [
+     "003",
+     "003"
+    ]
+   ],
+   "about": "How computers, the internet and artificial intelligence work, and where they came from.",
+   "words": "computers|computer|internet|artificial intelligence|ai|programming|coding|software|hackers|online privacy|cybersecurity|technology",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 63
+  },
+  {
+   "id": "030",
+   "label": "Facts, Trivia and the News",
+   "room": "000",
+   "range": "029 to 099",
+   "ranges": [
+    [
+     "029",
+     "099"
+    ]
+   ],
+   "about": "Odd facts, trivia, encyclopedias and the story of newspapers and reporters.",
+   "words": "facts|trivia|encyclopedia|encyclopedias|almanac|fun facts|journalism|newspapers|reporters|news|general knowledge",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 55
+  },
+  {
+   "id": "100",
+   "label": "Great Thinkers",
+   "room": "100",
+   "range": "100 and more",
+   "ranges": [
+    [
+     "100",
+     "129"
+    ],
+    [
+     "140",
+     "149"
+    ],
+    [
+     "160",
+     "199"
+    ]
+   ],
+   "about": "Philosophers old and new on how to live, what is true and what matters.",
+   "words": "philosophy|philosophers|ethics|plato|socrates|aristotle|stoicism|stoics|meaning of life|wisdom",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 120
+  },
+  {
+   "id": "130",
+   "label": "The Unexplained",
+   "room": "100",
+   "range": "130 to 131",
+   "ranges": [
+    [
+     "130",
+     "131"
+    ]
+   ],
+   "about": "Big books on the strange and unexplained, and the history of people who studied it.",
+   "words": "paranormal|supernatural|unexplained|occult|history of the occult",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 25
+  },
+  {
+   "id": "133.1",
+   "label": "Ghosts and Haunted Places",
+   "room": "100",
+   "range": "133.1",
+   "ranges": [
+    [
+     "133.1",
+     "133.1"
+    ]
+   ],
+   "about": "True ghost stories, haunted houses and the people who hunt for spirits.",
+   "words": "ghost|ghosts|haunted|haunting|haunted houses|poltergeist|apparitions|ghost hunting|spooky|spooky stories",
+   "nook": "Candlelit Alcove",
+   "door": "001.9",
+   "door_sign": "To Mysteries, UFOs and Bigfoot",
+   "count": 62
+  },
+  {
+   "id": "133.3",
+   "label": "Tarot and Fortune Telling",
+   "room": "100",
+   "range": "133.3",
+   "ranges": [
+    [
+     "133.3",
+     "133.3"
+    ]
+   ],
+   "about": "Tarot cards, runes, the I Ching and other ways people try to read what lies ahead.",
+   "words": "tarot|tarot cards|fortune telling|divination|runes|i ching|numerology|oracle|nostradamus|crystal ball",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 39
+  },
+  {
+   "id": "133.4",
+   "label": "Magic, Witches and Demons",
+   "room": "100",
+   "range": "133.4",
+   "ranges": [
+    [
+     "133.4",
+     "133.4"
+    ]
+   ],
+   "about": "The history of witchcraft and the witch trials, magic, spells and tales of demons.",
+   "words": "witch|witches|witchcraft|wicca|magic|spells|demons|devil|demonic possession|possession|possessed|exorcism|salem|salem witch trials|witch trials|grimoire",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 57
+  },
+  {
+   "id": "133.5",
+   "label": "Astrology",
+   "room": "100",
+   "range": "133.5",
+   "ranges": [
+    [
+     "133.5",
+     "133.5"
+    ]
+   ],
+   "about": "Star signs, birth charts and the long history of reading the sky.",
+   "words": "astrology|horoscope|horoscopes|zodiac|star signs|birth chart|sun signs",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 42
+  },
+  {
+   "id": "133.6",
+   "label": "Palms and Dreams",
+   "room": "100",
+   "range": "133.6, 135",
+   "ranges": [
+    [
+     "133.6",
+     "133.6"
+    ],
+    [
+     "135",
+     "135"
+    ]
+   ],
+   "about": "Reading the lines of the hand and making sense of dreams.",
+   "words": "palm reading|palmistry|palms|dreams|dream meanings|dream interpretation|nightmares",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 28
+  },
+  {
+   "id": "133.8",
+   "label": "Psychic Powers",
+   "room": "100",
+   "range": "133.8",
+   "ranges": [
+    [
+     "133.8",
+     "133.8"
+    ]
+   ],
+   "about": "ESP, telepathy, psychics and the scientists who tested them.",
+   "words": "psychic|psychics|esp|mind reading|telepathy|clairvoyance|intuition|remote viewing|auras",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 33
+  },
+  {
+   "id": "133.9",
+   "label": "Spirits and the Afterlife",
+   "room": "100",
+   "range": "133.9",
+   "ranges": [
+    [
+     "133.9",
+     "133.9"
+    ]
+   ],
+   "about": "Mediums, near death experiences, reincarnation and what may come after.",
+   "words": "afterlife|life after death|mediums|seances|spiritualism|near death experience|near death experiences|reincarnation|past lives|spirits|ouija|ouija board|astral projection|out of body experience|angels and spirits",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 57
+  },
+  {
+   "id": "150",
+   "label": "How the Mind Works",
+   "room": "100",
+   "range": "150 to 155.8, 156 to 157",
+   "ranges": [
+    [
+     "150",
+     "155.8"
+    ],
+    [
+     "156",
+     "157"
+    ]
+   ],
+   "about": "Psychology for everyday readers: memory, emotions, personality and the brain.",
+   "words": "psychology|the mind|memory|emotions|personality|how the brain works",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 127
+  },
+  {
+   "id": "155.9",
+   "label": "Grief, Stress and Growing Older",
+   "room": "100",
+   "range": "155.9",
+   "ranges": [
+    [
+     "155.9",
+     "155.9"
+    ]
+   ],
+   "about": "Gentle books on loss and grief, handling stress, and growing older with grace.",
+   "words": "grief|grieving|loss|bereavement|mourning|stress|coping|resilience|aging|growing older|getting older|old age",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 47
+  },
+  {
+   "id": "158",
+   "label": "Everyday Wisdom",
+   "room": "100",
+   "range": "158",
+   "ranges": [
+    [
+     "158",
+     "158"
+    ]
+   ],
+   "about": "Practical help for happiness, habits, stress and getting along.",
+   "words": "self help|happiness|habits|stress|motivation|success|everyday wisdom",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 81
+  },
+  {
+   "id": "220",
+   "label": "The Bible",
+   "room": "200",
+   "range": "220 to 229",
+   "ranges": [
+    [
+     "220",
+     "229"
+    ]
+   ],
+   "about": "Reading, studying and understanding the Bible.",
+   "words": "bible|scripture|old testament|new testament|bible study|gospels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 65
+  },
+  {
+   "id": "230",
+   "label": "Christian Life and History",
+   "room": "200",
+   "range": "230 to 289",
+   "ranges": [
+    [
+     "230",
+     "289"
+    ]
+   ],
+   "about": "Christian faith, prayer, the saints and the story of the churches.",
+   "words": "christianity|christian life|prayer|church history|saints|catholic|protestant",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 175
+  },
+  {
+   "id": "290",
+   "label": "Faiths of the World",
+   "room": "200",
+   "range": "290 to 299, 200 to 219",
+   "ranges": [
+    [
+     "290",
+     "299"
+    ],
+    [
+     "200",
+     "219"
+    ]
+   ],
+   "about": "The faiths of the world, their sacred stories and their history.",
+   "words": "world religions|islam|judaism|buddhism|hinduism|mythology|faiths",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 182
+  },
+  {
+   "id": "302",
+   "label": "Social Interaction",
+   "room": "300",
+   "range": "302",
+   "ranges": [
+    [
+     "302",
+     "302"
+    ]
+   ],
+   "about": "How people talk, connect, persuade and get along.",
+   "words": "communication|conversation|friendship|friends|influence|persuasion|relationships|social media",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 49
+  },
+  {
+   "id": "303",
+   "label": "Social Change and Activism",
+   "room": "300",
+   "range": "303",
+   "ranges": [
+    [
+     "303",
+     "303"
+    ]
+   ],
+   "about": "How societies change, and the people who push them.",
+   "words": "social change|activism|protest|protests|social movements|technology and society",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 44
+  },
+  {
+   "id": "305",
+   "label": "Groups of People",
+   "room": "300",
+   "range": "305",
+   "ranges": [
+    [
+     "305",
+     "305"
+    ]
+   ],
+   "about": "Generations, classes, races and the groups that shape who we are.",
+   "words": "generations|social class|race|ethnicity|identity",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67
+  },
+  {
+   "id": "306",
+   "label": "Culture and Institutions",
+   "room": "300",
+   "range": "306",
+   "ranges": [
+    [
+     "306",
+     "306"
+    ]
+   ],
+   "about": "Culture, money, marriage, family and the habits that hold a society together.",
+   "words": "culture|family life|marriage|customs|institutions",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 76
+  },
+  {
+   "id": "307",
+   "label": "Communities",
+   "room": "300",
+   "range": "307 and more",
+   "ranges": [
+    [
+     "307",
+     "307"
+    ],
+    [
+     "361",
+     "361"
+    ],
+    [
+     "300",
+     "301"
+    ],
+    [
+     "304",
+     "304.1"
+    ],
+    [
+     "304.3",
+     "304.9"
+    ]
+   ],
+   "about": "Towns, cities and neighborhoods, and what makes them work.",
+   "words": "community|communities|cities|towns|neighborhoods|urban life|rural life",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 43
+  },
+  {
+   "id": "320",
+   "label": "Politics",
+   "room": "300",
+   "range": "320, 321 to 329",
+   "ranges": [
+    [
+     "320",
+     "320"
+    ],
+    [
+     "321",
+     "329"
+    ]
+   ],
+   "about": "Government, political ideas and the people who argue about them.",
+   "words": "politics|political|government|democracy|policy|ideology",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 120
+  },
+  {
+   "id": "332",
+   "label": "Money and Investing",
+   "room": "300",
+   "range": "330 to 332, 338.5",
+   "ranges": [
+    [
+     "330",
+     "332"
+    ],
+    [
+     "338.5",
+     "338.5"
+    ]
+   ],
+   "about": "Saving, investing, getting out of debt, and the history of banks and money.",
+   "words": "investing|investments|personal finance|saving money|budget|budgeting|get out of debt|debt|stocks|stock market|retirement|retirement planning|mutual funds|index funds|banks|banking|financial planning|money management|wall street|economics",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 95
+  },
+  {
+   "id": "338",
+   "label": "Companies and Industry",
+   "room": "300",
+   "range": "338 and more",
+   "ranges": [
+    [
+     "333",
+     "333.6"
+    ],
+    [
+     "338",
+     "338.0"
+    ],
+    [
+     "338.2",
+     "338.4"
+    ],
+    [
+     "338.6",
+     "339"
+    ],
+    [
+     "380",
+     "384.7"
+    ],
+    [
+     "384.9",
+     "384.9"
+    ]
+   ],
+   "about": "How famous companies rose and fell, and how the things we buy get made.",
+   "words": "companies|business history|industry|corporations|factories|manufacturing|startups|silicon valley|technology companies|economy|economics of business",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67
+  },
+  {
+   "id": "333.7",
+   "label": "Caring for the Earth",
+   "room": "500",
+   "range": "333.7 and more",
+   "ranges": [
+    [
+     "333.7",
+     "333.9"
+    ],
+    [
+     "304.2",
+     "304.2"
+    ],
+    [
+     "363.7",
+     "363.7"
+    ]
+   ],
+   "about": "Climate, oceans, wild places and the people looking after them.",
+   "words": "environment|climate|climate change|global warming|conservation|pollution|oceans|nature conservation|recycling|sustainability|fishing industry",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 56
+  },
+  {
+   "id": "340",
+   "label": "Law and the Military",
+   "room": "300",
+   "range": "340 to 349, 355 to 359",
+   "ranges": [
+    [
+     "340",
+     "349"
+    ],
+    [
+     "355",
+     "359"
+    ]
+   ],
+   "about": "How law and courts work, famous cases, everyday legal help, and military history.",
+   "words": "law|legal|courts|supreme court|trials|lawyers|wills|legal help|military|army|navy|soldiers|war|armed forces|military history",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 71
+  },
+  {
+   "id": "362.5",
+   "label": "Justice and Social Problems",
+   "room": "300",
+   "range": "362.5 and more",
+   "ranges": [
+    [
+     "350",
+     "354"
+    ],
+    [
+     "360",
+     "360"
+    ],
+    [
+     "362.5",
+     "363.0"
+    ],
+    [
+     "363.2",
+     "363.6"
+    ],
+    [
+     "363.8",
+     "364.0"
+    ],
+    [
+     "364.2",
+     "369"
+    ]
+   ],
+   "about": "Courts, prisons, poverty and policing, and people trying to put things right.",
+   "words": "justice|prison|prisons|poverty|police|foster care|adoption system|homelessness|criminal justice|courts|wrongful conviction|social problems|disasters",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 61
+  },
+  {
+   "id": "362.1",
+   "label": "Caregiving and Living with Illness",
+   "room": "300",
+   "range": "362.1 to 362.4, 362 to 362.0",
+   "ranges": [
+    [
+     "362.1",
+     "362.4"
+    ],
+    [
+     "362",
+     "362.0"
+    ]
+   ],
+   "about": "For caregivers and for people living with illness or disability: practical help, hard-won wisdom and true stories.",
+   "words": "caregiving|caregiver|caring for parents|dementia care|hospice|end of life|disability|disabilities|living with illness|health care system|nursing homes",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 65
+  },
+  {
+   "id": "610",
+   "label": "Doctors and Medicine",
+   "room": "600",
+   "range": "610 and more",
+   "ranges": [
+    [
+     "363.1",
+     "363.1"
+    ],
+    [
+     "610",
+     "610"
+    ],
+    [
+     "614",
+     "615"
+    ],
+    [
+     "617",
+     "618.91"
+    ]
+   ],
+   "about": "Doctors, patients, surgery and the long story of medicine.",
+   "words": "medicine|doctors|doctor|nurses|nursing|surgery|surgeons|hospitals|disease|diseases|epidemics|medical history",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 71
+  },
+  {
+   "id": "364.1",
+   "label": "True Crime",
+   "room": "300",
+   "range": "364.1",
+   "ranges": [
+    [
+     "364.1",
+     "364.1"
+    ]
+   ],
+   "about": "Real crimes, the people who solved them and the trials that followed.",
+   "words": "true crime|murder cases|serial killers|detectives|heists|mafia|cold cases",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 104
+  },
+  {
+   "id": "370",
+   "label": "Schools and Learning",
+   "room": "300",
+   "range": "370 to 379",
+   "ranges": [
+    [
+     "370",
+     "379"
+    ]
+   ],
+   "about": "How children learn, how schools work and the teachers who make a difference.",
+   "words": "schools|school|education|teaching|teachers|teacher|learning|classroom|homework|montessori|reading aloud|students",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 61
+  },
+  {
+   "id": "385",
+   "label": "Trains, Ships and Roads",
+   "room": "300",
+   "range": "385 to 388",
+   "ranges": [
+    [
+     "385",
+     "388"
+    ]
+   ],
+   "about": "Railroads, ships, canals and highways, and the people who built and rode them.",
+   "words": "trains|railroads|railroad|ships|shipping|boats|canals|roads|highways|route 66|transportation|transit",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 52
+  },
+  {
+   "id": "390",
+   "label": "Customs, Holidays and Manners",
+   "room": "300",
+   "range": "390 to 395",
+   "ranges": [
+    [
+     "390",
+     "395"
+    ]
+   ],
+   "about": "How people celebrate, dress, eat and get along, here and around the world.",
+   "words": "customs|traditions|holidays|christmas|halloween|celebrations|etiquette|manners|weddings|fashion history|clothing history|food history",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 66
+  },
+  {
+   "id": "398",
+   "label": "Folklore, Fairy Tales and Monsters",
+   "room": "300",
+   "range": "398",
+   "ranges": [
+    [
+     "398",
+     "398"
+    ]
+   ],
+   "about": "Folk tales, fairy tales, legends and the monsters of old stories.",
+   "words": "folklore|fairy tales|folk tales|legends|myths|monsters|vampires|werewolves|dragons",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 85
+  },
+  {
+   "id": "420",
+   "label": "Words and English",
+   "room": "400",
+   "range": "420 and more",
+   "ranges": [
+    [
+     "420",
+     "428"
+    ],
+    [
+     "400",
+     "419"
+    ],
+    [
+     "429",
+     "499"
+    ]
+   ],
+   "about": "The English language, where words come from and how to use them well.",
+   "words": "words|english language|grammar|vocabulary|word origins|dictionary|punctuation",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 97
+  },
+  {
+   "id": "500",
+   "label": "Science for Everyone",
+   "room": "500",
+   "range": "500 to 507, 509",
+   "ranges": [
+    [
+     "500",
+     "507"
+    ],
+    [
+     "509",
+     "509"
+    ]
+   ],
+   "about": "Big ideas, great discoveries and curious questions from every corner of science.",
+   "words": "science|popular science|scientists|discoveries|history of science|experiments|general science",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 54
+  },
+  {
+   "id": "510",
+   "label": "Numbers and Puzzles",
+   "room": "500",
+   "range": "510 to 519",
+   "ranges": [
+    [
+     "510",
+     "519"
+    ]
+   ],
+   "about": "Math for curious minds, from numbers and patterns to puzzles and probability.",
+   "words": "math|mathematics|numbers|puzzles|probability|geometry",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 77
+  },
+  {
+   "id": "520",
+   "label": "Stars and Space",
+   "room": "500",
+   "range": "520 to 529",
+   "ranges": [
+    [
+     "520",
+     "529"
+    ]
+   ],
+   "about": "Astronomy, the planets, the stars and exploring space.",
+   "words": "astronomy|stars|space|planets|universe|telescopes|moon|galaxies|space exploration",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 112
+  },
+  {
+   "id": "530",
+   "label": "Physics and Time",
+   "room": "500",
+   "range": "530 to 539",
+   "ranges": [
+    [
+     "530",
+     "539"
+    ]
+   ],
+   "about": "Time, light, energy and the strange rules of the very small, explained in plain words.",
+   "words": "physics|quantum|quantum physics|relativity|einstein|time|gravity|black holes|energy|particles|atoms",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 83
+  },
+  {
+   "id": "540",
+   "label": "Chemistry and the Elements",
+   "room": "500",
+   "range": "540 to 549",
+   "ranges": [
+    [
+     "540",
+     "549"
+    ]
+   ],
+   "about": "The elements, how things react and the people who worked it out.",
+   "words": "chemistry|chemicals|elements|periodic table|molecules|radium|poisons",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 51
+  },
+  {
+   "id": "551",
+   "label": "Weather, Earth and Dinosaurs",
+   "room": "500",
+   "range": "551 to 569",
+   "ranges": [
+    [
+     "551",
+     "569"
+    ]
+   ],
+   "about": "Weather, volcanoes, rocks, oceans and the creatures that came before us.",
+   "words": "weather|earth science|volcanoes|earthquakes|rocks and minerals|geology|dinosaurs|fossils|oceans",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 101
+  },
+  {
+   "id": "570",
+   "label": "How Life Works",
+   "room": "500",
+   "range": "570 to 579, 508",
+   "ranges": [
+    [
+     "570",
+     "579"
+    ],
+    [
+     "508",
+     "508"
+    ]
+   ],
+   "about": "Biology, evolution, genes and the tiny living things all around us.",
+   "words": "biology|evolution|genetics|dna|cells|life science",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 119
+  },
+  {
+   "id": "580",
+   "label": "Trees and Wildflowers",
+   "room": "500",
+   "range": "580 to 589",
+   "ranges": [
+    [
+     "580",
+     "589"
+    ]
+   ],
+   "about": "Trees, wildflowers, mushrooms and the plant world.",
+   "words": "trees|wildflowers|plants|botany|leaves|flowers",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 71
+  },
+  {
+   "id": "590",
+   "label": "Birds and Animals",
+   "room": "500",
+   "range": "590 to 599",
+   "ranges": [
+    [
+     "590",
+     "599"
+    ]
+   ],
+   "about": "Birds, bird watching and the animals of the world.",
+   "words": "birds|birding|bird watching|animals|mammals|wildlife|zoology",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 198
+  },
+  {
+   "id": "613",
+   "label": "Healthy Living",
+   "room": "600",
+   "range": "613 and more",
+   "ranges": [
+    [
+     "611",
+     "612"
+    ],
+    [
+     "613",
+     "613"
+    ],
+    [
+     "616.8498",
+     "616.8498"
+    ]
+   ],
+   "about": "Exercise, sleep, good food and staying well as we get older.",
+   "words": "health|healthy living|exercise|fitness|working out|sleep|insomnia|nutrition|healthy eating|diet|yoga|strength training|weight lifting|stretching|walking|aging|healthy aging|longevity|wellness|the body",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 79
+  },
+  {
+   "id": "616",
+   "label": "Health Conditions",
+   "room": "600",
+   "range": "616 and more",
+   "ranges": [
+    [
+     "616",
+     "616.8497"
+    ],
+    [
+     "616.86",
+     "616.88"
+    ],
+    [
+     "616.9",
+     "616.99"
+    ]
+   ],
+   "about": "Clear guides to common health conditions, and true stories of the people who live with them and study them.",
+   "words": "health conditions|chronic pain|arthritis|heart|heart disease|diabetes|memory loss|dementia|alzheimers|cancer|autoimmune|blood pressure",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 86
+  },
+  {
+   "id": "616.85",
+   "label": "Mental Health",
+   "room": "600",
+   "range": "616.85 and more",
+   "ranges": [
+    [
+     "616.8499",
+     "616.8521"
+    ],
+    [
+     "616.8523",
+     "616.8583"
+    ],
+    [
+     "616.8585",
+     "616.859"
+    ],
+    [
+     "616.89",
+     "616.89"
+    ]
+   ],
+   "about": "Depression, trauma, ADHD, autism and other ways the mind can struggle, and what helps.",
+   "words": "mental health|depression|trauma|ptsd|adhd|autism|bipolar|mental illness|schizophrenia|eating disorders",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 59
+  },
+  {
+   "id": "616.8522",
+   "label": "Anxiety, Worry and Panic",
+   "room": "600",
+   "range": "616.8522 to 616.85226",
+   "ranges": [
+    [
+     "616.8522",
+     "616.85226"
+    ]
+   ],
+   "about": "Calm, practical books on anxiety, worry, phobias and panic.",
+   "words": "anxiety|worry|worrying|panic|panic attacks|phobias|fears|nervousness",
+   "nook": "The Quiet Corner",
+   "door": "",
+   "door_sign": "",
+   "count": 39,
+   "kinds": [
+    "Start here",
+    "Workbooks",
+    "Personal stories",
+    "For families",
+    "Kinds of OCD",
+    "Science and history"
+   ],
+   "kindCounts": {
+    "Workbooks": 6,
+    "For families": 2,
+    "Kinds of OCD": 4,
+    "Science and history": 6,
+    "Personal stories": 5,
+    "Start here": 3
+   }
+  },
+  {
+   "id": "616.85227",
+   "label": "Living with OCD",
+   "room": "600",
+   "range": "616.85227",
+   "ranges": [
+    [
+     "616.85227",
+     "616.85227"
+    ]
+   ],
+   "about": "Books for people with OCD, the people who love them, and anyone curious about it.",
+   "words": "ocd|obsessive compulsive disorder|obsessive compulsive|obsessions|compulsions|intrusive thoughts",
+   "nook": "The Quiet Corner",
+   "door": "",
+   "door_sign": "",
+   "count": 41,
+   "kinds": [
+    "Start here",
+    "Workbooks",
+    "Personal stories",
+    "For families",
+    "Kinds of OCD",
+    "Science and history",
+    "For therapists"
+   ],
+   "kindCounts": {
+    "Personal stories": 11,
+    "Science and history": 4,
+    "Start here": 9,
+    "For families": 6,
+    "Workbooks": 6,
+    "Kinds of OCD": 2,
+    "For therapists": 1
+   },
+   "note": "These books are here to read and explore. They don't replace a doctor or therapist. The International OCD Foundation can help you find one.",
+   "note_link": "https://iocdf.org/find-help/"
+  },
+  {
+   "id": "616.8584",
+   "label": "Hoarding, Hair Pulling and Skin Picking",
+   "room": "600",
+   "range": "616.8584",
+   "ranges": [
+    [
+     "616.8584",
+     "616.8584"
+    ]
+   ],
+   "about": "Understanding hoarding, hair pulling and skin picking, with gentle help.",
+   "words": "hoarding|clutter|hair pulling|trichotillomania|skin picking|body focused repetitive behaviors",
+   "nook": "The Quiet Corner",
+   "door": "",
+   "door_sign": "",
+   "count": 23,
+   "kinds": [
+    "Start here",
+    "Personal stories",
+    "For families",
+    "Science and history"
+   ],
+   "kindCounts": {
+    "Science and history": 1,
+    "Personal stories": 2,
+    "Start here": 1,
+    "For families": 2
+   }
+  },
+  {
+   "id": "618.92",
+   "label": "OCD and Anxiety in Kids and Teens",
+   "room": "600",
+   "range": "618.92",
+   "ranges": [
+    [
+     "618.92",
+     "618.92"
+    ]
+   ],
+   "about": "Help for children and teens with OCD or anxiety, and for their parents.",
+   "words": "my child has ocd|child anxiety|kids ocd|teen anxiety|help for parents",
+   "nook": "The Quiet Corner",
+   "door": "",
+   "door_sign": "",
+   "count": 32,
+   "kinds": [
+    "Start here",
+    "Workbooks",
+    "Personal stories",
+    "For families",
+    "For therapists"
+   ],
+   "kindCounts": {
+    "Workbooks": 5,
+    "For families": 18,
+    "Start here": 1,
+    "Personal stories": 1,
+    "For therapists": 1
+   }
+  },
+  {
+   "id": "620",
+   "label": "Engineering, Cars and Flight",
+   "room": "600",
+   "range": "620 and more",
+   "ranges": [
+    [
+     "620",
+     "621.907"
+    ],
+    [
+     "621.909",
+     "629"
+    ],
+    [
+     "600",
+     "609"
+    ],
+    [
+     "660",
+     "663"
+    ],
+    [
+     "665",
+     "673"
+    ],
+    [
+     "675",
+     "679"
+    ],
+    [
+     "681",
+     "683"
+    ]
+   ],
+   "about": "How things are built and how they work: bridges, machines, cars, airplanes and rockets.",
+   "words": "engineering|how things work|inventions|bridges|machines|cars|automobiles|car repair|airplanes|aviation|flight|rockets|space travel|spaceflight|apollo|moon landing|nasa",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 80
+  },
+  {
+   "id": "630",
+   "label": "Farms and Farming",
+   "room": "600",
+   "range": "630 and more",
+   "ranges": [
+    [
+     "630",
+     "634"
+    ],
+    [
+     "338.1",
+     "338.1"
+    ],
+    [
+     "637",
+     "639"
+    ]
+   ],
+   "about": "Farm life, good soil and the people who grow our food.",
+   "words": "farms|farm|farming|farmers|agriculture|soil|homesteading|small farms|country life",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 69
+  },
+  {
+   "id": "635",
+   "label": "Gardening",
+   "room": "600",
+   "range": "635",
+   "ranges": [
+    [
+     "635",
+     "635"
+    ]
+   ],
+   "about": "Vegetables, flowers, lawns and how to help a garden grow.",
+   "words": "gardening|garden|vegetable garden|flower garden|houseplants|roses|composting",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 93
+  },
+  {
+   "id": "636",
+   "label": "Dogs, Cats and Other Pets",
+   "room": "600",
+   "range": "636",
+   "ranges": [
+    [
+     "636",
+     "636"
+    ]
+   ],
+   "about": "Caring for and understanding dogs, cats, horses and other animals we live with.",
+   "words": "pets|pet care|dog training|cats|horses|puppies|kittens",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 106
+  },
+  {
+   "id": "640",
+   "label": "Around the House",
+   "room": "600",
+   "range": "640, 643 to 648",
+   "ranges": [
+    [
+     "640",
+     "640"
+    ],
+    [
+     "643",
+     "648"
+    ]
+   ],
+   "about": "Cleaning, tidying, home repair, sewing and keeping house.",
+   "words": "housekeeping|cleaning|house cleaning|decluttering|clutter|organizing|tidying|laundry|stains|home repair|home maintenance|sewing|household|homemaking|home organization",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67
+  },
+  {
+   "id": "641.2",
+   "label": "Food and Drink",
+   "room": "600",
+   "range": "641.2 to 641.3",
+   "ranges": [
+    [
+     "641.2",
+     "641.3"
+    ]
+   ],
+   "about": "Wine, beer, coffee, tea and the stories behind what we eat and drink.",
+   "words": "wine|beer|coffee|tea|spirits|whiskey|drinks|beverages|food science|ingredients",
+   "nook": "Bright Kitchen",
+   "door": "",
+   "door_sign": "",
+   "count": 46
+  },
+  {
+   "id": "641.5",
+   "label": "Everyday Cooking",
+   "room": "600",
+   "range": "641.5 and more",
+   "ranges": [
+    [
+     "641.5",
+     "641.5"
+    ],
+    [
+     "641",
+     "641.1"
+    ],
+    [
+     "641.9",
+     "642"
+    ],
+    [
+     "664",
+     "664"
+    ]
+   ],
+   "about": "Cookbooks for every day, from the basics to dinner for a crowd.",
+   "words": "cooking|cookbooks|recipes|easy recipes|dinner ideas|how to cook|kitchen basics",
+   "nook": "Bright Kitchen",
+   "door": "",
+   "door_sign": "",
+   "count": 248
+  },
+  {
+   "id": "641.6",
+   "label": "Fish, Meat and Vegetables",
+   "room": "600",
+   "range": "641.6, 641.7",
+   "ranges": [
+    [
+     "641.6",
+     "641.6"
+    ],
+    [
+     "641.7",
+     "641.7"
+    ]
+   ],
+   "about": "Cooking by ingredient: fish and seafood, meat, poultry and vegetables.",
+   "words": "cooking vegetables|vegetable recipes|meat recipes|chicken recipes|seafood|fish cooking|grilling",
+   "nook": "Bright Kitchen",
+   "door": "",
+   "door_sign": "",
+   "count": 54
+  },
+  {
+   "id": "641.8",
+   "label": "Breads, Soups and Desserts",
+   "room": "600",
+   "range": "641.8",
+   "ranges": [
+    [
+     "641.8",
+     "641.8"
+    ]
+   ],
+   "about": "Baking bread, simmering soups and making something sweet.",
+   "words": "baking|bread|soups|soup recipes|desserts|cakes|cookies|pies|canning",
+   "nook": "Bright Kitchen",
+   "door": "",
+   "door_sign": "",
+   "count": 59
+  },
+  {
+   "id": "649",
+   "label": "Raising Children",
+   "room": "600",
+   "range": "649",
+   "ranges": [
+    [
+     "649",
+     "649"
+    ]
+   ],
+   "about": "Babies, toddlers, teenagers and everything parents ask about.",
+   "words": "parenting|raising children|raising kids|babies|baby|newborn|infants|toddlers|toddler|teenagers|teens|child care|discipline|siblings|new parents|baby sleep",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 59
+  },
+  {
+   "id": "650",
+   "label": "Work and Small Business",
+   "room": "600",
+   "range": "650 to 659",
+   "ranges": [
+    [
+     "650",
+     "659"
+    ]
+   ],
+   "about": "Careers, leading people and running a small business, with sound everyday advice.",
+   "words": "work|careers|career|job hunting|jobs|resume|management|leadership|small business|starting a business|business|marketing|advertising",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 74
+  },
+  {
+   "id": "684",
+   "label": "Woodworking",
+   "room": "600",
+   "range": "684 and more",
+   "ranges": [
+    [
+     "684",
+     "684"
+    ],
+    [
+     "674",
+     "674"
+    ],
+    [
+     "621.908",
+     "621.908"
+    ],
+    [
+     "694",
+     "694"
+    ]
+   ],
+   "about": "Furniture, workbenches, hand tools and how to use them well.",
+   "words": "woodworking|wood|carpentry|furniture making|workbench|hand tools|joinery|cabinets",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 48
+  },
+  {
+   "id": "700",
+   "label": "Art History and Sculpture",
+   "room": "700",
+   "range": "700 to 709, 730 to 739",
+   "ranges": [
+    [
+     "700",
+     "709"
+    ],
+    [
+     "730",
+     "739"
+    ]
+   ],
+   "about": "The story of art and the artists who made it, plus sculpture, pottery and jewelry.",
+   "words": "art history|art|artists|museums|sculpture|pottery|ceramics|jewelry|modern art|renaissance art",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 64
+  },
+  {
+   "id": "720",
+   "label": "Buildings",
+   "room": "700",
+   "range": "720 and more",
+   "ranges": [
+    [
+     "720",
+     "729"
+    ],
+    [
+     "690",
+     "693"
+    ],
+    [
+     "710",
+     "719"
+    ]
+   ],
+   "about": "Architecture and great buildings, from cathedrals and skyscrapers to everyday houses.",
+   "words": "architecture|buildings|architects|houses|skyscrapers|cathedrals|frank lloyd wright|home styles",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 64
+  },
+  {
+   "id": "740",
+   "label": "Drawing, Comics and Crafts",
+   "room": "700",
+   "range": "740 and more",
+   "ranges": [
+    [
+     "740",
+     "745"
+    ],
+    [
+     "680",
+     "680"
+    ],
+    [
+     "685",
+     "686"
+    ],
+    [
+     "688",
+     "688"
+    ]
+   ],
+   "about": "Drawing, cartooning, comics and handmade crafts.",
+   "words": "drawing|how to draw|comics|cartooning|crafts|paper crafts|calligraphy",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 117
+  },
+  {
+   "id": "746",
+   "label": "Knitting, Crochet and Quilting",
+   "room": "700",
+   "range": "746, 687",
+   "ranges": [
+    [
+     "746",
+     "746"
+    ],
+    [
+     "687",
+     "687"
+    ]
+   ],
+   "about": "Patterns and know-how for knitting, crochet, quilting, sewing crafts and needlework.",
+   "words": "knitting|crochet|quilting|quilts|needlework|embroidery|yarn|cross stitch",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 83
+  },
+  {
+   "id": "747",
+   "label": "Decorating and Antiques",
+   "room": "700",
+   "range": "747 to 749",
+   "ranges": [
+    [
+     "747",
+     "749"
+    ]
+   ],
+   "about": "Comfortable rooms, good furniture and old things to treasure.",
+   "words": "decorating|interior design|home decor|antiques|furniture|collectibles|decorating ideas",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 43
+  },
+  {
+   "id": "750",
+   "label": "Painting and Painters",
+   "room": "700",
+   "range": "750 to 759",
+   "ranges": [
+    [
+     "750",
+     "759"
+    ]
+   ],
+   "about": "Painting techniques and the great painters.",
+   "words": "painting|painters|watercolor|oil painting|art history|artists",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 69
+  },
+  {
+   "id": "770",
+   "label": "Photography",
+   "room": "700",
+   "range": "770 to 779",
+   "ranges": [
+    [
+     "770",
+     "779"
+    ]
+   ],
+   "about": "Taking better pictures and the photographers who inspire.",
+   "words": "photography|photographs|cameras|photographers",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 54
+  },
+  {
+   "id": "780",
+   "label": "Music",
+   "room": "700",
+   "range": "780 to 789",
+   "ranges": [
+    [
+     "780",
+     "789"
+    ]
+   ],
+   "about": "Music of every kind, the people who make it and how to play.",
+   "words": "music|musicians|rock music|jazz|country music|classical music|guitar|piano",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 187
+  },
+  {
+   "id": "791",
+   "label": "Movies and Television",
+   "room": "700",
+   "range": "791 and more",
+   "ranges": [
+    [
+     "791",
+     "791"
+    ],
+    [
+     "790",
+     "790"
+    ],
+    [
+     "384.8",
+     "384.8"
+    ]
+   ],
+   "about": "Movies, television, the stars and how shows get made.",
+   "words": "movies|films|television|tv shows|cinema|hollywood|actors|filmmaking",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 159
+  },
+  {
+   "id": "792",
+   "label": "Theater and Dance",
+   "room": "700",
+   "range": "792",
+   "ranges": [
+    [
+     "792",
+     "792"
+    ]
+   ],
+   "about": "The stage: plays, Broadway musicals, acting, ballet and dance.",
+   "words": "theater|theatre|broadway|musicals|acting|actors|plays|dance|ballet|stage",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 75
+  },
+  {
+   "id": "793",
+   "label": "Games, Sports and the Outdoors",
+   "room": "700",
+   "range": "793 to 799",
+   "ranges": [
+    [
+     "793",
+     "799"
+    ]
+   ],
+   "about": "Games, puzzles, sports, fishing, hunting and getting outdoors.",
+   "words": "games|sports|baseball|football|fishing|hunting|hiking|camping|chess|card games",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 205
+  },
+  {
+   "id": "809",
+   "label": "About Great Books and Writers",
+   "room": "800",
+   "range": "809 and more",
+   "ranges": [
+    [
+     "800",
+     "807"
+    ],
+    [
+     "809",
+     "810"
+    ],
+    [
+     "812",
+     "813"
+    ],
+    [
+     "820",
+     "820"
+    ],
+    [
+     "822",
+     "823"
+    ],
+    [
+     "830",
+     "830"
+    ],
+    [
+     "832",
+     "840"
+    ],
+    [
+     "842",
+     "850"
+    ],
+    [
+     "852",
+     "860"
+    ],
+    [
+     "862",
+     "890"
+    ],
+    [
+     "891",
+     "891.43"
+    ],
+    [
+     "891.45",
+     "891.54"
+    ],
+    [
+     "891.56",
+     "895.10"
+    ],
+    [
+     "895.12",
+     "895.60"
+    ],
+    [
+     "895.62",
+     "899"
+    ]
+   ],
+   "about": "Books about favorite authors, from Shakespeare to Jane Austen, and the joy of reading.",
+   "words": "literature|shakespeare|jane austen|authors|literary criticism|plays|about books|reading",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 127
+  },
+  {
+   "id": "808",
+   "label": "Writing",
+   "room": "800",
+   "range": "808",
+   "ranges": [
+    [
+     "808",
+     "808"
+    ]
+   ],
+   "about": "How to write well: stories, memoirs, speeches and more.",
+   "words": "writing|how to write|creative writing|writing tips|public speaking",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67
+  },
+  {
+   "id": "811",
+   "label": "Poetry",
+   "room": "800",
+   "range": "811 and more",
+   "ranges": [
+    [
+     "811",
+     "811"
+    ],
+    [
+     "821",
+     "821"
+    ],
+    [
+     "831",
+     "831"
+    ],
+    [
+     "841",
+     "841"
+    ],
+    [
+     "851",
+     "851"
+    ],
+    [
+     "861",
+     "861"
+    ],
+    [
+     "891.44",
+     "891.44"
+    ],
+    [
+     "891.55",
+     "891.55"
+    ],
+    [
+     "895.11",
+     "895.11"
+    ],
+    [
+     "895.61",
+     "895.61"
+    ]
+   ],
+   "about": "American poetry, from the classics to today.",
+   "words": "poetry|poems|poets|american poetry",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 159
+  },
+  {
+   "id": "814",
+   "label": "Essays and Humor",
+   "room": "800",
+   "range": "814 to 818, 824 to 828",
+   "ranges": [
+    [
+     "814",
+     "818"
+    ],
+    [
+     "824",
+     "828"
+    ]
+   ],
+   "about": "Essays, letters and funny writing by American authors.",
+   "words": "essays|humor|funny books|humorous essays|letters",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 130
+  },
+  {
+   "id": "900",
+   "label": "The Story of the World",
+   "room": "900",
+   "range": "900 to 906, 908 to 909",
+   "ranges": [
+    [
+     "900",
+     "906"
+    ],
+    [
+     "908",
+     "909"
+    ]
+   ],
+   "about": "The whole of human history, told from the beginning.",
+   "words": "world history|history of the world|civilization|human history",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 51
+  },
+  {
+   "id": "910",
+   "label": "Travel and Adventure",
+   "room": "900",
+   "range": "910 to 919",
+   "ranges": [
+    [
+     "910",
+     "919"
+    ]
+   ],
+   "about": "Travel stories, explorers and guides to places near and far.",
+   "words": "travel|travel stories|explorers|adventure travel|travel guides|road trips",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 172
+  },
+  {
+   "id": "920",
+   "label": "Life Stories",
+   "room": "900",
+   "range": "920, 921 to 928",
+   "ranges": [
+    [
+     "920",
+     "920"
+    ],
+    [
+     "921",
+     "928"
+    ]
+   ],
+   "about": "Biographies of remarkable people from many walks of life.",
+   "words": "biography|biographies|life stories|famous people",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 45
+  },
+  {
+   "id": "929",
+   "label": "Family History",
+   "room": "900",
+   "range": "929, 907.2",
+   "ranges": [
+    [
+     "929",
+     "929"
+    ],
+    [
+     "907.2",
+     "907.2"
+    ]
+   ],
+   "about": "Tracing your family tree, reading old records and what your last name means.",
+   "words": "genealogy|family history|family tree|ancestry|ancestors|surnames|last names|dna testing|ancestry dna",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 48
+  },
+  {
+   "id": "930",
+   "label": "The Ancient World",
+   "room": "900",
+   "range": "930 to 939",
+   "ranges": [
+    [
+     "930",
+     "939"
+    ]
+   ],
+   "about": "Egypt, Greece, Rome, Mesopotamia and the people who came before them.",
+   "words": "ancient history|ancient world|ancient egypt|egypt|pharaohs|pyramids|cleopatra|ancient greece|greeks|sparta|ancient rome|rome|roman empire|romans|caesar|mesopotamia|babylon|sumerians|archaeology|prehistory",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67
+  },
+  {
+   "id": "940",
+   "label": "Europe and Britain",
+   "room": "900",
+   "range": "940 to 940.4, 941 to 949",
+   "ranges": [
+    [
+     "940",
+     "940.4"
+    ],
+    [
+     "941",
+     "949"
+    ]
+   ],
+   "about": "The long story of Europe, from the Middle Ages and World War I to Britain, France, Germany, Russia and beyond.",
+   "words": "europe|european history|britain|england|british history|ireland|scotland|france|germany|russia|italy|spain|medieval|middle ages|world war 1|world war i|first world war|wwi|ww1",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 183
+  },
+  {
+   "id": "940.5",
+   "label": "World War II",
+   "room": "900",
+   "range": "940.5",
+   "ranges": [
+    [
+     "940.5",
+     "940.5"
+    ]
+   ],
+   "about": "The Second World War, its battles and the people who lived through it.",
+   "words": "world war ii|ww2|wwii|second world war|world war 2|holocaust|d day",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 147
+  },
+  {
+   "id": "950",
+   "label": "Asia",
+   "room": "900",
+   "range": "950 to 959",
+   "ranges": [
+    [
+     "950",
+     "959"
+    ]
+   ],
+   "about": "China, Japan, India, Korea, the Middle East and Southeast Asia.",
+   "words": "asia|china|chinese history|japan|india|korea|vietnam|middle east|israel|iran|iraq|afghanistan",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 90
+  },
+  {
+   "id": "960",
+   "label": "Africa",
+   "room": "900",
+   "range": "960 to 969",
+   "ranges": [
+    [
+     "960",
+     "969"
+    ]
+   ],
+   "about": "The history and peoples of Africa, north to south.",
+   "words": "africa|african history|egypt history|south africa|nigeria|kenya|ethiopia|congo",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 52
+  },
+  {
+   "id": "970",
+   "label": "Native American History",
+   "room": "900",
+   "range": "970 and more",
+   "ranges": [
+    [
+     "970",
+     "970"
+    ],
+    [
+     "973.0497",
+     "973.0497"
+    ],
+    [
+     "977.00497",
+     "977.00497"
+    ],
+    [
+     "978.00497",
+     "978.00497"
+    ],
+    [
+     "979.00497",
+     "979.00497"
+    ]
+   ],
+   "about": "The first peoples of North America, their history and their lives today.",
+   "words": "native american|native americans|native american history|american indians|indigenous|indigenous peoples|first nations|lakota|sioux|comanche|ojibwe|crazy horse|wounded knee|tribes",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 44
+  },
+  {
+   "id": "972",
+   "label": "Latin America",
+   "room": "900",
+   "range": "972, 980 to 989",
+   "ranges": [
+    [
+     "972",
+     "972"
+    ],
+    [
+     "980",
+     "989"
+    ]
+   ],
+   "about": "Mexico, Central America, the Caribbean and South America.",
+   "words": "latin america|mexico|mexican history|caribbean|cuba|central america|south america|brazil|argentina|peru|chile",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 49
+  },
+  {
+   "id": "973",
+   "label": "American History",
+   "room": "900",
+   "range": "973 to 973.0496, 973.0498 to 973.99",
+   "ranges": [
+    [
+     "973",
+     "973.0496"
+    ],
+    [
+     "973.0498",
+     "973.99"
+    ]
+   ],
+   "about": "The story of the United States from the colonies to today.",
+   "words": "american history|united states history|us history|american revolution|presidents",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 224
+  },
+  {
+   "id": "974",
+   "label": "Around the States",
+   "room": "900",
+   "range": "974 and more",
+   "ranges": [
+    [
+     "974",
+     "977.00496"
+    ],
+    [
+     "977.00498",
+     "977.4"
+    ],
+    [
+     "977.6",
+     "978.00496"
+    ],
+    [
+     "978.00498",
+     "979.00496"
+    ],
+    [
+     "979.00498",
+     "979.99"
+    ]
+   ],
+   "about": "The history of American places, from New England and the South to Texas, the Midwest and the West.",
+   "words": "state history|new england|the south|southern history|texas|the midwest|the west|the old west|california|new york history|alaska|chicago|minnesota|michigan",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 106
+  },
+  {
+   "id": "977.5",
+   "label": "Wisconsin",
+   "room": "900",
+   "range": "977.5",
+   "ranges": [
+    [
+     "977.5",
+     "977.5"
+    ]
+   ],
+   "about": "The history, places and people of Wisconsin.",
+   "words": "wisconsin|badger state|milwaukee|madison|green bay|door county",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 37
+  },
+  {
+   "id": "2001",
+   "label": "Literary Fiction",
+   "room": "F",
+   "range": "FIC LIT",
+   "ranges": [
+    [
+     "2001",
+     "2001"
+    ]
+   ],
+   "about": "Modern novels about people and how they live, including many prize winners and book club picks.",
+   "words": "literary fiction|literature|literary|book club|book club books|prize winners|novel|novels|contemporary fiction",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 1212,
+   "code": "LIT"
+  },
+  {
+   "id": "2002",
+   "label": "Women's Fiction",
+   "room": "F",
+   "range": "FIC WOM",
+   "ranges": [
+    [
+     "2002",
+     "2002"
+    ]
+   ],
+   "about": "Stories of women, families and friends, love and second chances.",
+   "words": "women's fiction|womens fiction|chick lit|family saga|friendship stories|beach read|beach reads",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 401,
+   "code": "WOM"
+  },
+  {
+   "id": "2003",
+   "label": "Mysteries",
+   "room": "F",
+   "range": "FIC MYS",
+   "ranges": [
+    [
+     "2003",
+     "2003"
+    ]
+   ],
+   "about": "Detectives, clues and murders to solve.",
+   "words": "mystery|mysteries|whodunit|whodunits|detective|detectives|detective stories|cozy mystery|cozy mysteries|crime fiction|murder mystery|murder mysteries",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 894,
+   "code": "MYS"
+  },
+  {
+   "id": "2004",
+   "label": "Thrillers",
+   "room": "F",
+   "range": "FIC THR",
+   "ranges": [
+    [
+     "2004",
+     "2004"
+    ]
+   ],
+   "about": "Chases, spies, courtrooms and secrets that keep the pages turning.",
+   "words": "thriller|thrillers|suspense|spy novels|spy stories|legal thriller|psychological thriller|action|page turner",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 751,
+   "code": "THR"
+  },
+  {
+   "id": "2005",
+   "label": "Horror",
+   "room": "F",
+   "range": "FIC HOR",
+   "ranges": [
+    [
+     "2005",
+     "2005"
+    ]
+   ],
+   "about": "Scary stories, from quiet chills to monsters in the dark.",
+   "words": "horror|scary stories|scary books|vampire novels|zombies|monster stories|horror novels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 397,
+   "code": "HOR"
+  },
+  {
+   "id": "2006",
+   "label": "Romance",
+   "room": "F",
+   "range": "FIC ROM",
+   "ranges": [
+    [
+     "2006",
+     "2006"
+    ]
+   ],
+   "about": "Love stories of every kind, with happy endings.",
+   "words": "romance|romances|romance novels|love stories|love story|romantic comedy|rom com|regency romance",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 599,
+   "code": "ROM"
+  },
+  {
+   "id": "2007",
+   "label": "Science Fiction",
+   "room": "F",
+   "range": "FIC SCI",
+   "ranges": [
+    [
+     "2007",
+     "2007"
+    ]
+   ],
+   "about": "Space, robots, other worlds and the far future.",
+   "words": "science fiction|sci fi|scifi|sci-fi|space opera|dystopia|dystopian|robots|time travel|aliens fiction",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 661,
+   "code": "SCI"
+  },
+  {
+   "id": "2008",
+   "label": "Fantasy",
+   "room": "F",
+   "range": "FIC FAN",
+   "ranges": [
+    [
+     "2008",
+     "2008"
+    ]
+   ],
+   "about": "Magic, dragons, quests and kingdoms.",
+   "words": "fantasy|fantasy novels|dragons|wizards|magic stories|epic fantasy|urban fantasy|fairies",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 687,
+   "code": "FAN"
+  },
+  {
+   "id": "2009",
+   "label": "Historical Fiction",
+   "room": "F",
+   "range": "FIC HIS",
+   "ranges": [
+    [
+     "2009",
+     "2009"
+    ]
+   ],
+   "about": "Novels set in the past, from ancient times to the last century.",
+   "words": "historical fiction|historical novels|war novels|world war ii fiction|period novels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 707,
+   "code": "HIS"
+  },
+  {
+   "id": "2010",
+   "label": "Young Adult",
+   "room": "F",
+   "range": "FIC YA",
+   "ranges": [
+    [
+     "2010",
+     "2010"
+    ]
+   ],
+   "about": "Novels for teens that plenty of grown-ups read too.",
+   "words": "young adult|ya|teen books|teen novels|teen fiction|books for teens",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 572,
+   "code": "YA"
+  },
+  {
+   "id": "2011",
+   "label": "Funny Novels",
+   "room": "F",
+   "range": "FIC FUN",
+   "ranges": [
+    [
+     "2011",
+     "2011"
+    ]
+   ],
+   "about": "Novels to make you laugh.",
+   "words": "humor fiction|funny novels|funny books|comic novels|satire",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 368,
+   "code": "FUN"
+  },
+  {
+   "id": "2012",
+   "label": "Westerns",
+   "room": "F",
+   "range": "FIC WES",
+   "ranges": [
+    [
+     "2012",
+     "2012"
+    ]
+   ],
+   "about": "Cowboys, ranches, outlaws and open country.",
+   "words": "western|westerns|cowboy books|cowboy stories|cowboys fiction|western novels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 220,
+   "code": "WES"
+  },
+  {
+   "id": "2013",
+   "label": "Short Stories",
+   "room": "F",
+   "range": "FIC SHO",
+   "ranges": [
+    [
+     "2013",
+     "2013"
+    ]
+   ],
+   "about": "Collections you can read one story at a time.",
+   "words": "short stories|short story|short story collections|story collections",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 326,
+   "code": "SHO"
+  },
+  {
+   "id": "2014",
+   "label": "Faith and Inspiration",
+   "room": "F",
+   "range": "FIC INS",
+   "ranges": [
+    [
+     "2014",
+     "2014"
+    ]
+   ],
+   "about": "Christian and inspirational novels.",
+   "words": "christian fiction|inspirational fiction|amish fiction|amish romance|faith fiction|clean reads",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 291,
+   "code": "INS"
+  },
+  {
+   "id": "2015",
+   "label": "Free Classic Fiction",
+   "room": "F",
+   "range": "FIC CLA",
+   "ranges": [
+    [
+     "2015",
+     "2015"
+    ]
+   ],
+   "about": "The great old novels. Every one here is free to read online at Project Gutenberg.",
+   "words": "classics|classic fiction|classic novels|classic books|free novels|free classics|free fiction|old novels|great books|victorian novels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 613,
+   "code": "CLA"
+  },
+  {
+   "id": "2016",
+   "label": "Children's Books",
+   "room": "F",
+   "range": "FIC KID",
+   "ranges": [
+    [
+     "2016",
+     "2016"
+    ]
+   ],
+   "about": "Picture books, chapter books and stories kids grow up on, from Pooh to Harry Potter.",
+   "words": "children's books|childrens books|kids books|books for kids|children|kids|picture books|chapter books|middle grade|harry potter|narnia|bedtime stories",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 1092,
+   "code": "KID"
+  },
+  {
+   "id": "2017",
+   "label": "More Great Classics",
+   "room": "F",
+   "range": "FIC GRT",
+   "ranges": [
+    [
+     "2017",
+     "2017"
+    ]
+   ],
+   "about": "Old masters and modern giants from before 1930, beyond the free shelf.",
+   "words": "more classics|great classics|world classics|world literature|epic poems",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 31,
+   "code": "GRT"
+  },
+  {
+   "id": "2101",
+   "label": "Authors A",
+   "room": "FA",
+   "range": "FIC A",
+   "ranges": [
+    [
+     "2101",
+     "2101"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with A.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 436,
+   "code": "A",
+   "az": "A"
+  },
+  {
+   "id": "2102",
+   "label": "Authors B",
+   "room": "FA",
+   "range": "FIC B",
+   "ranges": [
+    [
+     "2102",
+     "2102"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with B.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 808,
+   "code": "B",
+   "az": "B"
+  },
+  {
+   "id": "2103",
+   "label": "Authors C",
+   "room": "FA",
+   "range": "FIC C",
+   "ranges": [
+    [
+     "2103",
+     "2103"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with C.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 852,
+   "code": "C",
+   "az": "C"
+  },
+  {
+   "id": "2104",
+   "label": "Authors D",
+   "room": "FA",
+   "range": "FIC D",
+   "ranges": [
+    [
+     "2104",
+     "2104"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with D.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 498,
+   "code": "D",
+   "az": "D"
+  },
+  {
+   "id": "2105",
+   "label": "Authors E",
+   "room": "FA",
+   "range": "FIC E",
+   "ranges": [
+    [
+     "2105",
+     "2105"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with E.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 185,
+   "code": "E",
+   "az": "E"
+  },
+  {
+   "id": "2106",
+   "label": "Authors F",
+   "room": "FA",
+   "range": "FIC F",
+   "ranges": [
+    [
+     "2106",
+     "2106"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with F.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 381,
+   "code": "F",
+   "az": "F"
+  },
+  {
+   "id": "2107",
+   "label": "Authors G",
+   "room": "FA",
+   "range": "FIC G",
+   "ranges": [
+    [
+     "2107",
+     "2107"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with G.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 515,
+   "code": "G",
+   "az": "G"
+  },
+  {
+   "id": "2108",
+   "label": "Authors H",
+   "room": "FA",
+   "range": "FIC H",
+   "ranges": [
+    [
+     "2108",
+     "2108"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with H.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 706,
+   "code": "H",
+   "az": "H"
+  },
+  {
+   "id": "2109",
+   "label": "Authors I",
+   "room": "FA",
+   "range": "FIC I",
+   "ranges": [
+    [
+     "2109",
+     "2109"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with I.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 48,
+   "code": "I",
+   "az": "I"
+  },
+  {
+   "id": "2110",
+   "label": "Authors J",
+   "room": "FA",
+   "range": "FIC J",
+   "ranges": [
+    [
+     "2110",
+     "2110"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with J.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 272,
+   "code": "J",
+   "az": "J"
+  },
+  {
+   "id": "2111",
+   "label": "Authors K",
+   "room": "FA",
+   "range": "FIC K",
+   "ranges": [
+    [
+     "2111",
+     "2111"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with K.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 502,
+   "code": "K",
+   "az": "K"
+  },
+  {
+   "id": "2112",
+   "label": "Authors L",
+   "room": "FA",
+   "range": "FIC L",
+   "ranges": [
+    [
+     "2112",
+     "2112"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with L.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 510,
+   "code": "L",
+   "az": "L"
+  },
+  {
+   "id": "2113",
+   "label": "Authors M",
+   "room": "FA",
+   "range": "FIC M",
+   "ranges": [
+    [
+     "2113",
+     "2113"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with M.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 900,
+   "code": "M",
+   "az": "M"
+  },
+  {
+   "id": "2114",
+   "label": "Authors N",
+   "room": "FA",
+   "range": "FIC N",
+   "ranges": [
+    [
+     "2114",
+     "2114"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with N.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 144,
+   "code": "N",
+   "az": "N"
+  },
+  {
+   "id": "2115",
+   "label": "Authors O",
+   "room": "FA",
+   "range": "FIC O",
+   "ranges": [
+    [
+     "2115",
+     "2115"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with O.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 142,
+   "code": "O",
+   "az": "O"
+  },
+  {
+   "id": "2116",
+   "label": "Authors P",
+   "room": "FA",
+   "range": "FIC P",
+   "ranges": [
+    [
+     "2116",
+     "2116"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with P.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 448,
+   "code": "P",
+   "az": "P"
+  },
+  {
+   "id": "2117",
+   "label": "Authors Q",
+   "room": "FA",
+   "range": "FIC Q",
+   "ranges": [
+    [
+     "2117",
+     "2117"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with Q.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 44,
+   "code": "Q",
+   "az": "Q"
+  },
+  {
+   "id": "2118",
+   "label": "Authors R",
+   "room": "FA",
+   "range": "FIC R",
+   "ranges": [
+    [
+     "2118",
+     "2118"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with R.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 485,
+   "code": "R",
+   "az": "R"
+  },
+  {
+   "id": "2119",
+   "label": "Authors S",
+   "room": "FA",
+   "range": "FIC S",
+   "ranges": [
+    [
+     "2119",
+     "2119"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with S.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 903,
+   "code": "S",
+   "az": "S"
+  },
+  {
+   "id": "2120",
+   "label": "Authors T",
+   "room": "FA",
+   "range": "FIC T",
+   "ranges": [
+    [
+     "2120",
+     "2120"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with T.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 281,
+   "code": "T",
+   "az": "T"
+  },
+  {
+   "id": "2121",
+   "label": "Authors U",
+   "room": "FA",
+   "range": "FIC U",
+   "ranges": [
+    [
+     "2121",
+     "2121"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with U.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 40,
+   "code": "U",
+   "az": "U"
+  },
+  {
+   "id": "2122",
+   "label": "Authors V",
+   "room": "FA",
+   "range": "FIC V",
+   "ranges": [
+    [
+     "2122",
+     "2122"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with V.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 109,
+   "code": "V",
+   "az": "V"
+  },
+  {
+   "id": "2123",
+   "label": "Authors W",
+   "room": "FA",
+   "range": "FIC W",
+   "ranges": [
+    [
+     "2123",
+     "2123"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with W.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 508,
+   "code": "W",
+   "az": "W"
+  },
+  {
+   "id": "2124",
+   "label": "Authors X",
+   "room": "FA",
+   "range": "FIC X",
+   "ranges": [
+    [
+     "2124",
+     "2124"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with X.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 4,
+   "code": "X",
+   "az": "X"
+  },
+  {
+   "id": "2125",
+   "label": "Authors Y",
+   "room": "FA",
+   "range": "FIC Y",
+   "ranges": [
+    [
+     "2125",
+     "2125"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with Y.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 50,
+   "code": "Y",
+   "az": "Y"
+  },
+  {
+   "id": "2126",
+   "label": "Authors Z",
+   "room": "FA",
+   "range": "FIC Z",
+   "ranges": [
+    [
+     "2126",
+     "2126"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with Z.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 51,
+   "code": "Z",
+   "az": "Z"
+  }
+ ],
+ "chunks": [
+  {
+   "id": "001.9",
+   "label": "Mysteries, UFOs and Bigfoot",
+   "room": "000",
+   "range": "001.9",
+   "ranges": [
+    [
+     "001.9",
+     "001.9"
+    ]
+   ],
+   "about": "Unsolved puzzles, flying saucers, lake monsters and famous hoaxes, from believers and doubters alike.",
+   "words": "ufo|ufos|flying saucers|aliens|bigfoot|sasquatch|yeti|loch ness|loch ness monster|cryptids|sea monsters|atlantis|bermuda triangle|hoax|hoaxes|ancient astronauts|mothman|roswell|area 51|crop circles",
+   "nook": "",
+   "door": "133.1",
+   "door_sign": "To the Candlelit Alcove: ghosts and spirits",
+   "count": 56,
+   "from": "001.9",
+   "to": "001.96",
+   "file": "001.9.json"
+  },
+  {
+   "id": "002",
+   "label": "Books and Libraries",
+   "room": "000",
+   "range": "002, 010 to 028",
+   "ranges": [
+    [
+     "002",
+     "002"
+    ],
+    [
+     "010",
+     "028"
+    ]
+   ],
+   "about": "Books about books, reading, libraries and the people who love them.",
+   "words": "books about books|reading|libraries|librarians|book lovers|bookstores",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 57,
+   "from": "002",
+   "to": "028.90973",
+   "file": "002.json"
+  },
+  {
+   "id": "004",
+   "label": "Computers and AI",
+   "room": "000",
+   "range": "004 to 006, 003",
+   "ranges": [
+    [
+     "004",
+     "006"
+    ],
+    [
+     "003",
+     "003"
+    ]
+   ],
+   "about": "How computers, the internet and artificial intelligence work, and where they came from.",
+   "words": "computers|computer|internet|artificial intelligence|ai|programming|coding|software|hackers|online privacy|cybersecurity|technology",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 63,
+   "from": "003",
+   "to": "006.754",
+   "file": "004.json"
+  },
+  {
+   "id": "030",
+   "label": "Facts, Trivia and the News",
+   "room": "000",
+   "range": "029 to 099",
+   "ranges": [
+    [
+     "029",
+     "099"
+    ]
+   ],
+   "about": "Odd facts, trivia, encyclopedias and the story of newspapers and reporters.",
+   "words": "facts|trivia|encyclopedia|encyclopedias|almanac|fun facts|journalism|newspapers|reporters|news|general knowledge",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 55,
+   "from": "030",
+   "to": "081",
+   "file": "030.json"
+  },
+  {
+   "id": "100",
+   "label": "Great Thinkers",
+   "room": "100",
+   "range": "100 and more",
+   "ranges": [
+    [
+     "100",
+     "129"
+    ],
+    [
+     "140",
+     "149"
+    ],
+    [
+     "160",
+     "199"
+    ]
+   ],
+   "about": "Philosophers old and new on how to live, what is true and what matters.",
+   "words": "philosophy|philosophers|ethics|plato|socrates|aristotle|stoicism|stoics|meaning of life|wisdom",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 120,
+   "from": "100",
+   "to": "198.9",
+   "file": "100.json"
+  },
+  {
+   "id": "130",
+   "label": "The Unexplained",
+   "room": "100",
+   "range": "130 to 131",
+   "ranges": [
+    [
+     "130",
+     "131"
+    ]
+   ],
+   "about": "Big books on the strange and unexplained, and the history of people who studied it.",
+   "words": "paranormal|supernatural|unexplained|occult|history of the occult",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 25,
+   "from": "130",
+   "to": "130.973090",
+   "file": "130.json"
+  },
+  {
+   "id": "133.1",
+   "label": "Ghosts and Haunted Places",
+   "room": "100",
+   "range": "133.1",
+   "ranges": [
+    [
+     "133.1",
+     "133.1"
+    ]
+   ],
+   "about": "True ghost stories, haunted houses and the people who hunt for spirits.",
+   "words": "ghost|ghosts|haunted|haunting|haunted houses|poltergeist|apparitions|ghost hunting|spooky|spooky stories",
+   "nook": "Candlelit Alcove",
+   "door": "001.9",
+   "door_sign": "To Mysteries, UFOs and Bigfoot",
+   "count": 62,
+   "from": "133.1",
+   "to": "133.142",
+   "file": "133.1.json"
+  },
+  {
+   "id": "133.3",
+   "label": "Tarot and Fortune Telling",
+   "room": "100",
+   "range": "133.3",
+   "ranges": [
+    [
+     "133.3",
+     "133.3"
+    ]
+   ],
+   "about": "Tarot cards, runes, the I Ching and other ways people try to read what lies ahead.",
+   "words": "tarot|tarot cards|fortune telling|divination|runes|i ching|numerology|oracle|nostradamus|crystal ball",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 39,
+   "from": "133.3",
+   "to": "133.335",
+   "file": "133.3.json"
+  },
+  {
+   "id": "133.4",
+   "label": "Magic, Witches and Demons",
+   "room": "100",
+   "range": "133.4",
+   "ranges": [
+    [
+     "133.4",
+     "133.4"
+    ]
+   ],
+   "about": "The history of witchcraft and the witch trials, magic, spells and tales of demons.",
+   "words": "witch|witches|witchcraft|wicca|magic|spells|demons|devil|demonic possession|possession|possessed|exorcism|salem|salem witch trials|witch trials|grimoire",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 57,
+   "from": "133.4",
+   "to": "133.4409",
+   "file": "133.4.json"
+  },
+  {
+   "id": "133.5",
+   "label": "Astrology",
+   "room": "100",
+   "range": "133.5",
+   "ranges": [
+    [
+     "133.5",
+     "133.5"
+    ]
+   ],
+   "about": "Star signs, birth charts and the long history of reading the sky.",
+   "words": "astrology|horoscope|horoscopes|zodiac|star signs|birth chart|sun signs",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 42,
+   "from": "133.5",
+   "to": "133.59445",
+   "file": "133.5.json"
+  },
+  {
+   "id": "133.6",
+   "label": "Palms and Dreams",
+   "room": "100",
+   "range": "133.6, 135",
+   "ranges": [
+    [
+     "133.6",
+     "133.6"
+    ],
+    [
+     "135",
+     "135"
+    ]
+   ],
+   "about": "Reading the lines of the hand and making sense of dreams.",
+   "words": "palm reading|palmistry|palms|dreams|dream meanings|dream interpretation|nightmares",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 28,
+   "from": "133.6",
+   "to": "135.47",
+   "file": "133.6.json"
+  },
+  {
+   "id": "133.8",
+   "label": "Psychic Powers",
+   "room": "100",
+   "range": "133.8",
+   "ranges": [
+    [
+     "133.8",
+     "133.8"
+    ]
+   ],
+   "about": "ESP, telepathy, psychics and the scientists who tested them.",
+   "words": "psychic|psychics|esp|mind reading|telepathy|clairvoyance|intuition|remote viewing|auras",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 33,
+   "from": "133.8",
+   "to": "133.892",
+   "file": "133.8.json"
+  },
+  {
+   "id": "133.9",
+   "label": "Spirits and the Afterlife",
+   "room": "100",
+   "range": "133.9",
+   "ranges": [
+    [
+     "133.9",
+     "133.9"
+    ]
+   ],
+   "about": "Mediums, near death experiences, reincarnation and what may come after.",
+   "words": "afterlife|life after death|mediums|seances|spiritualism|near death experience|near death experiences|reincarnation|past lives|spirits|ouija|ouija board|astral projection|out of body experience|angels and spirits",
+   "nook": "Candlelit Alcove",
+   "door": "",
+   "door_sign": "",
+   "count": 57,
+   "from": "133.9",
+   "to": "133.95",
+   "file": "133.9.json"
+  },
+  {
+   "id": "150",
+   "label": "How the Mind Works",
+   "room": "100",
+   "range": "150 to 155.8, 156 to 157",
+   "ranges": [
+    [
+     "150",
+     "155.8"
+    ],
+    [
+     "156",
+     "157"
+    ]
+   ],
+   "about": "Psychology for everyday readers: memory, emotions, personality and the brain.",
+   "words": "psychology|the mind|memory|emotions|personality|how the brain works",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 127,
+   "from": "150",
+   "to": "155.7",
+   "file": "150.json"
+  },
+  {
+   "id": "155.9",
+   "label": "Grief, Stress and Growing Older",
+   "room": "100",
+   "range": "155.9",
+   "ranges": [
+    [
+     "155.9",
+     "155.9"
+    ]
+   ],
+   "about": "Gentle books on loss and grief, handling stress, and growing older with grace.",
+   "words": "grief|grieving|loss|bereavement|mourning|stress|coping|resilience|aging|growing older|getting older|old age",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 47,
+   "from": "155.9042",
+   "to": "155.962",
+   "file": "155.9.json"
+  },
+  {
+   "id": "158",
+   "label": "Everyday Wisdom",
+   "room": "100",
+   "range": "158",
+   "ranges": [
+    [
+     "158",
+     "158"
+    ]
+   ],
+   "about": "Practical help for happiness, habits, stress and getting along.",
+   "words": "self help|happiness|habits|stress|motivation|success|everyday wisdom",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 81,
+   "from": "158",
+   "to": "158.5",
+   "file": "158.json"
+  },
+  {
+   "id": "220",
+   "label": "The Bible",
+   "room": "200",
+   "range": "220 to 229",
+   "ranges": [
+    [
+     "220",
+     "229"
+    ]
+   ],
+   "about": "Reading, studying and understanding the Bible.",
+   "words": "bible|scripture|old testament|new testament|bible study|gospels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 65,
+   "from": "220",
+   "to": "229.9206",
+   "file": "220.json"
+  },
+  {
+   "id": "230",
+   "label": "Christian Life and History",
+   "room": "200",
+   "range": "230 to 289",
+   "ranges": [
+    [
+     "230",
+     "289"
+    ]
+   ],
+   "about": "Christian faith, prayer, the saints and the story of the churches.",
+   "words": "christianity|christian life|prayer|church history|saints|catholic|protestant",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 175,
+   "from": "230",
+   "to": "289.92",
+   "file": "230.json"
+  },
+  {
+   "id": "290",
+   "label": "Faiths of the World",
+   "room": "200",
+   "range": "290 to 299, 200 to 219",
+   "ranges": [
+    [
+     "290",
+     "299"
+    ],
+    [
+     "200",
+     "219"
+    ]
+   ],
+   "about": "The faiths of the world, their sacred stories and their history.",
+   "words": "world religions|islam|judaism|buddhism|hinduism|mythology|faiths",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 182,
+   "from": "200",
+   "to": "299.936",
+   "file": "290.json"
+  },
+  {
+   "id": "302",
+   "label": "Social Interaction",
+   "room": "300",
+   "range": "302",
+   "ranges": [
+    [
+     "302",
+     "302"
+    ]
+   ],
+   "about": "How people talk, connect, persuade and get along.",
+   "words": "communication|conversation|friendship|friends|influence|persuasion|relationships|social media",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 49,
+   "from": "302",
+   "to": "302.544",
+   "file": "302.json"
+  },
+  {
+   "id": "303",
+   "label": "Social Change and Activism",
+   "room": "300",
+   "range": "303",
+   "ranges": [
+    [
+     "303",
+     "303"
+    ]
+   ],
+   "about": "How societies change, and the people who push them.",
+   "words": "social change|activism|protest|protests|social movements|technology and society",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 44,
+   "from": "303.3",
+   "to": "303.66",
+   "file": "303.json"
+  },
+  {
+   "id": "305",
+   "label": "Groups of People",
+   "room": "300",
+   "range": "305",
+   "ranges": [
+    [
+     "305",
+     "305"
+    ]
+   ],
+   "about": "Generations, classes, races and the groups that shape who we are.",
+   "words": "generations|social class|race|ethnicity|identity",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67,
+   "from": "305",
+   "to": "305.908162",
+   "file": "305.json"
+  },
+  {
+   "id": "306",
+   "label": "Culture and Institutions",
+   "room": "300",
+   "range": "306",
+   "ranges": [
+    [
+     "306",
+     "306"
+    ]
+   ],
+   "about": "Culture, money, marriage, family and the habits that hold a society together.",
+   "words": "culture|family life|marriage|customs|institutions",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 76,
+   "from": "306",
+   "to": "306.9",
+   "file": "306.json"
+  },
+  {
+   "id": "307",
+   "label": "Communities",
+   "room": "300",
+   "range": "307 and more",
+   "ranges": [
+    [
+     "307",
+     "307"
+    ],
+    [
+     "361",
+     "361"
+    ],
+    [
+     "300",
+     "301"
+    ],
+    [
+     "304",
+     "304.1"
+    ],
+    [
+     "304.3",
+     "304.9"
+    ]
+   ],
+   "about": "Towns, cities and neighborhoods, and what makes them work.",
+   "words": "community|communities|cities|towns|neighborhoods|urban life|rural life",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 43,
+   "from": "301.1552",
+   "to": "361.92",
+   "file": "307.json"
+  },
+  {
+   "id": "320",
+   "label": "Politics",
+   "room": "300",
+   "range": "320, 321 to 329",
+   "ranges": [
+    [
+     "320",
+     "320"
+    ],
+    [
+     "321",
+     "329"
+    ]
+   ],
+   "about": "Government, political ideas and the people who argue about them.",
+   "words": "politics|political|government|democracy|policy|ideology",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 120,
+   "from": "320",
+   "to": "329.023730",
+   "file": "320.json"
+  },
+  {
+   "id": "332",
+   "label": "Money and Investing",
+   "room": "300",
+   "range": "330 to 332, 338.5",
+   "ranges": [
+    [
+     "330",
+     "332"
+    ],
+    [
+     "338.5",
+     "338.5"
+    ]
+   ],
+   "about": "Saving, investing, getting out of debt, and the history of banks and money.",
+   "words": "investing|investments|personal finance|saving money|budget|budgeting|get out of debt|debt|stocks|stock market|retirement|retirement planning|mutual funds|index funds|banks|banking|financial planning|money management|wall street|economics",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 95,
+   "from": "330",
+   "to": "338.542",
+   "file": "332.json"
+  },
+  {
+   "id": "338",
+   "label": "Companies and Industry",
+   "room": "300",
+   "range": "338 and more",
+   "ranges": [
+    [
+     "333",
+     "333.6"
+    ],
+    [
+     "338",
+     "338.0"
+    ],
+    [
+     "338.2",
+     "338.4"
+    ],
+    [
+     "338.6",
+     "339"
+    ],
+    [
+     "380",
+     "384.7"
+    ],
+    [
+     "384.9",
+     "384.9"
+    ]
+   ],
+   "about": "How famous companies rose and fell, and how the things we buy get made.",
+   "words": "companies|business history|industry|corporations|factories|manufacturing|startups|silicon valley|technology companies|economy|economics of business",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67,
+   "from": "338.04092",
+   "to": "384.5554",
+   "file": "338.json"
+  },
+  {
+   "id": "333.7",
+   "label": "Caring for the Earth",
+   "room": "500",
+   "range": "333.7 and more",
+   "ranges": [
+    [
+     "333.7",
+     "333.9"
+    ],
+    [
+     "304.2",
+     "304.2"
+    ],
+    [
+     "363.7",
+     "363.7"
+    ]
+   ],
+   "about": "Climate, oceans, wild places and the people looking after them.",
+   "words": "environment|climate|climate change|global warming|conservation|pollution|oceans|nature conservation|recycling|sustainability|fishing industry",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 56,
+   "from": "304.2",
+   "to": "363.75092",
+   "file": "333.7.json"
+  },
+  {
+   "id": "340",
+   "label": "Law and the Military",
+   "room": "300",
+   "range": "340 to 349, 355 to 359",
+   "ranges": [
+    [
+     "340",
+     "349"
+    ],
+    [
+     "355",
+     "359"
+    ]
+   ],
+   "about": "How law and courts work, famous cases, everyday legal help, and military history.",
+   "words": "law|legal|courts|supreme court|trials|lawyers|wills|legal help|military|army|navy|soldiers|war|armed forces|military history",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 71,
+   "from": "340.073",
+   "to": "359.984",
+   "file": "340.json"
+  },
+  {
+   "id": "362.5",
+   "label": "Justice and Social Problems",
+   "room": "300",
+   "range": "362.5 and more",
+   "ranges": [
+    [
+     "350",
+     "354"
+    ],
+    [
+     "360",
+     "360"
+    ],
+    [
+     "362.5",
+     "363.0"
+    ],
+    [
+     "363.2",
+     "363.6"
+    ],
+    [
+     "363.8",
+     "364.0"
+    ],
+    [
+     "364.2",
+     "369"
+    ]
+   ],
+   "about": "Courts, prisons, poverty and policing, and people trying to put things right.",
+   "words": "justice|prison|prisons|poverty|police|foster care|adoption system|homelessness|criminal justice|courts|wrongful conviction|social problems|disasters",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 61,
+   "from": "353.48092",
+   "to": "365.9747",
+   "file": "362.5.json"
+  },
+  {
+   "id": "362.1",
+   "label": "Caregiving and Living with Illness",
+   "room": "300",
+   "range": "362.1 to 362.4, 362 to 362.0",
+   "ranges": [
+    [
+     "362.1",
+     "362.4"
+    ],
+    [
+     "362",
+     "362.0"
+    ]
+   ],
+   "about": "For caregivers and for people living with illness or disability: practical help, hard-won wisdom and true stories.",
+   "words": "caregiving|caregiver|caring for parents|dementia care|hospice|end of life|disability|disabilities|living with illness|health care system|nursing homes",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 65,
+   "from": "362",
+   "to": "362.43092",
+   "file": "362.1.json"
+  },
+  {
+   "id": "610",
+   "label": "Doctors and Medicine",
+   "room": "600",
+   "range": "610 and more",
+   "ranges": [
+    [
+     "363.1",
+     "363.1"
+    ],
+    [
+     "610",
+     "610"
+    ],
+    [
+     "614",
+     "615"
+    ],
+    [
+     "617",
+     "618.91"
+    ]
+   ],
+   "about": "Doctors, patients, surgery and the long story of medicine.",
+   "words": "medicine|doctors|doctor|nurses|nursing|surgery|surgeons|hospitals|disease|diseases|epidemics|medical history",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 71,
+   "from": "363.119",
+   "to": "618.74009",
+   "file": "610.json"
+  },
+  {
+   "id": "364.1",
+   "label": "True Crime",
+   "room": "300",
+   "range": "364.1",
+   "ranges": [
+    [
+     "364.1",
+     "364.1"
+    ]
+   ],
+   "about": "Real crimes, the people who solved them and the trials that followed.",
+   "words": "true crime|murder cases|serial killers|detectives|heists|mafia|cold cases",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 104,
+   "from": "364.106",
+   "to": "364.177098",
+   "file": "364.1.json"
+  },
+  {
+   "id": "370",
+   "label": "Schools and Learning",
+   "room": "300",
+   "range": "370 to 379",
+   "ranges": [
+    [
+     "370",
+     "379"
+    ]
+   ],
+   "about": "How children learn, how schools work and the teachers who make a difference.",
+   "words": "schools|school|education|teaching|teachers|teacher|learning|classroom|homework|montessori|reading aloud|students",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 61,
+   "from": "370",
+   "to": "379.73",
+   "file": "370.json"
+  },
+  {
+   "id": "385",
+   "label": "Trains, Ships and Roads",
+   "room": "300",
+   "range": "385 to 388",
+   "ranges": [
+    [
+     "385",
+     "388"
+    ]
+   ],
+   "about": "Railroads, ships, canals and highways, and the people who built and rode them.",
+   "words": "trains|railroads|railroad|ships|shipping|boats|canals|roads|highways|route 66|transportation|transit",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 52,
+   "from": "385.0222",
+   "to": "388.474",
+   "file": "385.json"
+  },
+  {
+   "id": "390",
+   "label": "Customs, Holidays and Manners",
+   "room": "300",
+   "range": "390 to 395",
+   "ranges": [
+    [
+     "390",
+     "395"
+    ]
+   ],
+   "about": "How people celebrate, dress, eat and get along, here and around the world.",
+   "words": "customs|traditions|holidays|christmas|halloween|celebrations|etiquette|manners|weddings|fashion history|clothing history|food history",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 66,
+   "from": "390.0902",
+   "to": "395.59",
+   "file": "390.json"
+  },
+  {
+   "id": "398",
+   "label": "Folklore, Fairy Tales and Monsters",
+   "room": "300",
+   "range": "398",
+   "ranges": [
+    [
+     "398",
+     "398"
+    ]
+   ],
+   "about": "Folk tales, fairy tales, legends and the monsters of old stories.",
+   "words": "folklore|fairy tales|folk tales|legends|myths|monsters|vampires|werewolves|dragons",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 85,
+   "from": "398.0866",
+   "to": "398.469",
+   "file": "398.json"
+  },
+  {
+   "id": "420",
+   "label": "Words and English",
+   "room": "400",
+   "range": "420 and more",
+   "ranges": [
+    [
+     "420",
+     "428"
+    ],
+    [
+     "400",
+     "419"
+    ],
+    [
+     "429",
+     "499"
+    ]
+   ],
+   "about": "The English language, where words come from and how to use them well.",
+   "words": "words|english language|grammar|vocabulary|word origins|dictionary|punctuation",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 97,
+   "from": "400",
+   "to": "499.99",
+   "file": "420.json"
+  },
+  {
+   "id": "500",
+   "label": "Science for Everyone",
+   "room": "500",
+   "range": "500 to 507, 509",
+   "ranges": [
+    [
+     "500",
+     "507"
+    ],
+    [
+     "509",
+     "509"
+    ]
+   ],
+   "about": "Big ideas, great discoveries and curious questions from every corner of science.",
+   "words": "science|popular science|scientists|discoveries|history of science|experiments|general science",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 54,
+   "from": "500",
+   "to": "509.42274",
+   "file": "500.json"
+  },
+  {
+   "id": "510",
+   "label": "Numbers and Puzzles",
+   "room": "500",
+   "range": "510 to 519",
+   "ranges": [
+    [
+     "510",
+     "519"
+    ]
+   ],
+   "about": "Math for curious minds, from numbers and patterns to puzzles and probability.",
+   "words": "math|mathematics|numbers|puzzles|probability|geometry",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 77,
+   "from": "510",
+   "to": "519.542",
+   "file": "510.json"
+  },
+  {
+   "id": "520",
+   "label": "Stars and Space",
+   "room": "500",
+   "range": "520 to 529",
+   "ranges": [
+    [
+     "520",
+     "529"
+    ]
+   ],
+   "about": "Astronomy, the planets, the stars and exploring space.",
+   "words": "astronomy|stars|space|planets|universe|telescopes|moon|galaxies|space exploration",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 112,
+   "from": "520",
+   "to": "526.62092",
+   "file": "520.json"
+  },
+  {
+   "id": "530",
+   "label": "Physics and Time",
+   "room": "500",
+   "range": "530 to 539",
+   "ranges": [
+    [
+     "530",
+     "539"
+    ]
+   ],
+   "about": "Time, light, energy and the strange rules of the very small, explained in plain words.",
+   "words": "physics|quantum|quantum physics|relativity|einstein|time|gravity|black holes|energy|particles|atoms",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 83,
+   "from": "530",
+   "to": "539.754",
+   "file": "530.json"
+  },
+  {
+   "id": "540",
+   "label": "Chemistry and the Elements",
+   "room": "500",
+   "range": "540 to 549",
+   "ranges": [
+    [
+     "540",
+     "549"
+    ]
+   ],
+   "about": "The elements, how things react and the people who worked it out.",
+   "words": "chemistry|chemicals|elements|periodic table|molecules|radium|poisons",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 51,
+   "from": "540",
+   "to": "546.8",
+   "file": "540.json"
+  },
+  {
+   "id": "551",
+   "label": "Weather, Earth and Dinosaurs",
+   "room": "500",
+   "range": "551 to 569",
+   "ranges": [
+    [
+     "551",
+     "569"
+    ]
+   ],
+   "about": "Weather, volcanoes, rocks, oceans and the creatures that came before us.",
+   "words": "weather|earth science|volcanoes|earthquakes|rocks and minerals|geology|dinosaurs|fossils|oceans",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 101,
+   "from": "551",
+   "to": "569.986",
+   "file": "551.json"
+  },
+  {
+   "id": "570",
+   "label": "How Life Works",
+   "room": "500",
+   "range": "570 to 579, 508",
+   "ranges": [
+    [
+     "570",
+     "579"
+    ],
+    [
+     "508",
+     "508"
+    ]
+   ],
+   "about": "Biology, evolution, genes and the tiny living things all around us.",
+   "words": "biology|evolution|genetics|dna|cells|life science",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 119,
+   "from": "508",
+   "to": "579.60974",
+   "file": "570.json"
+  },
+  {
+   "id": "580",
+   "label": "Trees and Wildflowers",
+   "room": "500",
+   "range": "580 to 589",
+   "ranges": [
+    [
+     "580",
+     "589"
+    ]
+   ],
+   "about": "Trees, wildflowers, mushrooms and the plant world.",
+   "words": "trees|wildflowers|plants|botany|leaves|flowers",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 71,
+   "from": "580",
+   "to": "589.2223",
+   "file": "580.json"
+  },
+  {
+   "id": "590",
+   "label": "Birds and Animals",
+   "room": "500",
+   "range": "590 to 599",
+   "ranges": [
+    [
+     "590",
+     "599"
+    ]
+   ],
+   "about": "Birds, bird watching and the animals of the world.",
+   "words": "birds|birding|bird watching|animals|mammals|wildlife|zoology",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 198,
+   "from": "590",
+   "to": "599.938",
+   "file": "590.json"
+  },
+  {
+   "id": "613",
+   "label": "Healthy Living",
+   "room": "600",
+   "range": "613 and more",
+   "ranges": [
+    [
+     "611",
+     "612"
+    ],
+    [
+     "613",
+     "613"
+    ],
+    [
+     "616.8498",
+     "616.8498"
+    ]
+   ],
+   "about": "Exercise, sleep, good food and staying well as we get older.",
+   "words": "health|healthy living|exercise|fitness|working out|sleep|insomnia|nutrition|healthy eating|diet|yoga|strength training|weight lifting|stretching|walking|aging|healthy aging|longevity|wellness|the body",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 79,
+   "from": "611",
+   "to": "616.84982",
+   "file": "613.json"
+  },
+  {
+   "id": "616",
+   "label": "Health Conditions",
+   "room": "600",
+   "range": "616 and more",
+   "ranges": [
+    [
+     "616",
+     "616.8497"
+    ],
+    [
+     "616.86",
+     "616.88"
+    ],
+    [
+     "616.9",
+     "616.99"
+    ]
+   ],
+   "about": "Clear guides to common health conditions, and true stories of the people who live with them and study them.",
+   "words": "health conditions|chronic pain|arthritis|heart|heart disease|diabetes|memory loss|dementia|alzheimers|cancer|autoimmune|blood pressure",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 86,
+   "from": "616",
+   "to": "616.995",
+   "file": "616.json"
+  },
+  {
+   "id": "616.85",
+   "label": "Mental Health",
+   "room": "600",
+   "range": "616.85 and more",
+   "ranges": [
+    [
+     "616.8499",
+     "616.8521"
+    ],
+    [
+     "616.8523",
+     "616.8583"
+    ],
+    [
+     "616.8585",
+     "616.859"
+    ],
+    [
+     "616.89",
+     "616.89"
+    ]
+   ],
+   "about": "Depression, trauma, ADHD, autism and other ways the mind can struggle, and what helps.",
+   "words": "mental health|depression|trauma|ptsd|adhd|autism|bipolar|mental illness|schizophrenia|eating disorders",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 59,
+   "from": "616.8521",
+   "to": "616.898200",
+   "file": "616.85.json"
+  },
+  {
+   "id": "616.8522",
+   "label": "Anxiety, Worry and Panic",
+   "room": "600",
+   "range": "616.8522 to 616.85226",
+   "ranges": [
+    [
+     "616.8522",
+     "616.85226"
+    ]
+   ],
+   "about": "Calm, practical books on anxiety, worry, phobias and panic.",
+   "words": "anxiety|worry|worrying|panic|panic attacks|phobias|fears|nervousness",
+   "nook": "The Quiet Corner",
+   "door": "",
+   "door_sign": "",
+   "count": 39,
+   "kinds": [
+    "Start here",
+    "Workbooks",
+    "Personal stories",
+    "For families",
+    "Kinds of OCD",
+    "Science and history"
+   ],
+   "kindCounts": {
+    "Workbooks": 6,
+    "For families": 2,
+    "Kinds of OCD": 4,
+    "Science and history": 6,
+    "Personal stories": 5,
+    "Start here": 3
+   },
+   "from": "616.8522",
+   "to": "616.85225",
+   "file": "616.8522.json"
+  },
+  {
+   "id": "616.85227",
+   "label": "Living with OCD",
+   "room": "600",
+   "range": "616.85227",
+   "ranges": [
+    [
+     "616.85227",
+     "616.85227"
+    ]
+   ],
+   "about": "Books for people with OCD, the people who love them, and anyone curious about it.",
+   "words": "ocd|obsessive compulsive disorder|obsessive compulsive|obsessions|compulsions|intrusive thoughts",
+   "nook": "The Quiet Corner",
+   "door": "",
+   "door_sign": "",
+   "count": 41,
+   "kinds": [
+    "Start here",
+    "Workbooks",
+    "Personal stories",
+    "For families",
+    "Kinds of OCD",
+    "Science and history",
+    "For therapists"
+   ],
+   "kindCounts": {
+    "Personal stories": 11,
+    "Science and history": 4,
+    "Start here": 9,
+    "For families": 6,
+    "Workbooks": 6,
+    "Kinds of OCD": 2,
+    "For therapists": 1
+   },
+   "note": "These books are here to read and explore. They don't replace a doctor or therapist. The International OCD Foundation can help you find one.",
+   "note_link": "https://iocdf.org/find-help/",
+   "from": "616.85227",
+   "to": "616.852270",
+   "file": "616.85227.json"
+  },
+  {
+   "id": "616.8584",
+   "label": "Hoarding, Hair Pulling and Skin Picking",
+   "room": "600",
+   "range": "616.8584",
+   "ranges": [
+    [
+     "616.8584",
+     "616.8584"
+    ]
+   ],
+   "about": "Understanding hoarding, hair pulling and skin picking, with gentle help.",
+   "words": "hoarding|clutter|hair pulling|trichotillomania|skin picking|body focused repetitive behaviors",
+   "nook": "The Quiet Corner",
+   "door": "",
+   "door_sign": "",
+   "count": 23,
+   "kinds": [
+    "Start here",
+    "Personal stories",
+    "For families",
+    "Science and history"
+   ],
+   "kindCounts": {
+    "Science and history": 1,
+    "Personal stories": 2,
+    "Start here": 1,
+    "For families": 2
+   },
+   "from": "616.8584",
+   "to": "616.858406",
+   "file": "616.8584.json"
+  },
+  {
+   "id": "618.92",
+   "label": "OCD and Anxiety in Kids and Teens",
+   "room": "600",
+   "range": "618.92",
+   "ranges": [
+    [
+     "618.92",
+     "618.92"
+    ]
+   ],
+   "about": "Help for children and teens with OCD or anxiety, and for their parents.",
+   "words": "my child has ocd|child anxiety|kids ocd|teen anxiety|help for parents",
+   "nook": "The Quiet Corner",
+   "door": "",
+   "door_sign": "",
+   "count": 32,
+   "kinds": [
+    "Start here",
+    "Workbooks",
+    "Personal stories",
+    "For families",
+    "For therapists"
+   ],
+   "kindCounts": {
+    "Workbooks": 5,
+    "For families": 18,
+    "Start here": 1,
+    "Personal stories": 1,
+    "For therapists": 1
+   },
+   "from": "618.92",
+   "to": "618.9289",
+   "file": "618.92.json"
+  },
+  {
+   "id": "620",
+   "label": "Engineering, Cars and Flight",
+   "room": "600",
+   "range": "620 and more",
+   "ranges": [
+    [
+     "620",
+     "621.907"
+    ],
+    [
+     "621.909",
+     "629"
+    ],
+    [
+     "600",
+     "609"
+    ],
+    [
+     "660",
+     "663"
+    ],
+    [
+     "665",
+     "673"
+    ],
+    [
+     "675",
+     "679"
+    ],
+    [
+     "681",
+     "683"
+    ]
+   ],
+   "about": "How things are built and how they work: bridges, machines, cars, airplanes and rockets.",
+   "words": "engineering|how things work|inventions|bridges|machines|cars|automobiles|car repair|airplanes|aviation|flight|rockets|space travel|spaceflight|apollo|moon landing|nasa",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 80,
+   "from": "609",
+   "to": "677.028245",
+   "file": "620.json"
+  },
+  {
+   "id": "630",
+   "label": "Farms and Farming",
+   "room": "600",
+   "range": "630 and more",
+   "ranges": [
+    [
+     "630",
+     "634"
+    ],
+    [
+     "338.1",
+     "338.1"
+    ],
+    [
+     "637",
+     "639"
+    ]
+   ],
+   "about": "Farm life, good soil and the people who grow our food.",
+   "words": "farms|farm|farming|farmers|agriculture|soil|homesteading|small farms|country life",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 69,
+   "from": "338.1",
+   "to": "639.920917",
+   "file": "630.json"
+  },
+  {
+   "id": "635",
+   "label": "Gardening",
+   "room": "600",
+   "range": "635",
+   "ranges": [
+    [
+     "635",
+     "635"
+    ]
+   ],
+   "about": "Vegetables, flowers, lawns and how to help a garden grow.",
+   "words": "gardening|garden|vegetable garden|flower garden|houseplants|roses|composting",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 93,
+   "from": "635",
+   "to": "635.9676",
+   "file": "635.json"
+  },
+  {
+   "id": "636",
+   "label": "Dogs, Cats and Other Pets",
+   "room": "600",
+   "range": "636",
+   "ranges": [
+    [
+     "636",
+     "636"
+    ]
+   ],
+   "about": "Caring for and understanding dogs, cats, horses and other animals we live with.",
+   "words": "pets|pet care|dog training|cats|horses|puppies|kittens",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 106,
+   "from": "636",
+   "to": "636.97725",
+   "file": "636.json"
+  },
+  {
+   "id": "640",
+   "label": "Around the House",
+   "room": "600",
+   "range": "640, 643 to 648",
+   "ranges": [
+    [
+     "640",
+     "640"
+    ],
+    [
+     "643",
+     "648"
+    ]
+   ],
+   "about": "Cleaning, tidying, home repair, sewing and keeping house.",
+   "words": "housekeeping|cleaning|house cleaning|decluttering|clutter|organizing|tidying|laundry|stains|home repair|home maintenance|sewing|household|homemaking|home organization",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67,
+   "from": "640",
+   "to": "648.8",
+   "file": "640.json"
+  },
+  {
+   "id": "641.2",
+   "label": "Food and Drink",
+   "room": "600",
+   "range": "641.2 to 641.3",
+   "ranges": [
+    [
+     "641.2",
+     "641.3"
+    ]
+   ],
+   "about": "Wine, beer, coffee, tea and the stories behind what we eat and drink.",
+   "words": "wine|beer|coffee|tea|spirits|whiskey|drinks|beverages|food science|ingredients",
+   "nook": "Bright Kitchen",
+   "door": "",
+   "door_sign": "",
+   "count": 46,
+   "from": "641.22",
+   "to": "641.38",
+   "file": "641.2.json"
+  },
+  {
+   "id": "641.5",
+   "label": "Everyday Cooking",
+   "room": "600",
+   "range": "641.5 and more",
+   "ranges": [
+    [
+     "641.5",
+     "641.5"
+    ],
+    [
+     "641",
+     "641.1"
+    ],
+    [
+     "641.9",
+     "642"
+    ],
+    [
+     "664",
+     "664"
+    ]
+   ],
+   "about": "Cookbooks for every day, from the basics to dinner for a crowd.",
+   "words": "cooking|cookbooks|recipes|easy recipes|dinner ideas|how to cook|kitchen basics",
+   "nook": "Bright Kitchen",
+   "door": "",
+   "door_sign": "",
+   "count": 248,
+   "from": "641",
+   "to": "664.07",
+   "file": "641.5.json"
+  },
+  {
+   "id": "641.6",
+   "label": "Fish, Meat and Vegetables",
+   "room": "600",
+   "range": "641.6, 641.7",
+   "ranges": [
+    [
+     "641.6",
+     "641.6"
+    ],
+    [
+     "641.7",
+     "641.7"
+    ]
+   ],
+   "about": "Cooking by ingredient: fish and seafood, meat, poultry and vegetables.",
+   "words": "cooking vegetables|vegetable recipes|meat recipes|chicken recipes|seafood|fish cooking|grilling",
+   "nook": "Bright Kitchen",
+   "door": "",
+   "door_sign": "",
+   "count": 54,
+   "from": "641.61",
+   "to": "641.774",
+   "file": "641.6.json"
+  },
+  {
+   "id": "641.8",
+   "label": "Breads, Soups and Desserts",
+   "room": "600",
+   "range": "641.8",
+   "ranges": [
+    [
+     "641.8",
+     "641.8"
+    ]
+   ],
+   "about": "Baking bread, simmering soups and making something sweet.",
+   "words": "baking|bread|soups|soup recipes|desserts|cakes|cookies|pies|canning",
+   "nook": "Bright Kitchen",
+   "door": "",
+   "door_sign": "",
+   "count": 59,
+   "from": "641.813",
+   "to": "641.874",
+   "file": "641.8.json"
+  },
+  {
+   "id": "649",
+   "label": "Raising Children",
+   "room": "600",
+   "range": "649",
+   "ranges": [
+    [
+     "649",
+     "649"
+    ]
+   ],
+   "about": "Babies, toddlers, teenagers and everything parents ask about.",
+   "words": "parenting|raising children|raising kids|babies|baby|newborn|infants|toddlers|toddler|teenagers|teens|child care|discipline|siblings|new parents|baby sleep",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 59,
+   "from": "649.1",
+   "to": "649.7",
+   "file": "649.json"
+  },
+  {
+   "id": "650",
+   "label": "Work and Small Business",
+   "room": "600",
+   "range": "650 to 659",
+   "ranges": [
+    [
+     "650",
+     "659"
+    ]
+   ],
+   "about": "Careers, leading people and running a small business, with sound everyday advice.",
+   "words": "work|careers|career|job hunting|jobs|resume|management|leadership|small business|starting a business|business|marketing|advertising",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 74,
+   "from": "650.028553",
+   "to": "659.1042",
+   "file": "650.json"
+  },
+  {
+   "id": "684",
+   "label": "Woodworking",
+   "room": "600",
+   "range": "684 and more",
+   "ranges": [
+    [
+     "684",
+     "684"
+    ],
+    [
+     "674",
+     "674"
+    ],
+    [
+     "621.908",
+     "621.908"
+    ],
+    [
+     "694",
+     "694"
+    ]
+   ],
+   "about": "Furniture, workbenches, hand tools and how to use them well.",
+   "words": "woodworking|wood|carpentry|furniture making|workbench|hand tools|joinery|cabinets",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 48,
+   "from": "621.908",
+   "to": "694.6",
+   "file": "684.json"
+  },
+  {
+   "id": "700",
+   "label": "Art History and Sculpture",
+   "room": "700",
+   "range": "700 to 709, 730 to 739",
+   "ranges": [
+    [
+     "700",
+     "709"
+    ],
+    [
+     "730",
+     "739"
+    ]
+   ],
+   "about": "The story of art and the artists who made it, plus sculpture, pottery and jewelry.",
+   "words": "art history|art|artists|museums|sculpture|pottery|ceramics|jewelry|modern art|renaissance art",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 64,
+   "from": "700.1",
+   "to": "739.2709",
+   "file": "700.json"
+  },
+  {
+   "id": "720",
+   "label": "Buildings",
+   "room": "700",
+   "range": "720 and more",
+   "ranges": [
+    [
+     "720",
+     "729"
+    ],
+    [
+     "690",
+     "693"
+    ],
+    [
+     "710",
+     "719"
+    ]
+   ],
+   "about": "Architecture and great buildings, from cathedrals and skyscrapers to everyday houses.",
+   "words": "architecture|buildings|architects|houses|skyscrapers|cathedrals|frank lloyd wright|home styles",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 64,
+   "from": "690.837",
+   "to": "728.922097",
+   "file": "720.json"
+  },
+  {
+   "id": "740",
+   "label": "Drawing, Comics and Crafts",
+   "room": "700",
+   "range": "740 and more",
+   "ranges": [
+    [
+     "740",
+     "745"
+    ],
+    [
+     "680",
+     "680"
+    ],
+    [
+     "685",
+     "686"
+    ],
+    [
+     "688",
+     "688"
+    ]
+   ],
+   "about": "Drawing, cartooning, comics and handmade crafts.",
+   "words": "drawing|how to draw|comics|cartooning|crafts|paper crafts|calligraphy",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 117,
+   "from": "686.2092",
+   "to": "745.92252",
+   "file": "740.json"
+  },
+  {
+   "id": "746",
+   "label": "Knitting, Crochet and Quilting",
+   "room": "700",
+   "range": "746, 687",
+   "ranges": [
+    [
+     "746",
+     "746"
+    ],
+    [
+     "687",
+     "687"
+    ]
+   ],
+   "about": "Patterns and know-how for knitting, crochet, quilting, sewing crafts and needlework.",
+   "words": "knitting|crochet|quilting|quilts|needlework|embroidery|yarn|cross stitch",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 83,
+   "from": "687.044097",
+   "to": "746.92092",
+   "file": "746.json"
+  },
+  {
+   "id": "747",
+   "label": "Decorating and Antiques",
+   "room": "700",
+   "range": "747 to 749",
+   "ranges": [
+    [
+     "747",
+     "749"
+    ]
+   ],
+   "about": "Comfortable rooms, good furniture and old things to treasure.",
+   "words": "decorating|interior design|home decor|antiques|furniture|collectibles|decorating ideas",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 43,
+   "from": "747",
+   "to": "749.223",
+   "file": "747.json"
+  },
+  {
+   "id": "750",
+   "label": "Painting and Painters",
+   "room": "700",
+   "range": "750 to 759",
+   "ranges": [
+    [
+     "750",
+     "759"
+    ]
+   ],
+   "about": "Painting techniques and the great painters.",
+   "words": "painting|painters|watercolor|oil painting|art history|artists",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 69,
+   "from": "751.422",
+   "to": "759.972",
+   "file": "750.json"
+  },
+  {
+   "id": "770",
+   "label": "Photography",
+   "room": "700",
+   "range": "770 to 779",
+   "ranges": [
+    [
+     "770",
+     "779"
+    ]
+   ],
+   "about": "Taking better pictures and the photographers who inspire.",
+   "words": "photography|photographs|cameras|photographers",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 54,
+   "from": "770",
+   "to": "779.9968",
+   "file": "770.json"
+  },
+  {
+   "id": "780",
+   "label": "Music",
+   "room": "700",
+   "range": "780 to 789",
+   "ranges": [
+    [
+     "780",
+     "789"
+    ]
+   ],
+   "about": "Music of every kind, the people who make it and how to play.",
+   "words": "music|musicians|rock music|jazz|country music|classical music|guitar|piano",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 187,
+   "from": "780.15",
+   "to": "788.92165092",
+   "file": "780.json"
+  },
+  {
+   "id": "791",
+   "label": "Movies and Television",
+   "room": "700",
+   "range": "791 and more",
+   "ranges": [
+    [
+     "791",
+     "791"
+    ],
+    [
+     "790",
+     "790"
+    ],
+    [
+     "384.8",
+     "384.8"
+    ]
+   ],
+   "about": "Movies, television, the stars and how shows get made.",
+   "words": "movies|films|television|tv shows|cinema|hollywood|actors|filmmaking",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 159,
+   "from": "384.8",
+   "to": "791.53",
+   "file": "791.json"
+  },
+  {
+   "id": "792",
+   "label": "Theater and Dance",
+   "room": "700",
+   "range": "792",
+   "ranges": [
+    [
+     "792",
+     "792"
+    ]
+   ],
+   "about": "The stage: plays, Broadway musicals, acting, ballet and dance.",
+   "words": "theater|theatre|broadway|musicals|acting|actors|plays|dance|ballet|stage",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 75,
+   "from": "792.01",
+   "to": "792.820924",
+   "file": "792.json"
+  },
+  {
+   "id": "793",
+   "label": "Games, Sports and the Outdoors",
+   "room": "700",
+   "range": "793 to 799",
+   "ranges": [
+    [
+     "793",
+     "799"
+    ]
+   ],
+   "about": "Games, puzzles, sports, fishing, hunting and getting outdoors.",
+   "words": "games|sports|baseball|football|fishing|hunting|hiking|camping|chess|card games",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 205,
+   "from": "793",
+   "to": "799.29756",
+   "file": "793.json"
+  },
+  {
+   "id": "809",
+   "label": "About Great Books and Writers",
+   "room": "800",
+   "range": "809 and more",
+   "ranges": [
+    [
+     "800",
+     "807"
+    ],
+    [
+     "809",
+     "810"
+    ],
+    [
+     "812",
+     "813"
+    ],
+    [
+     "820",
+     "820"
+    ],
+    [
+     "822",
+     "823"
+    ],
+    [
+     "830",
+     "830"
+    ],
+    [
+     "832",
+     "840"
+    ],
+    [
+     "842",
+     "850"
+    ],
+    [
+     "852",
+     "860"
+    ],
+    [
+     "862",
+     "890"
+    ],
+    [
+     "891",
+     "891.43"
+    ],
+    [
+     "891.45",
+     "891.54"
+    ],
+    [
+     "891.56",
+     "895.10"
+    ],
+    [
+     "895.12",
+     "895.60"
+    ],
+    [
+     "895.62",
+     "899"
+    ]
+   ],
+   "about": "Books about favorite authors, from Shakespeare to Jane Austen, and the joy of reading.",
+   "words": "literature|shakespeare|jane austen|authors|literary criticism|plays|about books|reading",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 127,
+   "from": "801.3",
+   "to": "891.733",
+   "file": "809.json"
+  },
+  {
+   "id": "808",
+   "label": "Writing",
+   "room": "800",
+   "range": "808",
+   "ranges": [
+    [
+     "808",
+     "808"
+    ]
+   ],
+   "about": "How to write well: stories, memoirs, speeches and more.",
+   "words": "writing|how to write|creative writing|writing tips|public speaking",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67,
+   "from": "808",
+   "to": "808.882",
+   "file": "808.json"
+  },
+  {
+   "id": "811",
+   "label": "Poetry",
+   "room": "800",
+   "range": "811 and more",
+   "ranges": [
+    [
+     "811",
+     "811"
+    ],
+    [
+     "821",
+     "821"
+    ],
+    [
+     "831",
+     "831"
+    ],
+    [
+     "841",
+     "841"
+    ],
+    [
+     "851",
+     "851"
+    ],
+    [
+     "861",
+     "861"
+    ],
+    [
+     "891.44",
+     "891.44"
+    ],
+    [
+     "891.55",
+     "891.55"
+    ],
+    [
+     "895.11",
+     "895.11"
+    ],
+    [
+     "895.61",
+     "895.61"
+    ]
+   ],
+   "about": "American poetry, from the classics to today.",
+   "words": "poetry|poems|poets|american poetry",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 159,
+   "from": "811",
+   "to": "895.613208",
+   "file": "811.json"
+  },
+  {
+   "id": "814",
+   "label": "Essays and Humor",
+   "room": "800",
+   "range": "814 to 818, 824 to 828",
+   "ranges": [
+    [
+     "814",
+     "818"
+    ],
+    [
+     "824",
+     "828"
+    ]
+   ],
+   "about": "Essays, letters and funny writing by American authors.",
+   "words": "essays|humor|funny books|humorous essays|letters",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 130,
+   "from": "814.3",
+   "to": "828.9203",
+   "file": "814.json"
+  },
+  {
+   "id": "900",
+   "label": "The Story of the World",
+   "room": "900",
+   "range": "900 to 906, 908 to 909",
+   "ranges": [
+    [
+     "900",
+     "906"
+    ],
+    [
+     "908",
+     "909"
+    ]
+   ],
+   "about": "The whole of human history, told from the beginning.",
+   "words": "world history|history of the world|civilization|human history",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 51,
+   "from": "901",
+   "to": "909.831",
+   "file": "900.json"
+  },
+  {
+   "id": "910",
+   "label": "Travel and Adventure",
+   "room": "900",
+   "range": "910 to 919",
+   "ranges": [
+    [
+     "910",
+     "919"
+    ]
+   ],
+   "about": "Travel stories, explorers and guides to places near and far.",
+   "words": "travel|travel stories|explorers|adventure travel|travel guides|road trips",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 172,
+   "from": "910",
+   "to": "919.890409",
+   "file": "910.json"
+  },
+  {
+   "id": "920",
+   "label": "Life Stories",
+   "room": "900",
+   "range": "920, 921 to 928",
+   "ranges": [
+    [
+     "920",
+     "920"
+    ],
+    [
+     "921",
+     "928"
+    ]
+   ],
+   "about": "Biographies of remarkable people from many walks of life.",
+   "words": "biography|biographies|life stories|famous people",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 45,
+   "from": "920",
+   "to": "928.2",
+   "file": "920.json"
+  },
+  {
+   "id": "929",
+   "label": "Family History",
+   "room": "900",
+   "range": "929, 907.2",
+   "ranges": [
+    [
+     "929",
+     "929"
+    ],
+    [
+     "907.2",
+     "907.2"
+    ]
+   ],
+   "about": "Tracing your family tree, reading old records and what your last name means.",
+   "words": "genealogy|family history|family tree|ancestry|ancestors|surnames|last names|dna testing|ancestry dna",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 48,
+   "from": "907.2",
+   "to": "929.5",
+   "file": "929.json"
+  },
+  {
+   "id": "930",
+   "label": "The Ancient World",
+   "room": "900",
+   "range": "930 to 939",
+   "ranges": [
+    [
+     "930",
+     "939"
+    ]
+   ],
+   "about": "Egypt, Greece, Rome, Mesopotamia and the people who came before them.",
+   "words": "ancient history|ancient world|ancient egypt|egypt|pharaohs|pyramids|cleopatra|ancient greece|greeks|sparta|ancient rome|rome|roman empire|romans|caesar|mesopotamia|babylon|sumerians|archaeology|prehistory",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 67,
+   "from": "930",
+   "to": "939.73",
+   "file": "930.json"
+  },
+  {
+   "id": "940",
+   "label": "Europe and Britain",
+   "room": "900",
+   "range": "940 to 940.4, 941 to 949",
+   "ranges": [
+    [
+     "940",
+     "940.4"
+    ],
+    [
+     "941",
+     "949"
+    ]
+   ],
+   "about": "The long story of Europe, from the Middle Ages and World War I to Britain, France, Germany, Russia and beyond.",
+   "words": "europe|european history|britain|england|british history|ireland|scotland|france|germany|russia|italy|spain|medieval|middle ages|world war 1|world war i|first world war|wwi|ww1",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 183,
+   "from": "940",
+   "to": "949.61",
+   "file": "940.json"
+  },
+  {
+   "id": "940.5",
+   "label": "World War II",
+   "room": "900",
+   "range": "940.5",
+   "ranges": [
+    [
+     "940.5",
+     "940.5"
+    ]
+   ],
+   "about": "The Second World War, its battles and the people who lived through it.",
+   "words": "world war ii|ww2|wwii|second world war|world war 2|holocaust|d day",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 147,
+   "from": "940.53",
+   "to": "940.55",
+   "file": "940.5.json"
+  },
+  {
+   "id": "950",
+   "label": "Asia",
+   "room": "900",
+   "range": "950 to 959",
+   "ranges": [
+    [
+     "950",
+     "959"
+    ]
+   ],
+   "about": "China, Japan, India, Korea, the Middle East and Southeast Asia.",
+   "words": "asia|china|chinese history|japan|india|korea|vietnam|middle east|israel|iran|iraq|afghanistan",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 90,
+   "from": "950",
+   "to": "959.70438",
+   "file": "950.json"
+  },
+  {
+   "id": "960",
+   "label": "Africa",
+   "room": "900",
+   "range": "960 to 969",
+   "ranges": [
+    [
+     "960",
+     "969"
+    ]
+   ],
+   "about": "The history and peoples of Africa, north to south.",
+   "words": "africa|african history|egypt history|south africa|nigeria|kenya|ethiopia|congo",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 52,
+   "from": "960",
+   "to": "968.910409",
+   "file": "960.json"
+  },
+  {
+   "id": "970",
+   "label": "Native American History",
+   "room": "900",
+   "range": "970 and more",
+   "ranges": [
+    [
+     "970",
+     "970"
+    ],
+    [
+     "973.0497",
+     "973.0497"
+    ],
+    [
+     "977.00497",
+     "977.00497"
+    ],
+    [
+     "978.00497",
+     "978.00497"
+    ],
+    [
+     "979.00497",
+     "979.00497"
+    ]
+   ],
+   "about": "The first peoples of North America, their history and their lives today.",
+   "words": "native american|native americans|native american history|american indians|indigenous|indigenous peoples|first nations|lakota|sioux|comanche|ojibwe|crazy horse|wounded knee|tribes",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 44,
+   "from": "970.004",
+   "to": "979.004972",
+   "file": "970.json"
+  },
+  {
+   "id": "972",
+   "label": "Latin America",
+   "room": "900",
+   "range": "972, 980 to 989",
+   "ranges": [
+    [
+     "972",
+     "972"
+    ],
+    [
+     "980",
+     "989"
+    ]
+   ],
+   "about": "Mexico, Central America, the Caribbean and South America.",
+   "words": "latin america|mexico|mexican history|caribbean|cuba|central america|south america|brazil|argentina|peru|chile",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 49,
+   "from": "972",
+   "to": "986.1",
+   "file": "972.json"
+  },
+  {
+   "id": "973",
+   "label": "American History",
+   "room": "900",
+   "range": "973 to 973.0496, 973.0498 to 973.99",
+   "ranges": [
+    [
+     "973",
+     "973.0496"
+    ],
+    [
+     "973.0498",
+     "973.99"
+    ]
+   ],
+   "about": "The story of the United States from the colonies to today.",
+   "words": "american history|united states history|us history|american revolution|presidents",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 224,
+   "from": "973",
+   "to": "973.933092",
+   "file": "973.json"
+  },
+  {
+   "id": "974",
+   "label": "Around the States",
+   "room": "900",
+   "range": "974 and more",
+   "ranges": [
+    [
+     "974",
+     "977.00496"
+    ],
+    [
+     "977.00498",
+     "977.4"
+    ],
+    [
+     "977.6",
+     "978.00496"
+    ],
+    [
+     "978.00498",
+     "979.00496"
+    ],
+    [
+     "979.00498",
+     "979.99"
+    ]
+   ],
+   "about": "The history of American places, from New England and the South to Texas, the Midwest and the West.",
+   "words": "state history|new england|the south|southern history|texas|the midwest|the west|the old west|california|new york history|alaska|chicago|minnesota|michigan",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 106,
+   "from": "974.088285",
+   "to": "979.8",
+   "file": "974.json"
+  },
+  {
+   "id": "977.5",
+   "label": "Wisconsin",
+   "room": "900",
+   "range": "977.5",
+   "ranges": [
+    [
+     "977.5",
+     "977.5"
+    ]
+   ],
+   "about": "The history, places and people of Wisconsin.",
+   "words": "wisconsin|badger state|milwaukee|madison|green bay|door county",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 37,
+   "from": "977.5",
+   "to": "977.595",
+   "file": "977.5.json"
+  },
+  {
+   "id": "2001",
+   "label": "Literary Fiction",
+   "room": "F",
+   "range": "FIC LIT",
+   "ranges": [
+    [
+     "2001",
+     "2001"
+    ]
+   ],
+   "about": "Modern novels about people and how they live, including many prize winners and book club picks.",
+   "words": "literary fiction|literature|literary|book club|book club books|prize winners|novel|novels|contemporary fiction",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 1212,
+   "code": "LIT",
+   "from": "2001",
+   "to": "2001",
+   "file": "2001.json"
+  },
+  {
+   "id": "2002",
+   "label": "Women's Fiction",
+   "room": "F",
+   "range": "FIC WOM",
+   "ranges": [
+    [
+     "2002",
+     "2002"
+    ]
+   ],
+   "about": "Stories of women, families and friends, love and second chances.",
+   "words": "women's fiction|womens fiction|chick lit|family saga|friendship stories|beach read|beach reads",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 401,
+   "code": "WOM",
+   "from": "2002",
+   "to": "2002",
+   "file": "2002.json"
+  },
+  {
+   "id": "2003",
+   "label": "Mysteries",
+   "room": "F",
+   "range": "FIC MYS",
+   "ranges": [
+    [
+     "2003",
+     "2003"
+    ]
+   ],
+   "about": "Detectives, clues and murders to solve.",
+   "words": "mystery|mysteries|whodunit|whodunits|detective|detectives|detective stories|cozy mystery|cozy mysteries|crime fiction|murder mystery|murder mysteries",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 894,
+   "code": "MYS",
+   "from": "2003",
+   "to": "2003",
+   "file": "2003.json"
+  },
+  {
+   "id": "2004",
+   "label": "Thrillers",
+   "room": "F",
+   "range": "FIC THR",
+   "ranges": [
+    [
+     "2004",
+     "2004"
+    ]
+   ],
+   "about": "Chases, spies, courtrooms and secrets that keep the pages turning.",
+   "words": "thriller|thrillers|suspense|spy novels|spy stories|legal thriller|psychological thriller|action|page turner",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 751,
+   "code": "THR",
+   "from": "2004",
+   "to": "2004",
+   "file": "2004.json"
+  },
+  {
+   "id": "2005",
+   "label": "Horror",
+   "room": "F",
+   "range": "FIC HOR",
+   "ranges": [
+    [
+     "2005",
+     "2005"
+    ]
+   ],
+   "about": "Scary stories, from quiet chills to monsters in the dark.",
+   "words": "horror|scary stories|scary books|vampire novels|zombies|monster stories|horror novels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 397,
+   "code": "HOR",
+   "from": "2005",
+   "to": "2005",
+   "file": "2005.json"
+  },
+  {
+   "id": "2006",
+   "label": "Romance",
+   "room": "F",
+   "range": "FIC ROM",
+   "ranges": [
+    [
+     "2006",
+     "2006"
+    ]
+   ],
+   "about": "Love stories of every kind, with happy endings.",
+   "words": "romance|romances|romance novels|love stories|love story|romantic comedy|rom com|regency romance",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 599,
+   "code": "ROM",
+   "from": "2006",
+   "to": "2006",
+   "file": "2006.json"
+  },
+  {
+   "id": "2007",
+   "label": "Science Fiction",
+   "room": "F",
+   "range": "FIC SCI",
+   "ranges": [
+    [
+     "2007",
+     "2007"
+    ]
+   ],
+   "about": "Space, robots, other worlds and the far future.",
+   "words": "science fiction|sci fi|scifi|sci-fi|space opera|dystopia|dystopian|robots|time travel|aliens fiction",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 661,
+   "code": "SCI",
+   "from": "2007",
+   "to": "2007",
+   "file": "2007.json"
+  },
+  {
+   "id": "2008",
+   "label": "Fantasy",
+   "room": "F",
+   "range": "FIC FAN",
+   "ranges": [
+    [
+     "2008",
+     "2008"
+    ]
+   ],
+   "about": "Magic, dragons, quests and kingdoms.",
+   "words": "fantasy|fantasy novels|dragons|wizards|magic stories|epic fantasy|urban fantasy|fairies",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 687,
+   "code": "FAN",
+   "from": "2008",
+   "to": "2008",
+   "file": "2008.json"
+  },
+  {
+   "id": "2009",
+   "label": "Historical Fiction",
+   "room": "F",
+   "range": "FIC HIS",
+   "ranges": [
+    [
+     "2009",
+     "2009"
+    ]
+   ],
+   "about": "Novels set in the past, from ancient times to the last century.",
+   "words": "historical fiction|historical novels|war novels|world war ii fiction|period novels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 707,
+   "code": "HIS",
+   "from": "2009",
+   "to": "2009",
+   "file": "2009.json"
+  },
+  {
+   "id": "2010",
+   "label": "Young Adult",
+   "room": "F",
+   "range": "FIC YA",
+   "ranges": [
+    [
+     "2010",
+     "2010"
+    ]
+   ],
+   "about": "Novels for teens that plenty of grown-ups read too.",
+   "words": "young adult|ya|teen books|teen novels|teen fiction|books for teens",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 572,
+   "code": "YA",
+   "from": "2010",
+   "to": "2010",
+   "file": "2010.json"
+  },
+  {
+   "id": "2011",
+   "label": "Funny Novels",
+   "room": "F",
+   "range": "FIC FUN",
+   "ranges": [
+    [
+     "2011",
+     "2011"
+    ]
+   ],
+   "about": "Novels to make you laugh.",
+   "words": "humor fiction|funny novels|funny books|comic novels|satire",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 368,
+   "code": "FUN",
+   "from": "2011",
+   "to": "2011",
+   "file": "2011.json"
+  },
+  {
+   "id": "2012",
+   "label": "Westerns",
+   "room": "F",
+   "range": "FIC WES",
+   "ranges": [
+    [
+     "2012",
+     "2012"
+    ]
+   ],
+   "about": "Cowboys, ranches, outlaws and open country.",
+   "words": "western|westerns|cowboy books|cowboy stories|cowboys fiction|western novels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 220,
+   "code": "WES",
+   "from": "2012",
+   "to": "2012",
+   "file": "2012.json"
+  },
+  {
+   "id": "2013",
+   "label": "Short Stories",
+   "room": "F",
+   "range": "FIC SHO",
+   "ranges": [
+    [
+     "2013",
+     "2013"
+    ]
+   ],
+   "about": "Collections you can read one story at a time.",
+   "words": "short stories|short story|short story collections|story collections",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 326,
+   "code": "SHO",
+   "from": "2013",
+   "to": "2013",
+   "file": "2013.json"
+  },
+  {
+   "id": "2014",
+   "label": "Faith and Inspiration",
+   "room": "F",
+   "range": "FIC INS",
+   "ranges": [
+    [
+     "2014",
+     "2014"
+    ]
+   ],
+   "about": "Christian and inspirational novels.",
+   "words": "christian fiction|inspirational fiction|amish fiction|amish romance|faith fiction|clean reads",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 291,
+   "code": "INS",
+   "from": "2014",
+   "to": "2014",
+   "file": "2014.json"
+  },
+  {
+   "id": "2015",
+   "label": "Free Classic Fiction",
+   "room": "F",
+   "range": "FIC CLA",
+   "ranges": [
+    [
+     "2015",
+     "2015"
+    ]
+   ],
+   "about": "The great old novels. Every one here is free to read online at Project Gutenberg.",
+   "words": "classics|classic fiction|classic novels|classic books|free novels|free classics|free fiction|old novels|great books|victorian novels",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 613,
+   "code": "CLA",
+   "from": "2015",
+   "to": "2015",
+   "file": "2015.json"
+  },
+  {
+   "id": "2016",
+   "label": "Children's Books",
+   "room": "F",
+   "range": "FIC KID",
+   "ranges": [
+    [
+     "2016",
+     "2016"
+    ]
+   ],
+   "about": "Picture books, chapter books and stories kids grow up on, from Pooh to Harry Potter.",
+   "words": "children's books|childrens books|kids books|books for kids|children|kids|picture books|chapter books|middle grade|harry potter|narnia|bedtime stories",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 1092,
+   "code": "KID",
+   "from": "2016",
+   "to": "2016",
+   "file": "2016.json"
+  },
+  {
+   "id": "2017",
+   "label": "More Great Classics",
+   "room": "F",
+   "range": "FIC GRT",
+   "ranges": [
+    [
+     "2017",
+     "2017"
+    ]
+   ],
+   "about": "Old masters and modern giants from before 1930, beyond the free shelf.",
+   "words": "more classics|great classics|world classics|world literature|epic poems",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 31,
+   "code": "GRT",
+   "from": "2017",
+   "to": "2017",
+   "file": "2017.json"
+  },
+  {
+   "id": "2101",
+   "label": "Authors A",
+   "room": "FA",
+   "range": "FIC A",
+   "ranges": [
+    [
+     "2101",
+     "2101"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with A.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 436,
+   "code": "A",
+   "az": "A",
+   "from": "2101",
+   "to": "2101",
+   "file": "2101.json"
+  },
+  {
+   "id": "2102",
+   "label": "Authors B",
+   "room": "FA",
+   "range": "FIC B",
+   "ranges": [
+    [
+     "2102",
+     "2102"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with B.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 808,
+   "code": "B",
+   "az": "B",
+   "from": "2102",
+   "to": "2102",
+   "file": "2102.json"
+  },
+  {
+   "id": "2103",
+   "label": "Authors C",
+   "room": "FA",
+   "range": "FIC C",
+   "ranges": [
+    [
+     "2103",
+     "2103"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with C.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 852,
+   "code": "C",
+   "az": "C",
+   "from": "2103",
+   "to": "2103",
+   "file": "2103.json"
+  },
+  {
+   "id": "2104",
+   "label": "Authors D",
+   "room": "FA",
+   "range": "FIC D",
+   "ranges": [
+    [
+     "2104",
+     "2104"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with D.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 498,
+   "code": "D",
+   "az": "D",
+   "from": "2104",
+   "to": "2104",
+   "file": "2104.json"
+  },
+  {
+   "id": "2105",
+   "label": "Authors E",
+   "room": "FA",
+   "range": "FIC E",
+   "ranges": [
+    [
+     "2105",
+     "2105"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with E.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 185,
+   "code": "E",
+   "az": "E",
+   "from": "2105",
+   "to": "2105",
+   "file": "2105.json"
+  },
+  {
+   "id": "2106",
+   "label": "Authors F",
+   "room": "FA",
+   "range": "FIC F",
+   "ranges": [
+    [
+     "2106",
+     "2106"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with F.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 381,
+   "code": "F",
+   "az": "F",
+   "from": "2106",
+   "to": "2106",
+   "file": "2106.json"
+  },
+  {
+   "id": "2107",
+   "label": "Authors G",
+   "room": "FA",
+   "range": "FIC G",
+   "ranges": [
+    [
+     "2107",
+     "2107"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with G.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 515,
+   "code": "G",
+   "az": "G",
+   "from": "2107",
+   "to": "2107",
+   "file": "2107.json"
+  },
+  {
+   "id": "2108",
+   "label": "Authors H",
+   "room": "FA",
+   "range": "FIC H",
+   "ranges": [
+    [
+     "2108",
+     "2108"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with H.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 706,
+   "code": "H",
+   "az": "H",
+   "from": "2108",
+   "to": "2108",
+   "file": "2108.json"
+  },
+  {
+   "id": "2109",
+   "label": "Authors I",
+   "room": "FA",
+   "range": "FIC I",
+   "ranges": [
+    [
+     "2109",
+     "2109"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with I.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 48,
+   "code": "I",
+   "az": "I",
+   "from": "2109",
+   "to": "2109",
+   "file": "2109.json"
+  },
+  {
+   "id": "2110",
+   "label": "Authors J",
+   "room": "FA",
+   "range": "FIC J",
+   "ranges": [
+    [
+     "2110",
+     "2110"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with J.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 272,
+   "code": "J",
+   "az": "J",
+   "from": "2110",
+   "to": "2110",
+   "file": "2110.json"
+  },
+  {
+   "id": "2111",
+   "label": "Authors K",
+   "room": "FA",
+   "range": "FIC K",
+   "ranges": [
+    [
+     "2111",
+     "2111"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with K.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 502,
+   "code": "K",
+   "az": "K",
+   "from": "2111",
+   "to": "2111",
+   "file": "2111.json"
+  },
+  {
+   "id": "2112",
+   "label": "Authors L",
+   "room": "FA",
+   "range": "FIC L",
+   "ranges": [
+    [
+     "2112",
+     "2112"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with L.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 510,
+   "code": "L",
+   "az": "L",
+   "from": "2112",
+   "to": "2112",
+   "file": "2112.json"
+  },
+  {
+   "id": "2113",
+   "label": "Authors M",
+   "room": "FA",
+   "range": "FIC M",
+   "ranges": [
+    [
+     "2113",
+     "2113"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with M.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 900,
+   "code": "M",
+   "az": "M",
+   "from": "2113",
+   "to": "2113",
+   "file": "2113.json"
+  },
+  {
+   "id": "2114",
+   "label": "Authors N",
+   "room": "FA",
+   "range": "FIC N",
+   "ranges": [
+    [
+     "2114",
+     "2114"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with N.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 144,
+   "code": "N",
+   "az": "N",
+   "from": "2114",
+   "to": "2114",
+   "file": "2114.json"
+  },
+  {
+   "id": "2115",
+   "label": "Authors O",
+   "room": "FA",
+   "range": "FIC O",
+   "ranges": [
+    [
+     "2115",
+     "2115"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with O.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 142,
+   "code": "O",
+   "az": "O",
+   "from": "2115",
+   "to": "2115",
+   "file": "2115.json"
+  },
+  {
+   "id": "2116",
+   "label": "Authors P",
+   "room": "FA",
+   "range": "FIC P",
+   "ranges": [
+    [
+     "2116",
+     "2116"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with P.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 448,
+   "code": "P",
+   "az": "P",
+   "from": "2116",
+   "to": "2116",
+   "file": "2116.json"
+  },
+  {
+   "id": "2117",
+   "label": "Authors Q",
+   "room": "FA",
+   "range": "FIC Q",
+   "ranges": [
+    [
+     "2117",
+     "2117"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with Q.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 44,
+   "code": "Q",
+   "az": "Q",
+   "from": "2117",
+   "to": "2117",
+   "file": "2117.json"
+  },
+  {
+   "id": "2118",
+   "label": "Authors R",
+   "room": "FA",
+   "range": "FIC R",
+   "ranges": [
+    [
+     "2118",
+     "2118"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with R.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 485,
+   "code": "R",
+   "az": "R",
+   "from": "2118",
+   "to": "2118",
+   "file": "2118.json"
+  },
+  {
+   "id": "2119",
+   "label": "Authors S",
+   "room": "FA",
+   "range": "FIC S",
+   "ranges": [
+    [
+     "2119",
+     "2119"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with S.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 903,
+   "code": "S",
+   "az": "S",
+   "from": "2119",
+   "to": "2119",
+   "file": "2119.json"
+  },
+  {
+   "id": "2120",
+   "label": "Authors T",
+   "room": "FA",
+   "range": "FIC T",
+   "ranges": [
+    [
+     "2120",
+     "2120"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with T.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 281,
+   "code": "T",
+   "az": "T",
+   "from": "2120",
+   "to": "2120",
+   "file": "2120.json"
+  },
+  {
+   "id": "2121",
+   "label": "Authors U",
+   "room": "FA",
+   "range": "FIC U",
+   "ranges": [
+    [
+     "2121",
+     "2121"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with U.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 40,
+   "code": "U",
+   "az": "U",
+   "from": "2121",
+   "to": "2121",
+   "file": "2121.json"
+  },
+  {
+   "id": "2122",
+   "label": "Authors V",
+   "room": "FA",
+   "range": "FIC V",
+   "ranges": [
+    [
+     "2122",
+     "2122"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with V.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 109,
+   "code": "V",
+   "az": "V",
+   "from": "2122",
+   "to": "2122",
+   "file": "2122.json"
+  },
+  {
+   "id": "2123",
+   "label": "Authors W",
+   "room": "FA",
+   "range": "FIC W",
+   "ranges": [
+    [
+     "2123",
+     "2123"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with W.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 508,
+   "code": "W",
+   "az": "W",
+   "from": "2123",
+   "to": "2123",
+   "file": "2123.json"
+  },
+  {
+   "id": "2124",
+   "label": "Authors X",
+   "room": "FA",
+   "range": "FIC X",
+   "ranges": [
+    [
+     "2124",
+     "2124"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with X.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 4,
+   "code": "X",
+   "az": "X",
+   "from": "2124",
+   "to": "2124",
+   "file": "2124.json"
+  },
+  {
+   "id": "2125",
+   "label": "Authors Y",
+   "room": "FA",
+   "range": "FIC Y",
+   "ranges": [
+    [
+     "2125",
+     "2125"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with Y.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 50,
+   "code": "Y",
+   "az": "Y",
+   "from": "2125",
+   "to": "2125",
+   "file": "2125.json"
+  },
+  {
+   "id": "2126",
+   "label": "Authors Z",
+   "room": "FA",
+   "range": "FIC Z",
+   "ranges": [
+    [
+     "2126",
+     "2126"
+    ]
+   ],
+   "about": "Every fiction author whose last name starts with Z.",
+   "words": "",
+   "nook": "",
+   "door": "",
+   "door_sign": "",
+   "count": 51,
+   "code": "Z",
+   "az": "Z",
+   "from": "2126",
+   "to": "2126",
+   "file": "2126.json"
+  }
+ ],
+ "search": {
+  "chunk": 500,
+  "prefixes": [
+   "00",
+   "07",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "1m",
+   "1s",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "2n",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "3d",
+   "3m",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "55",
+   "56",
+   "57",
+   "5t",
+   "61",
+   "62",
+   "63",
+   "64",
+   "65",
+   "66",
+   "67",
+   "68",
+   "69",
+   "6b",
+   "70",
+   "71",
+   "72",
+   "73",
+   "75",
+   "79",
+   "7s",
+   "80",
+   "81",
+   "84",
+   "87",
+   "88",
+   "90",
+   "93",
+   "99",
+   "a9",
+   "aa",
+   "ab",
+   "ac",
+   "ad",
+   "ae",
+   "af",
+   "ag",
+   "ah",
+   "ai",
+   "aj",
+   "ak",
+   "al",
+   "am",
+   "an",
+   "ao",
+   "ap",
+   "aq",
+   "ar",
+   "as",
+   "at",
+   "au",
+   "av",
+   "aw",
+   "ax",
+   "ay",
+   "az",
+   "ba",
+   "bb",
+   "bc",
+   "be",
+   "bf",
+   "bh",
+   "bi",
+   "bj",
+   "bl",
+   "bo",
+   "br",
+   "bu",
+   "by",
+   "ca",
+   "cb",
+   "cc",
+   "cd",
+   "ce",
+   "ch",
+   "ci",
+   "cj",
+   "ck",
+   "cl",
+   "co",
+   "cr",
+   "cs",
+   "ct",
+   "cu",
+   "cy",
+   "cz",
+   "da",
+   "dc",
+   "dd",
+   "de",
+   "dh",
+   "di",
+   "dj",
+   "dk",
+   "dm",
+   "dn",
+   "do",
+   "dr",
+   "du",
+   "dv",
+   "dw",
+   "dy",
+   "dz",
+   "ea",
+   "eb",
+   "ec",
+   "ed",
+   "ee",
+   "ef",
+   "eg",
+   "eh",
+   "ei",
+   "ek",
+   "el",
+   "em",
+   "en",
+   "eo",
+   "ep",
+   "eq",
+   "er",
+   "es",
+   "et",
+   "eu",
+   "ev",
+   "ew",
+   "ex",
+   "ey",
+   "ez",
+   "fa",
+   "fb",
+   "fd",
+   "fe",
+   "ff",
+   "fh",
+   "fi",
+   "fj",
+   "fl",
+   "fo",
+   "fr",
+   "ft",
+   "fu",
+   "fy",
+   "g8",
+   "ga",
+   "gb",
+   "ge",
+   "gh",
+   "gi",
+   "gj",
+   "gl",
+   "gn",
+   "go",
+   "gp",
+   "gr",
+   "gu",
+   "gw",
+   "gy",
+   "gz",
+   "h2",
+   "ha",
+   "hb",
+   "he",
+   "hg",
+   "hh",
+   "hi",
+   "hm",
+   "ho",
+   "hr",
+   "hs",
+   "hu",
+   "hw",
+   "hy",
+   "ia",
+   "ib",
+   "ic",
+   "id",
+   "if",
+   "ig",
+   "ih",
+   "ii",
+   "ij",
+   "ik",
+   "il",
+   "im",
+   "in",
+   "io",
+   "ip",
+   "iq",
+   "ir",
+   "is",
+   "it",
+   "iv",
+   "iw",
+   "ix",
+   "iy",
+   "iz",
+   "ja",
+   "je",
+   "jf",
+   "jh",
+   "ji",
+   "jl",
+   "jo",
+   "jp",
+   "jr",
+   "jt",
+   "ju",
+   "jy",
+   "k2",
+   "ka",
+   "kc",
+   "ke",
+   "kg",
+   "kh",
+   "ki",
+   "kj",
+   "kl",
+   "km",
+   "kn",
+   "ko",
+   "kr",
+   "ku",
+   "kv",
+   "kw",
+   "ky",
+   "la",
+   "lc",
+   "le",
+   "lh",
+   "li",
+   "ll",
+   "lo",
+   "ls",
+   "lu",
+   "ly",
+   "ma",
+   "mb",
+   "mc",
+   "md",
+   "me",
+   "mg",
+   "mh",
+   "mi",
+   "ml",
+   "mm",
+   "mn",
+   "mo",
+   "mp",
+   "mr",
+   "ms",
+   "mt",
+   "mu",
+   "mw",
+   "my",
+   "na",
+   "nb",
+   "nc",
+   "nd",
+   "ne",
+   "nf",
+   "ng",
+   "nh",
+   "ni",
+   "nj",
+   "nk",
+   "nn",
+   "no",
+   "np",
+   "ns",
+   "nu",
+   "nv",
+   "nw",
+   "ny",
+   "oa",
+   "ob",
+   "oc",
+   "od",
+   "oe",
+   "of",
+   "og",
+   "oh",
+   "oi",
+   "oj",
+   "ok",
+   "ol",
+   "om",
+   "on",
+   "oo",
+   "op",
+   "or",
+   "os",
+   "ot",
+   "ou",
+   "ov",
+   "ow",
+   "ox",
+   "oy",
+   "oz",
+   "pa",
+   "pb",
+   "pe",
+   "pf",
+   "pg",
+   "ph",
+   "pi",
+   "pj",
+   "pl",
+   "pn",
+   "po",
+   "pr",
+   "ps",
+   "pt",
+   "pu",
+   "py",
+   "qa",
+   "qb",
+   "qe",
+   "qf",
+   "qi",
+   "qo",
+   "qu",
+   "qv",
+   "qw",
+   "r1",
+   "ra",
+   "re",
+   "rh",
+   "ri",
+   "rj",
+   "ro",
+   "ru",
+   "rv",
+   "rw",
+   "ry",
+   "sa",
+   "sc",
+   "se",
+   "sg",
+   "sh",
+   "si",
+   "sj",
+   "sk",
+   "sl",
+   "sm",
+   "sn",
+   "so",
+   "sp",
+   "sq",
+   "sr",
+   "ss",
+   "st",
+   "su",
+   "sv",
+   "sw",
+   "sy",
+   "sz",
+   "ta",
+   "tc",
+   "te",
+   "th",
+   "ti",
+   "tj",
+   "tl",
+   "to",
+   "tr",
+   "ts",
+   "tt",
+   "tu",
+   "tv",
+   "tw",
+   "ty",
+   "tz",
+   "ub",
+   "uc",
+   "ud",
+   "uf",
+   "ug",
+   "uh",
+   "ui",
+   "uj",
+   "uk",
+   "ul",
+   "um",
+   "un",
+   "up",
+   "ur",
+   "us",
+   "ut",
+   "uw",
+   "uy",
+   "uz",
+   "va",
+   "vd",
+   "ve",
+   "vi",
+   "vl",
+   "vn",
+   "vo",
+   "vr",
+   "vs",
+   "vu",
+   "vy",
+   "wa",
+   "we",
+   "wh",
+   "wi",
+   "wl",
+   "wn",
+   "wo",
+   "wp",
+   "wr",
+   "wu",
+   "ww",
+   "wy",
+   "xa",
+   "xe",
+   "xh",
+   "xi",
+   "xk",
+   "xo",
+   "xu",
+   "xv",
+   "y2",
+   "ya",
+   "ye",
+   "yi",
+   "yo",
+   "yp",
+   "yr",
+   "ys",
+   "yt",
+   "yu",
+   "yv",
+   "yy",
+   "za",
+   "ze",
+   "zh",
+   "zi",
+   "zo",
+   "zu",
+   "zv",
+   "zw",
+   "zy",
+   "zz"
+  ]
+ }
+}

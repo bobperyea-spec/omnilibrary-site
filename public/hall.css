@@ -1,0 +1,154 @@
+/* The front hall and its rooms. Drawn by hall.js from data/index.json. */
+#hall{display:none;-webkit-tap-highlight-color:transparent}
+#hall [hidden]{display:none!important}
+html.hall-open #hall{display:block;position:fixed;inset:0;z-index:30;overflow:auto;overscroll-behavior:contain;background:#14100c;color:var(--cream)}
+#hall button{cursor:pointer;font:inherit;font-size:var(--ui)}
+.hall-view{position:relative;min-height:100%;transform-origin:50% 50%}
+.hall-top h1{margin:0;font-weight:normal;letter-spacing:.04em;line-height:1.05;color:#fbeec9;text-shadow:0 2px 10px #000b}
+.hall-top h1:focus{outline:none}
+.hall-top p{margin:4px 0 0;color:#f1e3bd;text-shadow:0 1px 5px #000c}
+.hall-scene svg{display:block;width:100%;height:auto}
+.hall-desk label{display:block;color:#fbeec9;margin-bottom:6px}
+.hall-desk span{display:flex;flex-wrap:wrap;gap:8px}
+.hall-desk input{flex:1 1 170px;min-width:0;min-height:48px;font:inherit;padding:6px 14px;border:2px solid var(--brass);border-radius:4px;background:#fffaf0;color:var(--ink)}
+.hall-desk button{min-height:48px;padding:6px 20px;border-radius:4px;border:1px solid #f0d391;background:var(--brass);color:#22160b}
+.hall-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hall-links button{min-height:48px;padding:6px 16px;border-radius:4px;border:1px solid var(--brass);background:#1d2b22ee;color:var(--cream)}
+.hall-links button:hover{background:#38533f}
+/* wide screens: one picture that fills the window */
+.hall-view.wide{height:100dvh;min-height:560px;overflow:hidden}
+.wide .hall-scene{position:absolute;inset:0}
+.wide .hall-scene svg{width:100%;height:100%}
+.wide .hall-top{position:absolute;z-index:2;left:0;right:0;top:1.6vh;text-align:center;pointer-events:none}
+.wide .hall-top h1{font-size:clamp(30px,6vh,60px)}
+.wide .hall-desk{position:absolute;z-index:2;transform:translateX(-50%)}
+.wide .hall-links{position:absolute;z-index:2;left:0;right:0;bottom:6px}
+/* phones and tall tablets: a tower of rooms */
+.hall-view.tall{display:flex;flex-direction:column;padding:26px 0 0;background:linear-gradient(var(--sky1,#0f1c38),var(--sky2,#33425e) 130px,#1b2d23 290px,#2f4a3a)}
+.tall .hall-top{text-align:center;padding:0 16px}
+.tall .hall-top h1{font-size:clamp(38px,11vw,56px)}
+.tall .hall-desk{width:100%;margin:18px auto 14px;padding:0 16px;max-width:600px}
+.tall .hall-links{order:1;padding:0 12px 16px}
+.tall .hall-scene{order:2;width:100%;max-width:640px;margin:0 auto}
+/* rooms in the picture */
+.bay{cursor:pointer}
+.bay .bay-lit{opacity:.0;transition:opacity .25s}
+.bay:hover .bay-lit,.bay:focus-visible .bay-lit{opacity:1}
+.bay:focus-visible{outline:none}
+.bay:focus-visible .bay-ring{stroke:#ffd34d;stroke-width:7}
+.bay-name{font-family:Georgia,"Palatino Linotype",serif;fill:#2a1a0b}
+.bay-note{font-family:Georgia,serif;font-style:italic;fill:#f3dfae}
+.hall-here rect{fill:#1f3d2d;stroke:#f0d391;stroke-width:2}.hall-here text{fill:#fbeec9;font-family:Georgia,serif}
+/* inside a room */
+.hall-room{min-height:100dvh;padding:0 16px 40px;background:
+  radial-gradient(90% 420px at 50% 0,#ffd98a38,transparent),linear-gradient(#2c4436,#1b2a21 70%,#3b2412 70.2%,#2a180b)}
+.hr-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;max-width:1120px;margin:0 auto;padding:14px 0 6px}
+.hr-nav button{max-width:100%;min-height:48px;padding:6px 16px;border-radius:4px;border:1px solid var(--brass);background:#1d2b22;color:var(--cream)}
+.hr-nav button:hover{background:#38533f}
+.hr-head{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:center;max-width:1120px;margin:14px auto 20px}
+.hr-head svg{width:clamp(76px,12vw,124px);height:auto}
+.hr-head h2{margin:0;font-weight:normal;font-size:clamp(30px,5vw,52px);line-height:1.05;color:#fbeec9}
+.hr-head h2:focus{outline:none}
+.hr-head p{margin:6px 0 0;max-width:60ch}
+.hr-group{max-width:1120px;margin:0 auto 26px}
+.hr-group.nook{padding:16px 18px 20px;border:2px solid var(--brass-dark);border-radius:110px 110px 6px 6px/54px 54px 6px 6px;background:radial-gradient(75% 95% at 50% 100%,#ffb84a66,transparent),#22150b}
+.hr-group h3{margin:0 0 12px;text-align:center;font-weight:normal;font-size:1.35em;color:#ffe0a0}
+.hr-cases{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+#hall .hr-case{flex:0 1 214px;min-width:150px;display:flex;flex-direction:column;padding:0 9px 10px;border:0;border-radius:5px 5px 2px 2px;text-align:center;color:var(--cream);
+  background:linear-gradient(90deg,#4a2811,#7d4a24 7%,#6e3f1f 50%,#7d4a24 93%,#4a2811);box-shadow:0 10px 18px #0009}
+#hall .hr-case:hover{filter:brightness(1.14)}
+.hr-sign{display:flex;align-items:center;justify-content:center;min-height:3.5em;margin:9px 4px;padding:5px 8px;border-radius:3px;background:linear-gradient(#f1d794,#c69c4c);color:#2a1a0b;line-height:1.2}
+.hr-case svg{display:block;width:100%;height:auto}
+.hr-num{padding-top:8px;font-size:.92em;line-height:1.3}
+.hr-num b{display:block;color:#ffe0a0}
+.hr-case.empty{opacity:.6}
+.hr-case.here{outline:3px solid #f0d391;outline-offset:3px}
+.hr-empty{text-align:center;max-width:46ch;margin:0 auto 18px}
+html.hall-open .hall-view.zooming{transition:transform .42s ease-in,opacity .42s ease-in;opacity:0}
+@media (max-width:560px){.hr-head{grid-template-columns:1fr;text-align:center}.hr-head svg{margin:0 auto}#hall .hr-case{flex:1 1 150px;max-width:230px}.hr-cases{gap:12px}.hr-group.nook{padding:16px 10px}}
+@media (prefers-reduced-motion:reduce){html.hall-open .hall-view.zooming{transition:none;opacity:1}}
+#hall .tc-line{fill:none;stroke:#e3c47a;stroke-width:1.6}
+#hall .tc-globe{fill:#28507a;stroke:#e3c47a;stroke-width:1.4}
+#hall .tc-glow{fill:#ffd27a55}
+#hall .tc-wax{fill:#f6efdf}
+#hall .tc-flame{fill:#ffcc55}
+#hall .tc-frame{fill:#2a1a0e;stroke:#e3c47a;stroke-width:1.4}
+#hall .tc-wood{fill:#6b3f1d;stroke:#2a180b}
+#hall .tc-chair{fill:#5b8a68}
+#hall .tc-paper{fill:#f3e6c8}
+#hall .tc-brass{fill:#c9a43b}
+#hall .tc-iron{fill:#22262b;stroke:#888}
+#hall .tc-burner{fill:#7a2b20}
+#hall .tc-chairbig{fill:#7b2d26;stroke:#3a120e}
+/* the map from above: paper, ink lines, doors */
+.hall-map{min-height:100dvh;padding:14px 10px 24px;background:radial-gradient(90% 420px at 50% 0,#ffd98a2e,transparent),linear-gradient(#2c4436,#1b2a21)}
+.hm-head{display:grid;grid-template-columns:1fr auto;gap:0 20px;align-items:center;max-width:1300px;margin:0 auto 12px}
+.hm-head h2{margin:0;font-weight:normal;font-size:clamp(28px,4vw,40px);line-height:1.1;color:#fbeec9}
+.hm-head h2:focus{outline:none}
+.hm-head p{margin:2px 0 0;grid-column:1}
+.hm-nav{display:flex;flex-wrap:wrap;gap:8px;grid-column:2;grid-row:1/3}
+.hm-nav button{min-height:48px;padding:6px 14px;border-radius:4px;border:1px solid var(--brass);background:#1d2b22;color:var(--cream)}
+.hm-nav button:hover{background:#38533f}
+.hm-sheet{max-width:1300px;margin:0 auto;padding:10px;background:#f7efdb;box-shadow:0 12px 30px #000a}
+.hm-sheet svg{display:block;width:100%;height:auto;font-family:Georgia,"Palatino Linotype",serif}
+.hm-sheet svg.plan-wide{max-height:calc(100dvh - 130px)}
+.pl-hall{fill:#e6dcc0}
+.pl-floor{fill:#fdf0c4;stroke:#22382c;stroke-width:6}
+.pl-room{cursor:pointer}
+.pl-room.empty .pl-floor{fill:#f7efdb}
+.pl-room:hover .pl-floor,.pl-room:active .pl-floor{fill:#ffdf8a}
+.pl-room.here .pl-floor{fill:#cfe3c6}
+.pl-room:focus-visible,.pl-desk:focus-visible{outline:none}
+.pl-room:focus-visible .pl-floor{fill:#ffdf8a;stroke:#b35c00}
+.pl-name{fill:#1c2e24}.pl-num,.pl-count{fill:#5a4a30}
+.pl-here{fill:#1f5a34;font-weight:bold}
+.pl-case{fill:#8a5429;stroke:#22382c;stroke-width:1.2}.pl-line{stroke:#22382c;stroke-width:1;fill:none}
+.pl-room.empty .pl-case{fill:none;stroke-dasharray:3 3}.pl-room.empty .pl-line{display:none}
+.pl-outer{fill:none;stroke:#22382c;stroke-width:9}
+.pl-gap{stroke:#e6dcc0;stroke-width:8;fill:none}.pl-gap.out{stroke:#f7efdb;stroke-width:11}
+.pl-leaf{stroke:#22382c;stroke-width:1.4;fill:none}
+.pl-desk{cursor:pointer}.pl-desk ellipse{fill:#7a4a24;stroke:#22382c;stroke-width:3}.pl-desk text{fill:#fff4d6}
+.pl-desk:hover ellipse,.pl-desk:focus-visible ellipse{fill:#9a6233}
+@media (max-width:760px){.hm-head{grid-template-columns:1fr}.hm-nav{grid-column:1;grid-row:auto;margin-top:8px}.hm-nav button{flex:1 1 auto;padding:6px 10px}.hm-sheet{padding:4px}}
+
+/* the two display bookcases: new books, and free ones */
+.bcase{max-width:1180px;margin:10px auto 0;padding:0 22px;border-radius:14px 14px 3px 3px;background:linear-gradient(90deg,#3d200d,#7d4a24 1.6%,#5f3518 2.4%,#5f3518 97.6%,#7d4a24 98.4%,#3d200d);box-shadow:0 22px 44px #000b,inset 0 5px 0 #a0683a}
+.bc-sign{padding:20px 0 16px;text-align:center}
+.bc-sign h2{display:inline-block;margin:0;padding:8px 34px;border-radius:4px;background:linear-gradient(#f1d794,#c69c4c);box-shadow:0 4px 10px #0008;color:#2a1a0b;font-weight:normal;font-size:clamp(26px,3.6vw,40px);line-height:1.15}
+.bc-sign h2:focus{outline:none}
+.bc-sign p{margin:10px 0 0;color:#f7ebcb}
+.bc-shelves{--rh:244px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:var(--rh);justify-items:center;align-items:end;box-shadow:inset 0 0 40px #000;
+  background:repeating-linear-gradient(#0000 0 calc(var(--rh) - 18px),#b4783f calc(var(--rh) - 18px) calc(var(--rh) - 14px),#7b4a22 calc(var(--rh) - 14px) var(--rh)),linear-gradient(90deg,#120a04,#2a180b 8%,#2a180b 92%,#120a04)}
+.bc-foot{height:34px}
+.bc-pages{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;margin:22px auto 0}
+.bc-pages button{min-height:52px;padding:6px 18px;border-radius:4px;border:1px solid var(--brass);background:#1d2b22;color:var(--cream)}
+.bc-pages button:hover{background:#38533f}
+#hall .bc-pages button:disabled{opacity:.45;cursor:default}
+#hall .show-book{width:124px;margin-bottom:18px;padding:0;border:0;background:none}
+.show-book.out{visibility:hidden}
+.show-cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:186px;padding:12px 9px 26px;overflow:hidden;border-radius:2px 5px 5px 2px;box-shadow:0 8px 14px #000a;text-align:center;font:15px/1.2 Georgia,serif;transition:transform .2s}
+.show-cover b,.show-cover i{overflow:hidden}.show-cover b{max-height:118px}.show-cover i{font-size:13px;max-height:34px}
+.show-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.show-cover.has img{opacity:1}
+.show-sticker{position:absolute;left:0;bottom:0;z-index:1;padding:3px 12px;background:#1f6b3a;color:#fff;font:bold 13px Georgia,serif}
+.show-book:hover .show-cover,.show-book:focus-visible .show-cover{transform:translateY(-6px)}
+@media (max-width:1140px){.bc-shelves{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:760px){.bcase{padding:0 12px}.bc-shelves{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:620px){.bc-shelves{--rh:204px;grid-template-columns:repeat(3,minmax(0,1fr))}#hall .show-book{width:min(100px,100% - 8px)}.show-cover{height:150px;font-size:13px}.show-cover i{font-size:12px}.bc-pages span{order:-1;width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.show-cover{transition:none}}
+
+/* the front hall: two doors, two display shelves and the help desk */
+.hall-sign{fill:#f6dfa4;font-family:Georgia,"Palatino Linotype",serif;letter-spacing:.03em}
+.wide .hall-scene2{display:none}
+.tall .hall-scene2{order:3;width:100%;max-width:640px;margin:0 auto}
+.tall.front .hall-scene{order:1}
+.tall.front .hall-desk{order:2;margin:0 auto;padding:16px 16px 18px;max-width:640px;background:linear-gradient(#8a5429,#5c3417);border-top:6px solid #a4683a}
+.tall.front .hall-links{order:4;padding:16px 12px 8px}
+.tall.front .hall-top{margin-bottom:14px}
+.hr-az{max-width:1120px;margin:0 auto 26px}
+.hr-az h3,.hr-by{margin:0 0 12px;text-align:center;font-weight:normal;font-size:1.35em;color:#ffe0a0}
+.az-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#hall .az-row button{width:56px;height:56px;padding:0;border:1px solid #6d5321;border-radius:4px;background:linear-gradient(#f1d794,#c69c4c);color:#2a1a0b;font-size:1.35em}
+#hall .az-row button:hover{filter:brightness(1.1)}
+#hall .az-row button:disabled{background:#3a2c1a;color:#a08c60;cursor:default;filter:none}
+#hall .az-row button.here{outline:3px solid #f0d391;outline-offset:3px}
+@media (max-width:560px){#hall .az-row button{width:48px;height:48px}}

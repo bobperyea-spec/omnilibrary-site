@@ -1,0 +1,23 @@
+/* The front doors, after Rodin's Gates of Hell. Bob's ChatGPT picture, cut up by tools/gate/cut-v2.py. */
+#gate{position:fixed;inset:0;z-index:40;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gate[hidden]{display:none}
+.gate-stage{position:absolute;inset:0}
+.gate-wall{position:absolute;inset:0;background:linear-gradient(90deg,#120e0b,#1a1512,#120e0b)}
+.gate-body{position:absolute;perspective:1500px;}
+.gate-body img{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
+.gate-frame{inset:0;width:100%;height:100%}
+.gate-leaf{top:27.344%;height:72.135%;width:35.156%;backface-visibility:hidden;will-change:transform}
+.gate-leaf.left{left:15.039%;transform-origin:0 50%}
+.gate-leaf.right{left:50.098%;width:35.059%;transform-origin:100% 50%}
+.gate-side{top:0;height:100%;width:107.422%}.gate-side.left{right:99.95%}.gate-side.right{left:99.95%}
+.gate-fire{position:absolute;top:27%;width:26%;height:20%;border-radius:50%;background:radial-gradient(#ffb04a66,#ff8a1f22 45%,transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:fire 2.7s ease-in-out infinite alternate}
+.gate-fire.left{left:-9%}.gate-fire.right{right:-9%;animation-duration:3.3s;animation-delay:-1.4s}
+@keyframes fire{0%{opacity:.45}22%{opacity:.8}41%{opacity:.55}63%{opacity:1}80%{opacity:.65}100%{opacity:.9}}
+#gateOpen{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,3vh);min-height:56px;padding:10px 30px;white-space:nowrap;border-radius:4px;border:2px solid #f0d391;background:#caa65e;color:#22160b;font:22px/1.2 Georgia,"Palatino Linotype",serif;cursor:pointer;box-shadow:0 6px 26px #000c;transition:opacity .3s}
+#gateOpen:hover{background:#e0bd74}
+#gate.opening #gateOpen{opacity:0;pointer-events:none}
+#gate.opening .gate-leaf{transition:transform 2.3s cubic-bezier(.45,.05,.35,1),filter 2.3s}
+#gate.opening .gate-leaf.left{transform:rotateY(82deg);filter:brightness(.45)}
+#gate.opening .gate-leaf.right{transform:rotateY(-82deg);filter:brightness(.45)}
+#gate.opening .gate-stage{transition:transform 1.7s cubic-bezier(.6,0,.85,.5) 1.5s,opacity .5s ease-in 2.7s;transform:scale(var(--walk,5));opacity:0}
+@media (prefers-reduced-motion:reduce){.gate-fire{animation:none;opacity:.7}#gate.opening .gate-leaf{transition:none;transform:none!important;filter:none!important}#gate.opening .gate-stage{transition:opacity .4s;transform:none}}
