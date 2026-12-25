@@ -1,3 +1,11 @@
+# One address for everyone: https and no www, so a saved stack is always found in the same place.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://omnilibrary.world%{REQUEST_URI} [R=301,L]
+</IfModule>
 # Keep Omni Library out of search engines, even if someone links to it.
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow, noarchive"
