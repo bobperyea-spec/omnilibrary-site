@@ -339,10 +339,11 @@ html.big .book3d .rear{font-size:18px}
 .book3d .side .num{height:26px;line-height:26px}
 .book3d .side:has(.num){padding-top:34px}
 .faceout .num{left:6px;right:auto;width:34px;border-radius:0 0 4px 4px}
-.bv-series{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bv-series{margin:6px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .bv-series[hidden]{display:none}
-.bv-series span{flex-basis:100%;font-style:italic}
-.bv-series .btn{font-size:15px;min-height:44px;padding:6px 12px}
+.bv-series span{grid-column:1/-1;font-style:italic}
+.bv-series .btn{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:15px;line-height:1.2;min-width:0;min-height:52px;padding:6px 8px;overflow-wrap:anywhere}
+.bv-series .btn i{font-style:normal;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 
 [data-act="peek"] img{display:block;margin:0 auto}

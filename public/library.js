@@ -6,7 +6,7 @@
 // ---- settings ----
 const AMAZON_TAG = '';            // Affiliate tag, for example 'bnbperyea-20'. Leave blank for none.
 const DATA = 'data/';
-const VER = '?v=32';                 // raise this number after every rebuild so browsers fetch the new shelves
+const VER = '?v=33';                 // raise this number after every rebuild so browsers fetch the new shelves
 const ROW_EST = 62;               // average spine width used to guess the height of shelves not drawn yet
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -498,18 +498,21 @@ function fillInfo(b) {
   const pk = $('.bv-peek', d); pk.hidden = true; pk.replaceChildren();
   $('[data-act="peek"]', d).disabled = false;
 }
-// "Book 3 of 25 in Kinsey Millhone", with a way to the books on either side of it
+// "Book 3 of 25 in Kinsey Millhone", with a way to the books on either side of it and back to book one
+let seriesList;
 async function fillSeries(b) {
   const box = $('.bv-series', dlg()); box.replaceChildren(); box.hidden = !b.series; if (!b.series) return;
-  box.append(el('span', '', seriesLine(b)));
-  const hit = byIsbn.get(b.isbn13), c = hit && chunks.get(hit.chunkId); if (!c || !b.series_no) return;
-  const all = (await load(c)).filter(x => x.series === b.series && x.series_no), i = all.findIndex(x => x.isbn13 === b.isbn13);
-  if (!current || current.book !== b || i < 0) return;
-  for (const [x, word] of [[all[i - 1], 'Previous'], [all[i + 1], 'Next']]) {
-    if (!x) continue;
-    const go = el('button', 'btn', `${word}: ${x.series_no}. ${x.title}`); go.type = 'button';
-    go.addEventListener('click', () => walkTo(x.isbn13, hit.chunkId)); box.append(go);
-  }
+  box.append(el('span', '', seriesLine(b))); if (!b.series_no) return;
+  const lists = await (seriesList = seriesList || fetch(`${DATA}series.json${VER}`).then(r => r.json()).catch(() => { seriesList = null; return []; }));
+  if (!current || current.book !== b) return;
+  const all = lists.find(l => l.some(x => x[1] === b.isbn13)); if (!all) return;
+  const i = all.findIndex(x => x[1] === b.isbn13), one = all.findIndex(x => +x[0] === 1), add = (x, text) => {
+    const go = el('button', 'btn'); go.type = 'button'; go.append(el('strong', '', text), el('i', '', x[3])); go.setAttribute('aria-label', `${text}: ${x[3]}`); go.addEventListener('click', () => walkTo(x[1], x[2])); box.append(go);
+  };
+  const [prev, next] = [all[i - 1], all[i + 1]];
+  if (prev && i - 1 !== one) add(prev, `Previous: ${prev[0]}`);
+  if (next) add(next, `Next: ${next[0]}`);
+  if (one >= 0 && one < i) add(all[one], 'Book one');   // on book two this stands in for Previous
 }
 function libLine() {
   const m = myLib(), box = $('.my-lib'); box.hidden = !m;
