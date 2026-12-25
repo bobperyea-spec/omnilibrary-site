@@ -1,3 +1,4 @@
+ErrorDocument 403 /closed.html
 # One address for everyone: https and no www, so a saved stack is always found in the same place.
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -5,10 +6,14 @@
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://omnilibrary.world%{REQUEST_URI} [R=301,L]
+  # CLOSED: nobody can open anything but the closed page. Remove these three lines to reopen.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{REQUEST_URI} !^/closed\.html$
+  RewriteRule ^ - [F,L]
 </IfModule>
 # Keep Omni Library out of search engines, even if someone links to it.
 <IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive"
 </IfModule>
 AddType application/json .json
 # Always check for a newer front page, so updates show up right away.
