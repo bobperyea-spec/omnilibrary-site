@@ -6,7 +6,7 @@
 // ---- settings ----
 const AMAZON_TAG = '';            // Affiliate tag, for example 'bnbperyea-20'. Leave blank for none.
 const DATA = 'data/';
-const VER = '?v=30';                 // raise this number after every rebuild so browsers fetch the new shelves
+const VER = '?v=31';                 // raise this number after every rebuild so browsers fetch the new shelves
 const ROW_EST = 62;               // average spine width used to guess the height of shelves not drawn yet
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -500,6 +500,8 @@ function fillInfo(b) {
   $('[data-act="print"]', d).setAttribute('aria-label', `Amazon print copy of ${b.title}`);
   for (const [act, name] of [['libby', 'Libby'], ['hoopla', 'Hoopla']]) { const a = $(`[data-act="${act}"]`, d); a.href = borrowLink(b, act); a.setAttribute('aria-label', `${name}: look for ${b.title}`); }
   $('[data-act="turn"]', d).textContent = 'Turn it over';
+  $('[data-act="ol"]', d).href = 'https://openlibrary.org/isbn/' + b.isbn13;   // the link back that Open Library asks for
+  const pb = $('[data-act="peek"]', d), gp = b.preview !== 'no'; pb.replaceChildren(gp ? Object.assign(new Image(), { src: 'https://books.google.com/intl/en/googlebooks/images/gbs_preview_button1.gif', alt: 'Google Preview' }) : 'Look inside'); pb.setAttribute('aria-label', gp ? 'Look inside with Google Preview' : 'Look inside');   // Google asks for its own button
   setStackBtn(b);
   $('.bv-note', d).textContent = '';
   const pk = $('.bv-peek', d); pk.hidden = true; pk.replaceChildren();

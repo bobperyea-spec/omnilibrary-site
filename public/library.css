@@ -343,3 +343,6 @@ html.big .book3d .rear{font-size:18px}
 .bv-series[hidden]{display:none}
 .bv-series span{flex-basis:100%;font-style:italic}
 .bv-series .btn{font-size:15px;min-height:44px;padding:6px 12px}
+
+.bv-credit{margin:14px 0 0;font-size:15px;text-align:center}.bv-credit a{color:#5c3417}
+[data-act="peek"] img{display:block;margin:0 auto}
