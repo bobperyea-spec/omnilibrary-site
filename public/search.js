@@ -40,7 +40,6 @@ function wordMatch(q, w, last, known) {
   return 0;
 }
 const callKey = d => { const [w, f = ''] = String(d).split('.'); return (parseInt(w, 10) || 0) + parseFloat('0.' + (f.replace(/\D/g, '') || '0')); };
-function cleanCall(q) { const m = String(q).trim().match(/^(\d{1,3})(\.\d*)?$/); if (!m) return ''; return m[1].padStart(3, '0') + (m[2] && m[2].length > 1 ? m[2] : ''); }
 
 function createSearch(opts) {
   const get = opts.getJSON, index = opts.index, base = opts.base || 'data/search/';
@@ -52,29 +51,29 @@ function createSearch(opts) {
   async function topicList() {
     if (topics) return topics;
     const raw = (await load('topics.json')) || [];
-    topics = raw.map(([topic, ddc, label, also, shelfSign]) => ({ ddc, label: label || topic, topic, sign: !!shelfSign,
+    topics = raw.map(([topic, callId, label, also, shelfSign]) => ({ callId, label: label || topic, topic, sign: !!shelfSign,
       variants: [topic].concat(also ? also.split('|') : []).map(v => ({ text: fold(v), toks: tokens(v) })).filter(v => v.toks.length) }));
     return topics;
   }
   const secs = index.sections || [];
   const stocked = new Set((index.chunks || []).map(c => c.id));
-  function sectionFor(ddc) {
-    const k = callKey(ddc);
-    return secs.find(s => (s.ranges || [[s.id, s.id]]).some(([a, b]) => k >= callKey(a) && (k <= callKey(b) || String(ddc).startsWith(b)))) || null;
+  function sectionFor(callId) {
+    const k = callKey(callId);
+    return secs.find(s => (s.ranges || [[s.id, s.id]]).some(([a, b]) => k >= callKey(a) && (k <= callKey(b) || String(callId).startsWith(b)))) || null;
   }
-  function nearestStocked(ddc) {
-    const k = callKey(ddc); let best = null, bd = 1e9;
+  function nearestStocked(callId) {
+    const k = callKey(callId); let best = null, bd = 1e9;
     for (const c of index.chunks || []) { const d = Math.min(Math.abs(callKey(c.from) - k), Math.abs(callKey(c.to) - k)); if (d < bd) { bd = d; best = c; } }
     return best;
   }
-  function place(ddc, label) {   // where a call number lives, and whether that shelf has books yet
-    const s = sectionFor(ddc);
+  function place(callId, label) {   // where a call number lives, and whether that shelf has books yet
+    const s = sectionFor(callId);
     const here = s && stocked.has(s.id);
-    return { ddc, label, section: s ? s.id : null, sectionLabel: s ? s.label : null, stocked: !!here, nearest: here ? null : nearestStocked(ddc) };
+    return { callId, label, section: s ? s.id : null, sectionLabel: s ? s.label : null, stocked: !!here, nearest: here ? null : nearestStocked(callId) };
   }
   async function shelves(q, qt, known) {
-    const call = cleanCall(q);
-    if (call) { const s = sectionFor(call); return [place(call, s ? s.label : 'Call number ' + call)]; }
+    const cw = String(q).toUpperCase().match(/[A-Z0-9]+/g) || [], hit = cw.length > 1 && secs.find(s => (s.pre || 'FIC') === cw[0] && s.code === cw[1]);   // a call number, like FAI BUD
+    if (hit) return [place(hit.id, hit.label)];
     if (!qt.length) return [];
     const phrase = fold(q), best = new Map();
     for (const t of await topicList()) {
@@ -93,9 +92,9 @@ function createSearch(opts) {
         if (t.sign) score -= 0.05;   // a more exact topic wins over a shelf's general words
         if (score > top) top = score;
       }
-      if (top >= 0.5) { const o = best.get(t.ddc); if (!o || top > o.score) best.set(t.ddc, { score: top, label: t.label }); }
+      if (top >= 0.5) { const o = best.get(t.callId); if (!o || top > o.score) best.set(t.callId, { score: top, label: t.label }); }
     }
-    return [...best.entries()].sort((a, b) => b[1].score - a[1].score || callKey(a[0]) - callKey(b[0])).slice(0, 3).map(([ddc, x]) => place(ddc, x.label));
+    return [...best.entries()].sort((a, b) => b[1].score - a[1].score || callKey(a[0]) - callKey(b[0])).slice(0, 3).map(([callId, x]) => place(callId, x.label));
   }
   async function books(qt, known) {
     if (!qt.length) return [];
@@ -114,7 +113,7 @@ function createSearch(opts) {
     const ids = [...score.keys()].filter(id => hits.get(id) >= need).sort((a, b) => hits.get(b) - hits.get(a) || score.get(b) - score.get(a)).slice(0, 24);
     const parts = await Promise.all([...new Set(ids.map(id => Math.floor(id / chunk)))].map(n => load('books-' + n + '.json').then(d => [n, d])));
     const byN = new Map(parts);
-    return ids.map(id => { const d = (byN.get(Math.floor(id / chunk)) || [])[id % chunk]; return d && { title: d[0], author: d[1], ddc: d[2], cutter: d[3], shelf: d[4], isbn13: d[5] }; }).filter(Boolean);
+    return ids.map(id => { const d = (byN.get(Math.floor(id / chunk)) || [])[id % chunk]; return d && { title: d[0], author: d[1], callId: d[2], cutter: d[3], shelf: d[4], isbn13: d[5], n: hits.get(id) * 1000 + score.get(id), who: tokens(d[1]).filter(t => qt.includes(t)).length }; }).filter(Boolean).sort((a, b) => b.n - a.n || b.who - a.who);   // on a tie, books by the author come before books that only mention the name
   }
   async function search(q) {
     const qt = tokens(q);
@@ -122,11 +121,11 @@ function createSearch(opts) {
     const words = await Promise.all(qt.map(t => prefixes.has(prefixOf(t)) ? load('w-' + prefixOf(t) + '.json') : null));
     if (!vocab) vocab = new Set(list.flatMap(t => t.variants.flatMap(v => v.toks)));
     const known = qt.map((t, i) => vocab.has(t) || !!(words[i] && Object.prototype.hasOwnProperty.call(words[i], t)));
-    const [s, b] = await Promise.all([shelves(q, qt, known), cleanCall(q) ? Promise.resolve([]) : books(qt, known)]);
+    const [s, b] = await Promise.all([shelves(q, qt, known), books(qt, known)]);
     return { shelves: s, books: b };
   }
   return { search, place, sectionFor, nearestStocked };
 }
-const api = { createSearch, fold, stem, tokens, cleanCall, callKey };
+const api = { createSearch, fold, stem, tokens, callKey };
 if (typeof module === 'object' && module.exports) module.exports = api; else root.LibrarySearch = api;
 })(typeof window !== 'undefined' ? window : globalThis);

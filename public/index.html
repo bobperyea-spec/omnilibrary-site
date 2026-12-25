@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Omni Library</title>
-<link rel="stylesheet" href="library.css?v=31">
-<link rel="stylesheet" href="hall.css?v=31">
-<link rel="stylesheet" href="gate.css?v=31">
+<link rel="stylesheet" href="library.css?v=32">
+<link rel="stylesheet" href="hall.css?v=32">
+<link rel="stylesheet" href="gate.css?v=32">
 </head>
 <body>
 <div id="gate" hidden>
@@ -20,6 +20,7 @@
     <form class="hall-desk" role="search">
       <label for="hallBox">What are you looking for?</label>
       <span><input id="hallBox" type="search" enterkeyhint="search" autocomplete="off" placeholder="Try haunted houses"><button type="submit">Search</button></span>
+      <button type="button" class="ask-her" data-hall="ask"><img src="librarian.svg?v=30" alt="" width="84" height="84"><span>Not sure what you want? Ask me!</span></button>
     </form>
     <div class="hall-scene"></div>
     <div class="hall-scene2"></div>
@@ -27,6 +28,9 @@
       <button type="button" data-hall="shelves" hidden>Back to the shelves</button>
       <button type="button" data-hall="front" hidden>Front hall</button>
       <a class="how" href="how.html">How it works</a>
+      <a class="how guide" href="guide.html" hidden>Guide to nonfiction</a>
+      <button type="button" data-hall="ask">Ask the librarian</button>
+      <button type="button" data-hall="tables">Display tables</button>
       <button type="button" data-hall="new">New books</button>
       <button type="button" data-hall="free">Free books</button>
       <button type="button" data-hall="map">Map</button>
@@ -38,9 +42,9 @@
   <div class="hall-map" hidden></div>
   <div class="hall-room" hidden></div>
   <footer class="hall-credits" style="padding:18px 20px 22px;background:#1d0f06;color:#e8d9b8;font:16px/1.5 Georgia,serif;text-align:center"><div style="max-width:860px;margin:0 auto">
-  <p style="margin:0 0 8px"><strong>A big thank you to</strong> <a href="https://openlibrary.org/" rel="noopener" target="_blank" style="color:inherit">Open Library</a> and the <a href="https://archive.org/" rel="noopener" target="_blank" style="color:inherit">Internet Archive</a>, which runs it, for book covers and catalog details; <a href="https://books.google.com/" rel="noopener" target="_blank" style="color:inherit">Google Books</a> for the previews; and <a href="https://www.gutenberg.org/" rel="noopener" target="_blank" style="color:inherit">Project Gutenberg</a> for the free books.</p>
-  <p style="margin:0">Some sound effects via <a href="https://pixabay.com/" rel="noopener" target="_blank" style="color:inherit">Pixabay</a>. The front door picture was made with ChatGPT, inspired by Auguste Rodin's <em>The Gates of Hell</em>. The back cover descriptions were written for this library.</p>
-  <p style="margin:10px 0 0"><strong>Copyright requests or questions:</strong> <a class="contact-link" href="contact.txt" style="color:inherit">our contact address</a>. Book covers belong to their publishers and artists. <a href="copyright.html" style="color:inherit">How we use them, and how to ask us to take one down</a>.</p>
+  <p style="margin:0 0 8px"><strong>A big thank you to</strong> <a href="https://openlibrary.org/" rel="noopener" target="_blank" style="color:inherit">Open Library</a> and the <a href="https://archive.org/" rel="noopener" target="_blank" style="color:inherit">Internet Archive</a>, which runs it, for book details; <a href="https://books.google.com/" rel="noopener" target="_blank" style="color:inherit">Google Books</a> for the previews; and <a href="https://www.gutenberg.org/" rel="noopener" target="_blank" style="color:inherit">Project Gutenberg</a> for the free books.</p>
+  <p style="margin:0">Some sound effects via <a href="https://pixabay.com/" rel="noopener" target="_blank" style="color:inherit">Pixabay</a>. The front door picture was made with ChatGPT, inspired by Auguste Rodin's <em>The Gates of Hell</em>. The covers and the back cover descriptions were made for this library.</p>
+  <p style="margin:10px 0 0"><strong>Copyright requests or questions:</strong> <a class="contact-link" href="contact.txt" style="color:inherit">our contact address</a>. <a href="copyright.html" style="color:inherit">Copyright and credits</a>.</p>
   </div></footer>
 </section>
 <a class="skip" href="#case">Skip to the shelves</a>
@@ -70,9 +74,9 @@
 <main id="case" class="bookcase" tabindex="-1" aria-describedby="howto"></main>
 
 <footer class="foot">
-  <p style="margin:0 0 8px"><strong>A big thank you to</strong> <a href="https://openlibrary.org/" rel="noopener" target="_blank" style="color:inherit">Open Library</a> and the <a href="https://archive.org/" rel="noopener" target="_blank" style="color:inherit">Internet Archive</a>, which runs it, for book covers and catalog details; <a href="https://books.google.com/" rel="noopener" target="_blank" style="color:inherit">Google Books</a> for the previews; and <a href="https://www.gutenberg.org/" rel="noopener" target="_blank" style="color:inherit">Project Gutenberg</a> for the free books.</p>
-  <p style="margin:0">Some sound effects via <a href="https://pixabay.com/" rel="noopener" target="_blank" style="color:inherit">Pixabay</a>. The front door picture was made with ChatGPT, inspired by Auguste Rodin's <em>The Gates of Hell</em>. The back cover descriptions were written for this library.</p>
-  <p style="margin:10px 0 0"><strong>Copyright requests or questions:</strong> <a class="contact-link" href="contact.txt" style="color:inherit">our contact address</a>. Book covers belong to their publishers and artists. <a href="copyright.html" style="color:inherit">How we use them, and how to ask us to take one down</a>.</p>
+  <p style="margin:0 0 8px"><strong>A big thank you to</strong> <a href="https://openlibrary.org/" rel="noopener" target="_blank" style="color:inherit">Open Library</a> and the <a href="https://archive.org/" rel="noopener" target="_blank" style="color:inherit">Internet Archive</a>, which runs it, for book details; <a href="https://books.google.com/" rel="noopener" target="_blank" style="color:inherit">Google Books</a> for the previews; and <a href="https://www.gutenberg.org/" rel="noopener" target="_blank" style="color:inherit">Project Gutenberg</a> for the free books.</p>
+  <p style="margin:0">Some sound effects via <a href="https://pixabay.com/" rel="noopener" target="_blank" style="color:inherit">Pixabay</a>. The front door picture was made with ChatGPT, inspired by Auguste Rodin's <em>The Gates of Hell</em>. The covers and the back cover descriptions were made for this library.</p>
+  <p style="margin:10px 0 0"><strong>Copyright requests or questions:</strong> <a class="contact-link" href="contact.txt" style="color:inherit">our contact address</a>. <a href="copyright.html" style="color:inherit">Copyright and credits</a>.</p>
 </footer>
 
 <dialog id="bookView" aria-labelledby="bvTitle">
@@ -91,12 +95,14 @@
       <div class="borrow" role="group" aria-labelledby="borrowLbl"><p id="borrowLbl">Buy it, or borrow it with your own library card</p>
         <a class="btn main" data-act="buy" rel="noopener">Amazon Kindle</a>
         <a class="btn" data-act="libby" rel="noopener">Libby</a>
-        <a class="btn" data-act="hoopla" rel="noopener">Hoopla</a></div>
+        <a class="btn" data-act="hoopla" rel="noopener">Hoopla</a>
+        <p class="my-lib"><span></span> <button type="button" data-act="lib">Change</button></p></div>
       <a class="btn half" data-act="print" rel="noopener">Amazon print copy</a>
       <button type="button" class="btn back half" data-act="close">Put it back</button>
     </div>
     <p class="bv-free" hidden></p>
-    <p class="bv-credit"><a data-act="ol" target="_blank" rel="noopener">Cover and details from Open Library</a> &middot; <a href="copyright.html">Copyright</a></p>
+    <p class="bv-cover">This cover is our own. You can see the publisher's cover on your library's site or Amazon.</p>
+    <div class="bv-like" hidden><h3>If you like this one</h3><div></div></div>
     <p class="bv-note" role="status" aria-live="polite"></p>
   </section>
   <section class="bv-peek" hidden aria-label="Look inside"></section>
@@ -106,7 +112,7 @@
   <div class="mv-head"><h2 id="mapTitle">Map of the library</h2><button type="button" class="btn back mv-close" data-close>Close</button></div>
   <form class="mv-call" role="search" autocomplete="off">
     <label for="callBox">Go to a call number</label>
-    <span class="mv-call-row"><input id="callBox" inputmode="decimal" placeholder="For example 133.1"><button type="submit" class="btn main">Go</button></span>
+    <span class="mv-call-row"><input id="callBox" autocapitalize="characters" autocomplete="off" placeholder="For example FAI BUD"><button type="submit" class="btn main">Go</button></span>
     <span class="mv-call-note" role="status"></span>
   </form>
   <div class="mv-body">
@@ -124,6 +130,16 @@
   <div class="sr-results" aria-live="polite"></div>
 </dialog>
 
+<dialog id="libView" aria-labelledby="lvTitle">
+  <h2 id="lvTitle">Where's your library card from?</h2>
+  <p>Libby is the app public libraries use to lend ebooks and audiobooks. Pick once and we'll remember it in this browser.</p>
+  <button type="button" class="btn" data-lib="wplc"><strong>A Wisconsin public library</strong><span>We'll search Wisconsin's Digital Library.</span></button>
+  <button type="button" class="btn" data-lib="app"><strong>Somewhere else</strong><span>We'll open Libby, and you can look the book up in your own library.</span></button>
+  <form autocomplete="off"><label for="lvBox">Or paste a link from your Libby page, and we'll search your library every time</label>
+    <span><input id="lvBox" placeholder="libbyapp.com/library/yourlibrary"><button type="submit" class="btn">Save</button></span><p class="lv-note" role="status"></p></form>
+  <button type="button" class="btn back" data-lib="">Close</button>
+</dialog>
+
 <dialog id="stackView" aria-labelledby="stTitle">
   <h2 id="stTitle">My stack</h2>
   <p class="st-empty">Nothing set aside yet. Pull a book out and choose "Set it aside".</p>
@@ -133,11 +149,12 @@
 </dialog>
 
 <script src="moved.js?v=1"></script>
-<script src="search.js?v=31"></script>
-<script src="hall.js?v=31"></script>
-<script src="gate.js?v=31"></script>
+<script src="cover.js?v=32"></script>
+<script src="search.js?v=32"></script>
+<script src="hall.js?v=32"></script>
+<script src="gate.js?v=32"></script>
 <script src="sounds.js?v=4"></script>
-<script src="library.js?v=31"></script>
-<script src="contact.js?v=31" defer></script>
+<script src="library.js?v=32"></script>
+<script src="contact.js?v=32" defer></script>
 </body>
 </html>

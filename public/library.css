@@ -344,5 +344,16 @@ html.big .book3d .rear{font-size:18px}
 .bv-series span{flex-basis:100%;font-style:italic}
 .bv-series .btn{font-size:15px;min-height:44px;padding:6px 12px}
 
-.bv-credit{margin:14px 0 0;font-size:15px;text-align:center}.bv-credit a{color:#5c3417}
+
 [data-act="peek"] img{display:block;margin:0 auto}
+
+.my-lib{flex-basis:100%;grid-column:1/-1;margin:2px 0 0;font-size:15px}.my-lib button{border:0;background:none;padding:6px;font:inherit;color:#5c3417;text-decoration:underline;cursor:pointer}
+.bv-like{margin-top:16px}.bv-like h3{margin:0 0 8px;font-size:1em;font-weight:normal;color:#5a4a30}
+.bv-like>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bv-like .btn{display:flex;flex-direction:column;text-align:left;justify-content:center;line-height:1.2;padding:8px 12px}.bv-like .btn span{font-size:.86em;color:#5a4a30}
+#libView{max-width:560px;padding:24px;border:0;border-radius:8px;background:#f4ebd4;color:#2a1f16}#libView::backdrop{background:#000a}
+#libView h2{margin:0 0 6px;font-weight:normal}#libView>.btn{display:block;width:100%;margin:10px 0 0;text-align:left}#libView>.btn span{display:block;font-size:.9em}#libView>.back{text-align:center}
+#libView form{margin-top:18px}#libView form>span{display:flex;gap:8px;margin-top:6px}#libView input{flex:1;min-width:0;font:inherit;padding:6px 10px;border:2px solid #8a6d1d;border-radius:4px}#libView .lv-note{margin:6px 0 0;color:#7b2d26}
+.bv-like .btn{align-items:flex-start}
+.ocover{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bv-cover{margin:14px 0 0;font-size:15px;color:#5a4a30}

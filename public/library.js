@@ -6,7 +6,7 @@
 // ---- settings ----
 const AMAZON_TAG = '';            // Affiliate tag, for example 'bnbperyea-20'. Leave blank for none.
 const DATA = 'data/';
-const VER = '?v=31';                 // raise this number after every rebuild so browsers fetch the new shelves
+const VER = '?v=32';                 // raise this number after every rebuild so browsers fetch the new shelves
 const ROW_EST = 62;               // average spine width used to guess the height of shelves not drawn yet
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -36,33 +36,26 @@ function kindleLink(b) {
 }
 // Borrowing: opens the Libby app's own search in one library, no sign-in needed to look. 'wplc' is Wisconsin's Digital Library, shared by the public libraries in the state.
 // Another library's code is the part after /library/ in its libbyapp.com address.
-const LIBBY_LIBRARY = 'wplc';
+// Nobody is sent to a library that isn't theirs: the first tap on Libby asks, and the answer is kept in this browser. 'app' means open Libby itself, which knows their library.
+const myLib = () => store.get('library.libby', '');
 // Hoopla has a separate box for the title and for the author. Filled in on their own they show just this book, or say plainly that Hoopla doesn't have it. The author's last name is enough.
 const HOOPLA_SPELLS = { Dostoyevsky: 'Dostoevsky' };
 const plain = t => t.replace(/\S*\*\S*/g, ' ').replace(/[^\p{L}\p{N}'. -]+/gu, ' ').replace(/\s+/g, ' ').trim();
 function borrowLink(b, where) {
   const first = b.author.split(/ and |, /)[0];
-  if (where === 'libby') return `https://libbyapp.com/search/${LIBBY_LIBRARY}/search/query-${encodeURIComponent(plain(b.title + ' ' + first))}/page-1`;
+  if (where === 'libby') return myLib() === 'app' || !myLib() ? 'https://libbyapp.com/' : `https://libbyapp.com/search/${myLib()}/search/query-${encodeURIComponent(plain(b.title + ' ' + first))}/page-1`;
   const last = plain(first.replace(/[, ]+(Jr|Sr|II|III|IV|MD|PhD)\.?$/i, '')).split(' ').pop();
   return `https://www.hoopladigital.com/search?title=${encodeURIComponent(plain(b.title))}&artistName=${encodeURIComponent(HOOPLA_SPELLS[last] || last)}`;
 }
 // A free copy: a Project Gutenberg number, or "google" when Google Books shows the whole book.
-const freeLink = b => !b.free ? '' : b.free === 'google' ? 'https://books.google.com/books?vid=ISBN' + b.isbn13 : 'https://www.gutenberg.org/ebooks/' + b.free;
-const coverUrl = (b, size) => b.cover_id ? `https://covers.openlibrary.org/b/id/${b.cover_id}-${size}.jpg` : '';
+const freeLink = b => !b.free ? '' : b.free.startsWith('https://') ? b.free : b.free === 'google' ? 'https://books.google.com/books?vid=ISBN' + b.isbn13 : 'https://www.gutenberg.org/ebooks/' + b.free;
+const coverUrl = (b, size) => OmniCover.REAL && b.cover_id ? `https://covers.openlibrary.org/b/id/${b.cover_id}-${size}.jpg?default=false` : '';
 
 // ---- call number pieces ----
-function tagLines(b) {
-  const [whole, dec] = String(b.ddc || '').split('.');
-  if (whole.length > 3) return ['FIC', ficCode(whole), b.cutter || ''];
-  const lines = [whole];
-  if (dec && dec.length <= 4) lines.push('.' + dec);
-  else if (dec) lines.push('.' + dec.slice(0, 3), dec.slice(3, 6));   // up to six digits, on two short lines
-  lines.push(b.cutter || '');
-  return lines;
-}
-const ficCode = d => { const s = index && (index.sections || []).find(x => x.id === d); return (s && s.code) || ''; };
-const shownNum = d => String(d).length > 3 && String(d).indexOf('.') < 0 ? `FIC ${ficCode(String(d))}` : d;   // fiction shelves have a word, not a number
-const callNumber = b => `${shownNum(b.ddc)} ${b.cutter}`;
+const shelfOf = d => (index && (index.sections || []).find(x => x.id === String(d))) || {};
+const tagLines = b => { const s = shelfOf(b.callId); return [s.pre || 'FIC', s.code || '', b.cutter || '']; };   // our own call numbers: room, shelf, author
+const shownNum = d => { const s = shelfOf(d); return `${s.pre || 'FIC'} ${s.code || ''}`; };
+const callNumber = b => `${shownNum(b.callId)} ${b.cutter}`;
 
 // ---- state ----
 let index = null;
@@ -124,7 +117,7 @@ function look(b) {
 }
 function lastName(b) { return (b.author_sort || b.author || '').split(',')[0]; }
 function paint(node, b) { node.style.setProperty('--bg', b.spine_color || '#5c4a2f'); node.style.setProperty('--fg', b.text_color || '#fbf3df'); }
-function makeTag(b) { const t = el('span', 'tag'); if ((String(b.ddc || '').split('.')[1] || '').length > 4) t.classList.add('long'); tagLines(b).forEach(x => t.append(el('span', '', x))); t.setAttribute('aria-hidden', 'true'); return t; }
+function makeTag(b) { const t = el('span', 'tag'); if ((String(b.callId || '').split('.')[1] || '').length > 4) t.classList.add('long'); tagLines(b).forEach(x => t.append(el('span', '', x))); t.setAttribute('aria-hidden', 'true'); return t; }
 function spineInner(node, b, lk) {
   const t = el('span', 't', lk.upper ? b.title.toUpperCase() : b.title);
   const a = el('span', 'a', lastName(b));
@@ -156,8 +149,8 @@ function makeFaceout(b, chunkId, i) {
   f.type = 'button'; f.tabIndex = -1; f.dataset.isbn = b.isbn13; f.dataset.i = i;
   paint(f, b); f.setAttribute('aria-label', label(b) + ' Shown face out.');
   const cv = el('span', 'cv'); f.append(cv, el('span', 'stand'));
-  drawnCover(cv, b);
-  if (b.cover_id) {
+  drawnCover(cv, b, true);
+  if (coverUrl(b, 'M')) {
     const im = new Image(); im.alt = ''; im.decoding = 'async';
     im.onload = () => { cv.replaceChildren(im); cv.append(makeTag(b)); };
     im.src = coverUrl(b, 'M');
@@ -168,10 +161,8 @@ function makeFaceout(b, chunkId, i) {
   f.addEventListener('click', () => openBook(b, f));
   return f;
 }
-function drawnCover(node, b) {
-  const d = el('span', 'drawn');
-  d.append(el('b', '', b.title), el('span', '', b.author));
-  node.replaceChildren(d);
+function drawnCover(node, b, top) {
+  node.replaceChildren(OmniCover.svg(b, top));
 }
 const PLANT = '<svg viewBox="0 0 74 120" width="74" height="120" aria-hidden="true"><g fill="#3d6b3a"><path d="M37 70C20 60 8 40 12 22c12 10 22 26 25 48z"/><path d="M37 70c2-24 10-44 24-56 4 20-6 42-24 56z" fill="#4f8048"/><path d="M37 72C28 54 26 30 34 10c10 18 10 42 3 62z" fill="#5c9152"/></g><path d="M18 74h38l-6 44H24z" fill="#a4512d"/><path d="M15 70h44v8H15z" fill="#bf6a3c"/></svg>';
 
@@ -437,7 +428,7 @@ function bookNode(b) {
   const lk = look(b); n.style.setProperty('--font', lk.font);
   const front = el('div', 'face front'); drawnCover(front, b);
   front.addEventListener('click', () => { if (current && !current.back) turn(); });   // click the cover to turn the book over
-  if (b.cover_id) {
+  if (coverUrl(b, 'M')) {
     const im = new Image(); im.alt = '';
     im.onload = () => front.replaceChildren(im);
     im.src = coverUrl(b, 'L');
@@ -495,13 +486,13 @@ function fillInfo(b) {
   $('[data-act="buy"]', d).setAttribute('aria-label', `Amazon Kindle: find ${b.title}`);
   const fr = $('[data-act="free"]', d), fn = $('.bv-free', d); fr.hidden = fn.hidden = !b.free;
   if (b.free) { fr.href = freeLink(b); fr.setAttribute('aria-label', `Read ${b.title} free`);
-    fn.textContent = b.free === 'google' ? 'Google Books has the whole book. Look for Download on its page.' : 'Project Gutenberg has a free copy to read online, download or send to a Kindle. It may be an older edition or translation than this one.'; }
+    fn.textContent = b.free.startsWith('https://') ? 'There is a free public domain translation online. It is a different translation from this edition.' : b.free === 'google' ? 'Google Books has the whole book. Look for Download on its page.' : 'Project Gutenberg has a free copy to read online, download or send to a Kindle. It may be an older edition or translation than this one.'; }
   $('[data-act="print"]', d).href = amazonLink(b);
   $('[data-act="print"]', d).setAttribute('aria-label', `Amazon print copy of ${b.title}`);
   for (const [act, name] of [['libby', 'Libby'], ['hoopla', 'Hoopla']]) { const a = $(`[data-act="${act}"]`, d); a.href = borrowLink(b, act); a.setAttribute('aria-label', `${name}: look for ${b.title}`); }
   $('[data-act="turn"]', d).textContent = 'Turn it over';
-  $('[data-act="ol"]', d).href = 'https://openlibrary.org/isbn/' + b.isbn13;   // the link back that Open Library asks for
-  const pb = $('[data-act="peek"]', d), gp = b.preview !== 'no'; pb.replaceChildren(gp ? Object.assign(new Image(), { src: 'https://books.google.com/intl/en/googlebooks/images/gbs_preview_button1.gif', alt: 'Google Preview' }) : 'Look inside'); pb.setAttribute('aria-label', gp ? 'Look inside with Google Preview' : 'Look inside');   // Google asks for its own button
+  const pb = $('[data-act="peek"]', d), gp = b.preview === 'yes'; pb.replaceChildren(gp ? Object.assign(new Image(), { src: 'https://books.google.com/intl/en/googlebooks/images/gbs_preview_button1.gif', alt: 'Google Preview' }) : 'Look inside'); pb.setAttribute('aria-label', gp ? 'Look inside with Google Preview' : 'Look inside');   // Google asks for its own button
+  libLine(); fillLike(b);
   setStackBtn(b);
   $('.bv-note', d).textContent = '';
   const pk = $('.bv-peek', d); pk.hidden = true; pk.replaceChildren();
@@ -519,6 +510,26 @@ async function fillSeries(b) {
     const go = el('button', 'btn', `${word}: ${x.series_no}. ${x.title}`); go.type = 'button';
     go.addEventListener('click', () => walkTo(x.isbn13, hit.chunkId)); box.append(go);
   }
+}
+function libLine() {
+  const m = myLib(), box = $('.my-lib'); box.hidden = !m;
+  $('span', box).textContent = m === 'wplc' ? "Libby searches Wisconsin's Digital Library." : m === 'app' ? 'Libby opens on its own page. Search for the title there.' : `Libby searches your library (${m}).`;
+}
+function askLib(then) {
+  const d = $('#libView'), note = $('.lv-note', d), box = $('#lvBox'); note.textContent = ''; box.value = '';
+  const done = v => { store.set('library.libby', v); d.close(); libLine(); if (current) $('[data-act="libby"]', dlg()).href = borrowLink(current.book, 'libby'); if (then) then(); };
+  d.onclick = e => { const b = e.target.closest('[data-lib]'); if (!b) return; if (b.dataset.lib) done(b.dataset.lib); else d.close(); };
+  $('form', d).onsubmit = e => { e.preventDefault(); const m = box.value.trim().match(/libbyapp\.com\/(?:library|search)\/([a-z0-9-]{2,40})/i);
+    if (m) done(m[1].toLowerCase()); else note.textContent = 'That link does not name a library. Open Libby, go to your library, and copy the address from the top of the page.'; };
+  d.showModal();
+}
+// "If you like this one": up to four more, worked out ahead of time by the build
+async function fillLike(b) {
+  const box = $('.bv-like', dlg()), out = $('div', box); box.hidden = true; out.replaceChildren();
+  const [got] = await Promise.all([fetch(`${DATA}like/${+b.isbn13.slice(-3) % 200}.json${VER}`).then(r => r.json()).then(d => d[b.isbn13]).catch(() => null), new Promise(r => setTimeout(r, 600))]);   // let the book finish sliding out first
+  if (!got || !current || current.book !== b) return;
+  for (const [isbn, shelf, title, author] of got) { const a = el('button', 'btn'); a.type = 'button'; a.append(el('strong', '', title), el('span', '', author)); a.addEventListener('click', () => walkTo(isbn, shelf)); out.append(a); }
+  box.hidden = false;
 }
 async function walkTo(isbn, chunkId) {
   putBack();
@@ -756,7 +767,7 @@ function mapList() {
     const stocked = mine.filter(s => chunks.has(s.id));
     const box = el('section', 'mv-room' + (stocked.length ? '' : ' empty'));
     (mapList.byRoom = mapList.byRoom || {})[r.id] = box;
-    box.append(el('h3', '', `${r.id} ${r.name}`));
+    box.append(el('h3', '', r.name));
     if (!stocked.length) { box.append(el('p', 'mv-note', 'Shelves being stocked.')); nav.append(box); continue; }
     const ul = el('ul');
     for (const s of mine) {
@@ -802,12 +813,12 @@ async function runSearch(q) {
     for (const s of r.shelves) {
       if (s.stocked) {
         const b = el('button', 'sr-hit'); b.type = 'button';
-        b.append(el('b', '', s.label), el('span', '', shownNum(s.ddc) + (s.sectionLabel && s.sectionLabel.toLowerCase() !== s.label.toLowerCase() ? `, on the ${s.sectionLabel} shelf` : '')));
-        b.addEventListener('click', () => { $('#searchView').close(); if (s.ddc === s.section) travel(s.ddc); else goCall(s.ddc); });
+        b.append(el('b', '', s.label), el('span', '', shownNum(s.callId) + (s.sectionLabel && s.sectionLabel.toLowerCase() !== s.label.toLowerCase() ? `, on the ${s.sectionLabel} shelf` : '')));
+        b.addEventListener('click', () => { $('#searchView').close(); travel(s.section); });
         shelves.append(b);
       } else {
         const box = el('div', 'sr-away');
-        box.append(el('p', '', `${s.label} lives at ${s.ddc}. That shelf isn't stocked yet.`));
+        box.append(el('p', '', `${s.label} lives at ${s.callId}. That shelf isn't stocked yet.`));
         if (s.nearest && !offered.size) {   // one way onward is plenty
           offered.add(s.nearest.id);
           const b = el('button', 'sr-hit'); b.type = 'button';
@@ -823,13 +834,13 @@ async function runSearch(q) {
     books.append(el('h3', '', 'Books'));
     for (const b of r.books) {
       const btn = el('button', 'sr-hit'); btn.type = 'button';
-      btn.append(el('b', '', b.title), el('span', '', `${b.author}, ${shownNum(b.ddc)} ${b.cutter}`));
+      btn.append(el('b', '', b.title), el('span', '', `${b.author}, ${shownNum(b.callId)} ${b.cutter}`));
       btn.addEventListener('click', () => { $('#searchView').close(); findAndOpen(b.isbn13, b.shelf); });
       books.append(btn);
     }
   }
   out.replaceChildren(shelves, books);
-  if (!r.shelves.length && !r.books.length) out.replaceChildren(el('p', 'mv-note', 'Nothing matches that yet. Try another word, a call number like 133.1, or open the map.'));
+  if (!r.shelves.length && !r.books.length) out.replaceChildren(el('p', 'mv-note', 'Nothing matches that yet. Try another word, a call number like FAI BUD, or open the map.'));
 }
 function showSearch() { openDialog($('#searchView')); $('#srBox').focus(); $('#srBox').select(); }
 
@@ -1059,19 +1070,17 @@ function remember(target) {
   if (now && !document.documentElement.classList.contains('hall-open')) history.replaceState({ lib: now.meta.id }, '', '#' + now.meta.id);
   if (location.hash.slice(1) !== target) history.pushState({ lib: target }, '', '#' + target);
 }
-function cleanCall(q) {
-  const m = String(q).trim().match(/^(\d{1,3})(\.\d*)?$/); if (!m) return '';
-  return m[1].padStart(3, '0') + (m[2] && m[2].length > 1 ? m[2] : '');
+// "FAI BUD", "FAI BUD HAN" or just "BUD" all find the shelf. A third word lands on that author.
+function findCall(q) {
+  const w = String(q).toUpperCase().match(/[A-Z0-9]+/g) || []; if (!w.length || w.length > 3) return null;
+  const has = [...chunks.values()].map(c => c.meta).filter(m => !m.az), pre = m => m.pre || 'FIC';
+  const two = has.find(m => pre(m) === w[0] && m.code === w[1]); if (two) return { id: two.id, who: w[2] || '' };
+  const one = has.filter(m => m.code === w[0]); return one.length && w.length < 3 ? { id: one[0].id, who: w[1] || '' } : null;
 }
 async function goCall(q, push = true) {
-  const num = cleanCall(q); if (!num) return false;
-  if (chunks.has(num)) { if (push) remember(num); await travel(num, false); return true; }
-  const k = callKey(num);
-  let c = order.find(x => callKey(x.meta.to) >= k) || order[order.length - 1];
-  if (push) remember(num);
-  await travel(c.meta.id, false);
-  const books = await load(c);
-  const b = books.find(x => callKey(x.ddc) >= k) || books[books.length - 1];
+  const f = findCall(q); if (!f) return false;
+  const c = chunks.get(f.id); if (push) remember(f.id); await travel(f.id, false);
+  const b = f.who && (await load(c)).find(x => (x.cutter || '') >= f.who); if (!b) return true;
   const s = spineFor(b.isbn13); if (!s) return true;
   s.scrollIntoView({ block: 'center', behavior: 'instant' });
   c.rows.querySelectorAll('[tabindex="0"]').forEach(x => x.tabIndex = -1); s.tabIndex = 0; s.focus({ preventScroll: true });
@@ -1082,7 +1091,7 @@ function route(push) {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h) return;
   if (chunks.has(h)) travel(h, push);
-  else if (cleanCall(h)) goCall(h, push);
+  else if (!goCall(h, push)) return;
 }
 function showMap() {
   const c = hereChunk(); if (c) hereId = c.meta.id;
@@ -1131,7 +1140,7 @@ function fakeBooks(meta) {
   const cols = ['#7b2d26', '#1f3a5f', '#2f5d50', '#3b2f4a', '#b5562c', '#22262b', '#5c4a2f', '#e3c27a', '#ece3cf'];
   for (let k = 0; k < meta.count; k++) {
     const h = hash(meta.id + ':' + k), bg = cols[h % cols.length];
-    out.push({ title: 'Test Book ' + (base * 200 + k + 1), author: 'Author ' + (h % 997), author_sort: 'Author' + (h % 997), ddc: meta.from + String(k).padStart(3, '0'),
+    out.push({ title: 'Test Book ' + (base * 200 + k + 1), author: 'Author ' + (h % 997), author_sort: 'Author' + (h % 997), callId: meta.from + String(k).padStart(3, '0'),
       cutter: 'TST', isbn13: 'T' + base + '-' + k, pages: 120 + (h % 600), year: 1950 + (h % 70), cover_id: null,
       spine_color: bg, text_color: (bg === '#e3c27a' || bg === '#ece3cf') ? '#231a12' : '#fbf3df', about: 'A made up book for the speed test.', amazon_url: '', preview: 'no' });
   }
@@ -1165,7 +1174,7 @@ async function start() {
   $('#hallBtn').addEventListener('click', () => { if (window.LibraryHall) LibraryHall.show(); else scrollTo({ top: 0 }); });
   $('#searchBtn').addEventListener('click', showSearch);
   $('.mv-call').addEventListener('submit', async e => { e.preventDefault(); const v = $('#callBox').value; const note = $('.mv-call-note');
-    if (!cleanCall(v)) { note.textContent = 'Type a call number such as 133.1 or 641.5.'; return; }
+    if (!findCall(v)) { note.textContent = 'Type the letters from a tag, such as FAI BUD or KIT CKG.'; return; }
     note.textContent = ''; await goCall(v); });
   for (const d of [$('#mapView'), $('#searchView')]) {
     d.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === d) d.close(); });
@@ -1197,5 +1206,7 @@ async function start() {
   addEventListener('popstate', () => { if (!current) route(false); });
 }
 start();
+$('[data-act="libby"]').addEventListener('click', e => { if (!myLib()) { e.preventDefault(); e.stopPropagation(); askLib(() => { location.href = $('[data-act="libby"]').href; }); } });
+$('[data-act="lib"]').addEventListener('click', e => { e.stopPropagation(); askLib(); });
 window.__library = { ver: VER, get index() { return index; }, get hereId() { return hereId; }, travel, goCall, runSearch, showSearch, showStack, showMap, surprise, touch: TOUCH, stackSize: () => stack.length, chunks, order, byIsbn, openBook, putBack, findAndOpen, openHere, get current() { return current; } };
 })();

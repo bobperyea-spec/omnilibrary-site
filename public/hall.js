@@ -25,8 +25,8 @@ async function fillShows() {
 const CASES = { new: ['New Books', 'From 2024 and later. Pull one out to see it.'], free: ['Free Books', 'Read any of these for nothing, right now.'] }, PER = 40;
 function caseBook(b) {
   const c = el('button', 'show-book'); c.type = 'button'; c.setAttribute('aria-label', `${b.title}, by ${b.author}${b.free ? '. Free to read' : ''}`);
-  const cv = el('span', 'show-cover'); cv.style.background = b.spine_color; cv.style.color = b.text_color; cv.append(el('b', '', b.title), el('i', '', b.author));
-  if (b.cover_id) { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.onload = () => { if (im.naturalWidth > 20) cv.classList.add('has'); }; im.src = `https://covers.openlibrary.org/b/id/${b.cover_id}-M.jpg`; cv.append(im); }
+  const cv = el('span', 'show-cover'); cv.append(OmniCover.svg(b));
+  if (OmniCover.REAL && b.cover_id) { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.onload = () => { if (im.naturalWidth > 20) cv.classList.add('has'); }; im.src = `https://covers.openlibrary.org/b/id/${b.cover_id}-M.jpg?default=false`; cv.append(im); }
   if (b.free) cv.append(el('span', 'show-sticker', 'Free'));
   c.append(cv); c.addEventListener('click', () => lib().openHere(b.isbn13, b.shelf, c)); return c;
 }
@@ -43,6 +43,47 @@ function drawCase(key, page = 0) {
   if (n > 1) { const pg = el('nav', 'bc-pages'); pg.setAttribute('aria-label', 'More bookcases');
     const go = d => { drawCase(key, page + d); }; const p = btn(pg, 'Previous bookcase', () => go(-1)); p.disabled = !page; pg.append(el('span', '', `Bookcase ${page + 1} of ${n}`)); const x = btn(pg, 'Next bookcase', () => go(1)); x.disabled = page === n - 1; out.push(pg); }
   roomBox.replaceChildren(...out); wing = ''; root.classList.remove('in-wing'); if (place !== 'room') cameFrom = place; fromBay = 'show-' + key; only(roomBox); place = 'room'; inRoom = 'case-' + key; hall.scrollTop = 0; h2.focus({ preventScroll: true });
+}
+
+// ---- the librarian: say what you're in the mood for ----
+function page(key, name, note, ...parts) {
+  const nav = el('div', 'hr-nav'), add = (t, f) => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', f); nav.append(b); };
+  add('Front hall', () => { wing = ''; fromBay = null; showView(); }); if (key !== 'ask') add('Ask the librarian', () => drawAsk()); if (key !== 'tables') add(key.startsWith('t-') ? 'All the tables' : 'Display tables', () => drawTables());
+  const h2 = el('h2', '', name); h2.tabIndex = -1; const head = el('div', 'dk-head'); head.append(h2, el('p', '', note));
+  roomBox.replaceChildren(nav, head, ...parts); wing = ''; root.classList.remove('in-wing'); if (place !== 'room') cameFrom = place; fromBay = null; only(roomBox); place = 'room'; inRoom = key; hall.scrollTop = 0; h2.focus({ preventScroll: true });
+}
+// one book with a few words beside it
+function noteBook(b, words, by) {
+  const r = el('article', 'nb'), t = el('div', 'nb-words'); t.append(el('h3', '', b.title), el('p', 'nb-by', b.author), el('p', by ? 'nb-note' : '', words)); if (by) t.append(el('p', 'nb-who', 'Picked by ' + by));
+  r.append(caseBook(b), t); return r;
+}
+const moodDeck = {};   // which books she has already offered, so "Three more" is always new ones
+function drawAsk(key) {
+  const M = front && front.moods || [], m = M.find(x => x.key === key);
+  const top = el('div', 'dk-ask'), her = new Image(); her.src = 'librarian.svg?v=30'; her.alt = 'The librarian, smiling from behind the help desk'; her.width = her.height = 190;
+  const row = el('div', 'dk-moods'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Moods');
+  for (const x of M) { const b = el('button', '', x.name); b.type = 'button'; b.setAttribute('aria-pressed', String(x === m)); b.addEventListener('click', () => { drawAsk(x.key); const o = $('.dk-picks'); if (o) o.scrollIntoView({ block: 'start', behavior: calm() ? 'instant' : 'smooth' }); }); row.append(b); }
+  top.append(her, row); const parts = [top];
+  if (m) {
+    let d = moodDeck[key]; if (!d || !d.length) { d = m.books.slice(); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } }
+    const three = d.slice(0, 3); moodDeck[key] = d.slice(3);
+    const box = el('section', 'dk-picks'); box.append(el('h3', 'dk-say', 'Try one of these. ' + m.note)); const g = el('div', 'nb-list'); three.forEach(b => g.append(noteBook(b, b.about))); box.append(g);
+    const more = el('button', 'dk-more', 'Show me three more'); more.type = 'button'; more.addEventListener('click', () => { drawAsk(key); const o = $('.dk-picks'); o.scrollIntoView({ block: 'start', behavior: 'instant' }); $('.dk-more').focus({ preventScroll: true }); }); box.append(more); parts.push(box);
+  }
+  const how = el('p', 'dk-how'), a = el('a', '', 'How the library works'); a.href = 'how.html'; how.append(a); parts.push(how);
+  page('ask', 'What are you in the mood for?', m ? '' : "Pick one and I'll pull a few books for you.", ...parts);
+}
+function drawTables(key) {
+  const T = front && front.tables || [], t = T.find(x => x.key === key);
+  if (t) {
+    if (t.staff) { const g = el('div', 'nb-list wide'); t.books.forEach(b => g.append(noteBook(b, b.note || b.about, b.by))); page('t-' + key, t.name, t.note, g); }
+    else { const g = el('div', 'dt-top'); t.books.forEach(b => g.append(caseBook(b))); page('t-' + key, t.name, t.note, g); }
+    return;
+  }
+  const g = el('div', 'dt-list');
+  for (const x of T) { const b = el('button', 'dt'); b.type = 'button'; const f = el('span', 'dt-fan'); f.setAttribute('aria-hidden', 'true');
+    x.books.slice(0, 4).forEach(k => { const c = caseBook(k).firstChild; f.append(c); }); b.append(f, el('strong', '', x.name), el('span', '', x.note)); b.addEventListener('click', () => drawTables(x.key)); g.append(b); }
+  page('tables', 'Display tables', 'Books somebody set out for you to find.', g);
 }
 
 const BOOKS = ['#7b2d26', '#1f3a5f', '#2f5d50', '#3b2f4a', '#b5562c', '#22262b', '#5c4a2f', '#a98425', '#2c4a6b', '#6b2f3a', '#41553b', '#e3c27a', '#ece3cf', '#c9b18a'];
@@ -66,11 +107,12 @@ function shelvesOfBooks(g, x, y, w, h, rows, seed, full = 1, unit = 1) {
 function wrap(str, max) { const out = []; let l = ''; for (const w of str.split(/\s+/)) { if (l && (l + ' ' + w).length > max) { out.push(l); l = w; } else l = l ? l + ' ' + w : w; } if (l) out.push(l); return out; }
 function text(g, x, y, s, cls, size, anchor = 'middle') { const t = sv('text', { x, y, class: cls, 'font-size': size, 'text-anchor': anchor }, g); t.textContent = s; return t; }
 
-const rooms = () => (lib().index.rooms || []).filter(r => /^\d/.test(r.id));   // the ten nonfiction rooms
+const rooms = () => (lib().index.rooms || []).filter(r => !['F', 'FA', 'WRD'].includes(r.id));   // the nonfiction rooms. Words and Stories stands at the back of Fiction
+const wordRoom = () => (lib().index.rooms || []).find(r => r.id === 'WRD')
 const ficRoom = () => (lib().index.rooms || []).find(r => r.id === 'F'), hasFiction = () => !!ficRoom() && shelvesIn('F').some(isOpen);
 const shelvesIn = id => (lib().index.sections || []).filter(s => s.room === id);
 const isOpen = s => lib().chunks.has(s.id);
-function hereRoom() { if (!visited) return null; const c = lib().chunks.get(lib().hereId); return c ? (c.meta.room === 'FA' ? 'F' : c.meta.room) : null; }
+function hereRoom() { if (!visited) return null; const c = lib().chunks.get(lib().hereId); return c ? (c.meta.room === 'FA' || c.meta.room === 'WRD' ? 'F' : c.meta.room) : null; }
 
 function sky() {   // the skylight follows the reader's own clock
   const h = new Date().getHours();
@@ -83,7 +125,7 @@ function bay(svg, room, x, y, w, h) {
   const secs = shelvesIn(room.id), stocked = secs.filter(isOpen), open = stocked.length > 0;
   const books = stocked.reduce((n, s) => n + s.count, 0);
   const g = sv('g', { class: 'bay' + (open ? '' : ' empty'), tabindex: 0, role: 'button', 'data-room': room.id,
-    'aria-label': `${room.name}, numbers ${room.id} to ${room.id.slice(0, 1)}99. ${open ? `${stocked.length} ${stocked.length === 1 ? 'shelf' : 'shelves'}, ${books} books` : 'Shelves being stocked'}` }, svg);
+    'aria-label': `${room.name}, call numbers starting ${room.id}. ${open ? `${stocked.length} ${stocked.length === 1 ? 'shelf' : 'shelves'}, ${books} books` : 'Shelves being stocked'}` }, svg);
   const a = Math.min(46, h * .17), ix = x + 13, iw = w - 26, top = y + 4;
   const arch = (px, py, pw, ph, r) => `M${px} ${py + ph}V${py + r}Q${px} ${py} ${px + pw / 2} ${py}Q${px + pw} ${py} ${px + pw} ${py + r}V${py + ph}z`;
   sv('path', { d: arch(x, y, w, h, a + 8), fill: 'url(#h-wood)', class: 'bay-ring', stroke: '#2b1609', 'stroke-width': 2 }, g);
@@ -152,17 +194,17 @@ function desk(svg, W, cx, lift = 0) {
   return dw;
 }
 function drawWide(vw, vh) {
-  const { svg, W, H, cx } = shell(vw, vh, 'The nonfiction hall, with ten rooms on two floors');
+  const { svg, W, H, cx } = shell(vw, vh, 'The nonfiction hall, with nine rooms on two floors');
   const list = rooms(), left = 150, right = W - 118, gap = 26, n = 5, bw = (right - left - gap * (n - 1)) / n;
   wideFloor(svg, W, cx);   // the floor and rug first, so furniture stands on them
   list.slice(0, 5).forEach((r, i) => bay(svg, r, left + i * (bw + gap), 136, bw, 280));
-  list.slice(5, 10).forEach((r, i) => bay(svg, r, left + i * (bw + gap), 474, bw, 292));
+  const low = list.slice(5, 10), bw2 = (right - left - gap * (low.length - 1)) / low.length; low.forEach((r, i) => bay(svg, r, left + i * (bw2 + gap), 474, bw2, 292));
   // the gallery: a walkway and a brass railing in front of the upstairs rooms
   const rail = sv('g', { 'pointer-events': 'none' }, svg);
   sv('rect', { y: 414, width: W, height: 46, fill: 'url(#h-floor)' }, rail); sv('rect', { y: 412, width: W, height: 6, fill: '#b98a4b' }, rail); sv('rect', { y: 456, width: W, height: 6, fill: '#1c0f06' }, rail);
   let bars = ''; for (let x = 160; x < W; x += 21) bars += `M${x} 374V414`; sv('path', { d: bars, stroke: '#b8934a', 'stroke-width': 3 }, rail);
   sv('rect', { x: 128, y: 367, width: W, height: 8, rx: 4, fill: 'url(#h-brass)' }, rail);
-  for (let i = 0; i <= 5; i++) { const lx = left - gap / 2 + i * (bw + gap); lamp(rail, lx, 236); lamp(rail, lx, 566); }
+  for (let i = 0; i <= 5; i++) { const lx = left - gap / 2 + i * (bw + gap); lamp(rail, lx, 236); if (i <= low.length) lamp(rail, left - gap / 2 + i * (bw2 + gap), 566); }
   // spiral stair up to the gallery
   const st = sv('g', { 'pointer-events': 'none' }, svg); sv('rect', { x: 64, y: 352, width: 9, height: 440, fill: 'url(#h-brass)' }, st);
   const pts = [], steps = []; for (let i = 0; i <= 19; i++) { const a = i * .5 + .3; steps.push([784 - i * 19.4, Math.cos(a) * 56, Math.sin(a)]); }
@@ -192,7 +234,7 @@ function plate(g, x, y, w, name, note, fs) {
 }
 // a bookcase with real covers facing out
 function displayCase(svg, x, y, w, h, name, note, key, cols, rows) {
-  const list = (front && front[key] || []).filter(b => b.cover_id);
+  const list = (front && front[key] || []); OmniCover.defs();
   const g = sv('g', { class: 'bay', tabindex: 0, role: 'button', 'data-room': 'show-' + key, 'aria-label': `${name}. ${note}` }, svg), a = Math.min(46, h * .14), ix = x + 12, iw = w - 24;
   sv('path', { d: archPath(x, y, w, h, a + 8), fill: 'url(#h-wood)', class: 'bay-ring', stroke: '#2b1609', 'stroke-width': 2 }, g);
   sv('path', { d: archPath(ix, y + 12, iw, h - 16, a), fill: '#150c06' }, g);
@@ -202,8 +244,8 @@ function displayCase(svg, x, y, w, h, name, note, key, cols, rows) {
     for (let i = 0; i < cols; i++) {
       const b = list[k * cols + i], cx = ix + gap + i * (cw + gap), hh = cw / .67;
       if (!b) { sv('rect', { x: cx, y: base - hh, width: cw, height: hh, rx: 2, fill: BOOKS[Math.floor(r() * 13)] }, g); continue; }
-      sv('rect', { x: cx, y: base - hh, width: cw, height: hh, rx: 2, fill: b.spine_color, stroke: '#0006' }, g);
-      const im = sv('image', { x: cx, y: base - hh, width: cw, height: hh, preserveAspectRatio: 'xMidYMid slice', href: `https://covers.openlibrary.org/b/id/${b.cover_id}-M.jpg` }, g); im.addEventListener('error', () => im.remove());
+      sv('svg', { x: cx, y: base - hh, width: cw, height: hh, viewBox: '0 0 200 300', preserveAspectRatio: 'none' }, g).innerHTML = OmniCover.markup(b);
+      if (OmniCover.REAL && b.cover_id) { const im = sv('image', { x: cx, y: base - hh, width: cw, height: hh, preserveAspectRatio: 'xMidYMid slice', href: `https://covers.openlibrary.org/b/id/${b.cover_id}-M.jpg?default=false` }, g); im.addEventListener('error', () => im.remove()); }
     }
     sv('rect', { x: ix, y: base, width: iw, height: 9, fill: '#8f592c' }, g); sv('rect', { x: ix, y: base + 9, width: iw, height: 5, fill: '#000', opacity: .35 }, g);
   }
@@ -229,12 +271,12 @@ function doorway(svg, x, y, w, h, name, note, id, go) {
   press(g, () => walk(g, go));
 }
 const nicely = n => n.toLocaleString('en-US');
-function doorNotes() { const i = lib().index, f = i.fiction || 0; return [`${nicely(i.total - f)} books`, hasFiction() ? `${nicely(f)} books` : 'Opening soon']; }
+function doorNotes() { const i = lib().index, f = (i.fiction || 0) + shelvesIn('WRD').reduce((n, s) => n + s.count, 0); return [`${nicely(i.total - f)} books`, hasFiction() ? `${nicely(f)} books` : 'Opening soon']; }
 const goNon = () => openWing('non'), goFic = () => { fromBay = 'fiction'; hasFiction() ? drawRoom('F') : (cameFrom = 'hall', soon()); };
 function openWing(w) { wing = w; fromBay = null; hallScroll = 0; root.classList.toggle('in-wing', !!w); labels(); only(view); draw(true); hall.scrollTop = 0; $('.hall-top h1').focus({ preventScroll: true }); }
 function labels() {
-  $('.hall-top h1').textContent = wing ? 'Nonfiction' : 'Omni Library'; $('.hall-top p').textContent = wing ? 'Ten rooms. Pick one and walk in.' : 'Pick a door, or ask at the help desk.';
-  $('.hall-desk label').textContent = 'Help desk. What are you looking for?'; $('[data-hall=front]').hidden = !wing; for (const k of ['new', 'free']) $(`[data-hall=${k}]`).hidden = !!wing;
+  $('.hall-top h1').textContent = wing ? 'Nonfiction' : 'Omni Library'; $('.hall-top p').textContent = wing ? 'Nine rooms. Pick one and walk in.' : 'Pick a door, or ask at the help desk.';
+  $('.hall-desk label').textContent = 'Help desk. What are you looking for?'; $('[data-hall=front]').hidden = !wing; $('.guide').hidden = !wing; for (const k of ['new', 'free']) $(`[data-hall=${k}]`).hidden = !!wing;
 }
 function soon() { const h2 = el('h2', '', 'Fiction'); h2.tabIndex = -1; const nav = el('div', 'hr-nav'), b = el('button', '', 'Front hall'); b.type = 'button'; b.addEventListener('click', () => { wing = ''; showView(); }); nav.append(b); const hd = el('div', 'hr-head'), w = el('div'); w.append(h2, el('p', '', 'These shelves are being stocked. Come back soon.')); hd.append(w); roomBox.replaceChildren(nav, hd); only(roomBox); place = 'room'; inRoom = 'F'; hall.scrollTop = 0; h2.focus({ preventScroll: true }); }
 function drawFrontWide(vw, vh) {
@@ -252,8 +294,8 @@ function drawFrontWide(vw, vh) {
   const sgw = Math.min(300, x3 - x2 - dw0 - 26); sv('path', { d: `M${cx - sgw * .36} 400V452M${cx + sgw * .36} 400V452`, stroke: '#c79d4d', 'stroke-width': 4 }, c); sv('rect', { x: cx - sgw * .45, y: 394, width: sgw * .9, height: 8, rx: 4, fill: 'url(#h-brass)' }, c);
   sv('rect', { x: cx - sgw / 2, y: 450, width: sgw, height: 74, rx: 5, fill: '#1f3d2d', stroke: '#d9b465', 'stroke-width': 4 }, c); text(c, cx, 499, 'Help Desk', 'hall-sign', Math.min(38, sgw / 5.4));
   const lp = sv('g', { 'pointer-events': 'none' }, svg); for (const x of [x1 + sw + gap / 2, x4 - gap / 2, x2 + dw0 + gap, x3 - gap]) lamp(lp, x, 300);
-  const lift = deskLift(vw, vh, W, H), lw = Math.min(158, sgw * .62, 166 - lift), her = sv('a', { href: 'how.html', class: 'hall-her', 'aria-label': 'The librarian. How the library works' }, svg);
-  if (lw > 80) { sv('title', {}, her).textContent = 'How the library works'; sv('image', { href: 'librarian.svg?v=30', x: cx - lw / 2, y: 695 - lift - lw, width: lw, height: lw }, her); } else her.remove();
+  const lift = deskLift(vw, vh, W, H), lw = Math.min(158, sgw * .62, 166 - lift), her = sv('g', { class: 'hall-her', tabindex: 0, role: 'button', 'aria-label': 'Ask the librarian for a book' }, svg); press(her, () => drawAsk());
+  if (lw > 80) { sv('title', {}, her).textContent = 'Ask the librarian'; sv('image', { href: 'librarian.svg?v=30', x: cx - lw / 2, y: 695 - lift - lw, width: lw, height: lw }, her); } else her.remove();
   settle(svg, vw, vh, W, H, desk(svg, W, cx, lift));
 }
 function drawFrontTall() {
@@ -264,10 +306,10 @@ function drawFrontTall() {
 }
 function drawTall() {
   const list = rooms(), W = 390, rowH = 262, n = Math.ceil(list.length / 2), H = n * rowH + 26;
-  const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'The library, with ten rooms on five floors' });
+  const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': 'The library, with nine rooms on five floors' });
   defs(svg); sv('rect', { width: W, height: H, fill: 'url(#h-wall)' }, svg);
-  list.forEach((r, i) => { const row = Math.floor(i / 2); bay(svg, r, i % 2 ? 201 : 9, 16 + row * rowH, 180, 222); });
-  for (let k = 0; k < n; k++) { const y = 238 + k * rowH; sv('rect', { y, width: W, height: 22, fill: 'url(#h-floor)', 'pointer-events': 'none' }, svg); sv('rect', { y, width: W, height: 4, fill: '#b98a4b', 'pointer-events': 'none' }, svg); lamp(svg, 195, 92 + k * rowH); }
+  list.forEach((r, i) => { const row = Math.floor(i / 2); const solo = i === list.length - 1 && !(i % 2); bay(svg, r, solo ? 60 : i % 2 ? 201 : 9, 16 + row * rowH, solo ? 270 : 180, 222); });
+  for (let k = 0; k < n; k++) { const y = 238 + k * rowH; sv('rect', { y, width: W, height: 22, fill: 'url(#h-floor)', 'pointer-events': 'none' }, svg); sv('rect', { y, width: W, height: 4, fill: '#b98a4b', 'pointer-events': 'none' }, svg); if (k * 2 + 1 < list.length) lamp(svg, 195, 92 + k * rowH); }
   scene.replaceChildren(svg); scene2.replaceChildren();
   const [a, b] = sky(); view.style.setProperty('--sky1', a); view.style.setProperty('--sky2', b);
 }
@@ -310,8 +352,11 @@ function drawRoom(id) {
     az.append(row); out.push(az, el('h3', 'hr-by', 'By genre'));
   }
   if (id === 'F') secs.sort((a, b) => isOpen(b) - isOpen(a));   // stocked shelves first
-  const nooks = [...new Set(secs.map(s => s.nook || ''))].sort((a, b) => secs.filter(s => (s.nook || '') === b).length - secs.filter(s => (s.nook || '') === a).length);   // biggest group first
+  if (id === 'F') { const gen = new Set(['LIT', 'WOM', 'SHO', 'CLA', 'GRT']);   // genres first, general fiction after
+    for (const [t, want] of [['', false], ['General fiction', true]]) { const g = el('section', 'hr-group'), c = el('div', 'hr-cases'); if (t) g.append(el('h3', 'hr-by', t)); secs.filter(s => gen.has(s.code) === want).forEach(s => c.append(caseButton(s, isOpen(s)))); g.append(c); out.push(g); } }
+  const nooks = id === 'F' ? [] : [...new Set(secs.map(s => s.nook || ''))].sort((a, b) => secs.filter(s => (s.nook || '') === b).length - secs.filter(s => (s.nook || '') === a).length);   // biggest group first
   for (const nk of nooks) { const g = el('section', 'hr-group' + (nk ? ' nook' : '')); if (nk) g.append(el('h3', '', nk)); const c = el('div', 'hr-cases'); secs.filter(s => (s.nook || '') === nk).forEach(s => c.append(caseButton(s, isOpen(s)))); g.append(c); out.push(g); }
+  if (id === 'F' && wordRoom()) { const g = el('section', 'hr-group'), h = el('h3', 'hr-by words-end', wordRoom().name), c = el('div', 'hr-cases'); shelvesIn('WRD').forEach(s => c.append(caseButton(s, isOpen(s)))); g.append(h, c); out.push(g); }   // at the back of Fiction
   for (const s of secs.filter(s => s.door && lib().chunks.has(s.door))) { const p = el('p', 'hr-empty'), b = el('button', 'btn', s.door_sign || 'To the next room'); b.type = 'button'; b.addEventListener('click', () => lib().travel(s.door)); p.append(b); out.push(p); }
   roomBox.replaceChildren(...out); if (place !== 'room') cameFrom = place; if (id === 'F') wing = ''; only(roomBox); place = 'room'; inRoom = id; hall.scrollTop = 0; h2.focus({ preventScroll: true });
 }
@@ -320,7 +365,7 @@ function drawRoom(id) {
 const PLAN = {
   wide: { W: 1000, H: 700, fic: [0, 600, 440, 100, 440, 650, 'v'], front: [440, 560, 'h'], desk: [500, 300], rooms: [
     [0, 0, 280, 200, 240, 200, 'h'], [280, 0, 250, 200, 405, 200, 'h'], [530, 0, 190, 200, 625, 200, 'h'], [720, 0, 280, 200, 760, 200, 'h'], [0, 200, 200, 200, 200, 300, 'v'],
-    [800, 200, 200, 200, 800, 300, 'v'], [0, 400, 280, 200, 240, 400, 'h'], [280, 400, 160, 200, 360, 400, 'h'], [560, 400, 160, 200, 640, 400, 'h'], [720, 400, 280, 200, 760, 400, 'h']] },
+    [800, 200, 200, 200, 800, 300, 'v'], [0, 400, 280, 200, 240, 400, 'h'], [280, 400, 160, 200, 360, 600, 'h'], [560, 400, 160, 200, 640, 400, 'h'], [720, 400, 280, 200, 760, 400, 'h']] },
   tall: { W: 400, H: 830, fic: [0, 700, 165, 130, 165, 765, 'v'], front: [165, 235, 'h'], desk: [200, 350], rooms: [
     [0, 0, 165, 150, 165, 75, 'v'], [235, 0, 165, 170, 235, 85, 'v'], [0, 150, 165, 125, 165, 212, 'v'], [235, 170, 165, 140, 235, 240, 'v'], [0, 275, 165, 125, 165, 337, 'v'],
     [235, 310, 165, 130, 235, 375, 'v'], [0, 400, 165, 160, 165, 480, 'v'], [235, 440, 165, 120, 235, 500, 'v'], [0, 560, 165, 140, 165, 630, 'v'], [235, 560, 165, 140, 235, 630, 'v']] }
@@ -328,12 +373,12 @@ const PLAN = {
 function drawMap() {
   if (!ready) return;
   only(mapBox); place = 'map'; inRoom = null;
-  const wide = hall.clientWidth >= 760, P = PLAN[wide ? 'wide' : 'tall'], here = hereRoom(), big = root.classList.contains('big');
+  const wide = hall.clientWidth >= 760, P = PLAN[wide ? 'wide' : 'tall'], here = visited && (lib().chunks.get(lib().hereId) || { meta: {} }).meta.room === 'WRD' ? 'WRD' : hereRoom(), big = root.classList.contains('big');
   const head = el('div', 'hm-head'), h2 = el('h2', '', 'Map of the library'); h2.tabIndex = -1;
   const nav = el('div', 'hm-nav'), add = (t, f) => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', f); nav.append(b); };
   add('Front hall', () => { hallScroll = 0; wing = ''; fromBay = null; showView(); }); if (visited) add('Back to the shelves', () => lib().travel(lib().hereId)); add('List of every shelf', () => lib().showMap());
   head.append(h2, el('p', '', 'Pick a room to go in.'), nav);
-  const svg = sv('svg', { viewBox: `-10 -10 ${P.W + 20} ${P.H + 34}`, role: 'group', 'aria-label': 'Floor plan with ten nonfiction rooms and the fiction wing around a hall', class: wide ? 'plan-wide' : 'plan-tall' });
+  const svg = sv('svg', { viewBox: `-10 -10 ${P.W + 20} ${P.H + 34}`, role: 'group', 'aria-label': 'Floor plan with nine nonfiction rooms and the fiction wing around a hall', class: wide ? 'plan-wide' : 'plan-tall' });
   sv('rect', { x: 0, y: 0, width: P.W, height: P.H, class: 'pl-hall' }, svg);
   const doors = [];
   { const x0 = P.fic[2] + P.front[1] - P.front[0], y0 = P.fic[1], w = P.W - x0, hh = P.fic[3];   // the two display bookcases by the front door
@@ -341,7 +386,7 @@ function drawMap() {
       const g = sv('g', { class: 'pl-room pl-show', tabindex: 0, role: 'button', 'data-room': 'map-' + k, 'aria-label': t }, svg); sv('rect', { x: bx[0], y: bx[1], width: bx[2], height: bx[3], class: 'pl-floor' }, g);
       text(g, bx[0] + bx[2] / 2, bx[1] + bx[3] / 2 + 7, t, 'pl-name', wide ? 22 : 16.5); const go = () => drawCase(k); g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }); }
   if (!hasFiction()) text(svg, P.fic[0] + P.fic[2] / 2, P.fic[1] + P.fic[3] / 2 + 6, wide ? 'Fiction, opening soon' : 'Fiction soon', 'pl-count', wide ? 20 : 16);
-  [...rooms().slice(0, 10), ...(hasFiction() ? [ficRoom()] : [])].forEach((r, i) => {
+  [...rooms().slice(0, wide ? 7 : 8), wordRoom(), ...rooms().slice(wide ? 7 : 8), ...(hasFiction() ? [ficRoom()] : [])].forEach((r, i) => {
     const [x, y, w, h, dx, dy, dir] = P.rooms[i] || P.fic, secs = shelvesIn(r.id), n = secs.filter(isOpen).length, open = n > 0;
     const g = sv('g', { class: 'pl-room' + (open ? '' : ' empty') + (here === r.id ? ' here' : ''), tabindex: 0, role: 'button', 'data-room': r.id, 'aria-label': `${r.name}. ${open ? `${n} ${n === 1 ? 'shelf' : 'shelves'}` : 'No books yet'}${here === r.id ? '. You are here' : ''}` }, svg);
     sv('rect', { x, y, width: w, height: h, class: 'pl-floor' }, g);
@@ -353,7 +398,7 @@ function drawMap() {
     const top = ty + (wide ? 36 : 30), room = y + h - 12 - top, len = Math.min(54, (w - 24) / 4 - 7), per = Math.max(1, Math.floor((w - 24 + 7) / (len + 7))), rows = Math.max(1, Math.floor((room + 7) / 17));
     const total = open ? Math.min(per * rows, n) : Math.min(per * rows, 4);
     if (room >= 9) for (let k = 0; k < total; k++) { const bx = x + 12 + (k % per) * (len + 7), by = top + Math.floor(k / per) * 17; sv('rect', { x: bx, y: by, width: len, height: 10, class: 'pl-case' }, g); sv('path', { d: `M${bx} ${by + 5}h${len}`, class: 'pl-line' }, g); }
-    const go = () => { fromBay = r.id; drawRoom(r.id); };
+    const go = () => { if (r.id === 'WRD') { fromBay = 'F'; drawRoom('F'); const w = $('.words-end'); if (w) w.scrollIntoView({ block: 'start' }); return; } fromBay = r.id; drawRoom(r.id); };
     g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     doors.push([dx, dy, dir]);
   });
@@ -397,6 +442,7 @@ function hide() { visited = true; if (!root.classList.contains('hall-open')) ret
 
 deskForm.addEventListener('submit', e => { e.preventDefault(); const q = $('#hallBox').value.trim(); lib().showSearch(); const box = document.getElementById('srBox'); box.value = q; lib().runSearch(q); });
 hall.addEventListener('click', e => { const b = e.target.closest('[data-hall]'); if (!b || !ready) return; const k = b.dataset.hall; if (k === 'new' || k === 'free') { hallScroll = hall.scrollTop; drawCase(k); return; }
+  if (k === 'ask' || k === 'tables') { hallScroll = hall.scrollTop; k === 'ask' ? drawAsk() : drawTables(); return; }
   if (k === 'front') { openWing(''); return; }
   if (k === 'map') drawMap(); else if (k === 'list') lib().showMap(); else if (k === 'stack') lib().showStack(); else if (k === 'surprise') lib().surprise(); else if (k === 'shelves') lib().travel(lib().hereId); });
 hall.addEventListener('keydown', e => { if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return; if (inRoom) leaveRoom(); else if (wing && place === 'hall') openWing(''); });
