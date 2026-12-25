@@ -13,8 +13,8 @@ html.hall-open #hall{display:block;position:fixed;inset:0;z-index:30;overflow:au
 .hall-desk input{flex:1 1 170px;min-width:0;min-height:48px;font:inherit;padding:6px 14px;border:2px solid var(--brass);border-radius:4px;background:#fffaf0;color:var(--ink)}
 .hall-desk button{min-height:48px;padding:6px 20px;border-radius:4px;border:1px solid #f0d391;background:var(--brass);color:#22160b}
 .hall-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.hall-links button{min-height:48px;padding:6px 16px;border-radius:4px;border:1px solid var(--brass);background:#1d2b22ee;color:var(--cream)}
-.hall-links button:hover{background:#38533f}
+.hall-links button,.hall-links .how{font-size:var(--ui);line-height:1.45;text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:6px 16px;border-radius:4px;border:1px solid var(--brass);background:#1d2b22ee;color:var(--cream)}
+.hall-links button:hover,.hall-links .how:hover{background:#38533f}
 /* wide screens: one picture that fills the window */
 .hall-view.wide{height:100dvh;min-height:560px;overflow:hidden}
 .wide .hall-scene{position:absolute;inset:0}
@@ -152,3 +152,9 @@ html.hall-open .hall-view.zooming{transition:transform .42s ease-in,opacity .42s
 #hall .az-row button:disabled{background:#3a2c1a;color:#a08c60;cursor:default;filter:none}
 #hall .az-row button.here{outline:3px solid #f0d391;outline-offset:3px}
 @media (max-width:560px){#hall .az-row button{width:48px;height:48px}}
+
+/* the librarian at the help desk */
+.hall-her{cursor:pointer}.hall-her:hover image,.hall-her:focus-visible image{filter:brightness(1.12)}
+.hall-links [hidden]{display:none!important}
+
+@media (max-width:620px){.hall-view.tall{padding-top:58px}}

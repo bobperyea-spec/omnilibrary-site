@@ -1,0 +1,41 @@
+/* How the library works: the help desk, up close */
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#17241d;color:#2a1f16;font:20px/1.55 Georgia,"Palatino Linotype","Book Antiqua",serif}
+a:focus-visible{outline:4px solid #ffd34d;outline-offset:3px}
+.room{position:relative;padding:18px 20px 0;background:radial-gradient(60% 90% at 28% 45%,#ffd99655,transparent),linear-gradient(#22342a,#2c4436)}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:6px 18px;border:1px solid #caa65e;border-radius:4px;background:#1d2b22;color:#f5ecd6;text-decoration:none;font-size:18px}
+.back:hover{background:#38533f}
+.scene{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:end}
+.who{text-align:center}.who img{display:block;width:100%;height:auto}
+.sign{display:inline-block;margin:0 0 10px;padding:8px 26px;border:4px solid #d9b465;border-radius:5px;background:#1f3d2d;color:#f7e7bf;font-size:25px}
+.says{position:relative;align-self:center;margin:18px 0 34px;padding:26px 32px 14px;border-radius:14px;background:#fffaf0;box-shadow:0 10px 30px #0008}
+.says::before{content:"";position:absolute;left:-26px;top:55%;border:14px solid transparent;border-right-color:#fffaf0}
+h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.15;font-weight:normal}
+.says p{margin:0 0 14px}
+.desk{height:46px;margin:0 -20px;background:linear-gradient(#a4683a 0 14px,#2b1609 14px 16px,#8a5429 16px,#5c3417)}
+main{background:#f5ecd6;padding:14px 20px 60px}
+section{max-width:800px;margin:0 auto;padding:34px 0 8px}
+h2{margin:0 0 10px;font-size:30px;font-weight:normal;color:#5c3417}
+section p{margin:0 0 18px}
+.spine-how{display:grid;grid-template-columns:84px 1fr;gap:34px;align-items:start;margin:24px 0 8px}
+.spine{position:relative;width:78px;height:330px;border-radius:3px 3px 1px 1px;color:#fbf3df;background:linear-gradient(90deg,#0007,#fff2 14%,#fff0 40%,#0000 72%,#0006),#6b2f3a;box-shadow:0 8px 16px #0006}
+.spine .n{position:absolute;inset:0 0 auto;height:28px;font:bold 19px/28px Georgia,serif;text-align:center;color:#2a1a0c;background:linear-gradient(#f0d793,#cfa552);border-radius:3px 3px 0 0}
+.spine .t,.spine .a{position:absolute;writing-mode:vertical-rl;left:50%;transform:translateX(-50%);white-space:nowrap}
+.spine .t{top:40px;font-weight:bold;font-size:17px}.spine .a{bottom:92px;font-size:15px}
+.spine .tag{position:absolute;left:8px;right:8px;bottom:12px;padding:5px 0;border-radius:2px;background:#fffdf4;color:#111;font:bold 14px/1.25 "Courier New",monospace;text-align:center}
+dl{margin:0}dt{font-weight:bold}dd{margin:0 0 14px}
+.acts{list-style:none;margin:0 0 18px;padding:0}
+.acts li{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:start;padding:14px 0;border-top:1px solid #d8c49a}
+.acts li:last-child{border-bottom:1px solid #d8c49a}
+.b{display:block;padding:9px 10px;border:2px solid #6b3a1c;border-radius:6px;background:#fff;text-align:center;font-weight:normal;font-size:18px;line-height:1.3}
+.b.free{background:#1f6b3a;border-color:#1f6b3a;color:#fff}.b.buy{background:#6b3a1c;color:#fff}
+.go{margin-top:26px!important}
+.go a{display:inline-flex;align-items:center;min-height:56px;padding:8px 28px;border:2px solid #8f7234;border-radius:4px;background:#caa65e;color:#22160b;text-decoration:none;font-size:22px}
+.go a:hover{background:#e0bd74}
+@media (max-width:760px){
+  body{font-size:19px}.scene{grid-template-columns:1fr;gap:0}.says{order:-1;margin:18px 0 22px;padding:22px 20px 8px}
+  .says::before{left:50%;top:100%;transform:translateX(-50%);border:14px solid transparent;border-top-color:#fffaf0}
+  .who img{width:230px;margin:0 auto}.sign{display:none}
+  .spine-how{gap:22px;grid-template-columns:78px 1fr}.acts li{grid-template-columns:1fr;gap:8px}.acts .b{justify-self:start;min-width:160px}
+}

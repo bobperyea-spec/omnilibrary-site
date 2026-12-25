@@ -6,7 +6,7 @@
 // ---- settings ----
 const AMAZON_TAG = '';            // Affiliate tag, for example 'bnbperyea-20'. Leave blank for none.
 const DATA = 'data/';
-const VER = '?v=28';                 // raise this number after every rebuild so browsers fetch the new shelves
+const VER = '?v=30';                 // raise this number after every rebuild so browsers fetch the new shelves
 const ROW_EST = 62;               // average spine width used to guess the height of shelves not drawn yet
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -103,7 +103,7 @@ function look(b) {
   const aWide = s => { ruler.font = `${s}px ${font}`; return ruler.measureText(last).width * 1.05 + last.length * s * 0.02 + 2; };
   while (asize > 9.5 && aWide(asize) > height * 0.36) asize -= 0.5;
   const aRoom = Math.ceil(aWide(asize));
-  const room = () => height - 12 - (b.free ? 94 : 82) - 8 - aRoom;   // a Free sticker needs a little more room
+  const room = () => height - 12 - (b.series_no ? 20 : 0) - (b.free ? 94 : 82) - 8 - aRoom;   // a Free sticker needs a little more room
   let upper = (h >>> 9) % 3 === 0, tsize = 0;
   while (!tsize) {
     const start = (width < 54 ? 13.5 : width < 66 ? 15 : 16.5) + plus;
@@ -116,7 +116,7 @@ function look(b) {
       if (height < 264) height = Math.min(264, height + 8); else if (width < 110) width += 4; else { tsize = 10; upper = false; }
     }
   }
-  const band = (h >>> 7) % 4 === 0;
+  const band = (h >>> 7) % 4 === 0 && !b.series_no;   // a series book has its number up there instead
   const lk = { width, height, font, tsize, band, upper, aRoom, asize };
   if (looks.size > 5000) looks.clear();
   looks.set(key, lk);
@@ -132,12 +132,15 @@ function spineInner(node, b, lk) {
   t.setAttribute('aria-hidden', 'true'); a.setAttribute('aria-hidden', 'true');
   node.append(t, a, makeTag(b));
   if (b.free) { const f = el('span', 'free', 'Free'); f.setAttribute('aria-hidden', 'true'); node.append(f); }
+  if (b.series_no) node.append(numberBand(b));
 }
-function label(b) { return `${b.title}${b.subtitle ? ': ' + b.subtitle : ''}, by ${b.author}. Call number ${callNumber(b)}.${b.free ? ' Free to read.' : ''}`; }
+function numberBand(b) { const n = el('span', 'num', b.series_no); n.setAttribute('aria-hidden', 'true'); return n; }
+function seriesLine(b) { return !b.series ? '' : !b.series_no ? 'Part of ' + b.series : `Book ${b.series_no}${+b.series_total >= +b.series_no && +b.series_total > 1 ? ' of ' + b.series_total : ''} in ${b.series}`; }
+function label(b) { return `${b.title}${b.subtitle ? ': ' + b.subtitle : ''}, by ${b.author}.${b.series ? ' ' + seriesLine(b) + '.' : ''} Call number ${callNumber(b)}.${b.free ? ' Free to read.' : ''}`; }
 
 function makeSpine(b, chunkId, i) {
   const lk = look(b);
-  const s = el('button', 'spine' + (b.free ? ' is-free' : ''));
+  const s = el('button', 'spine' + (b.free ? ' is-free' : '') + (b.series_no ? ' is-num' : ''));
   s.type = 'button'; s.tabIndex = -1; s.dataset.isbn = b.isbn13; s.dataset.i = i;
   paint(s, b);
   s.style.width = lk.width + 'px'; s.style.height = lk.height + 'px';
@@ -160,6 +163,7 @@ function makeFaceout(b, chunkId, i) {
     im.src = coverUrl(b, 'M');
   }
   cv.append(makeTag(b));
+  if (b.series_no) f.append(numberBand(b));
   if (b.free) { const fr = el('span', 'free', 'Free'); fr.setAttribute('aria-hidden', 'true'); f.append(fr); }
   f.addEventListener('click', () => openBook(b, f));
   return f;
@@ -482,6 +486,7 @@ function fillInfo(b) {
   $('#bvTitle').textContent = b.title;
   $('.bv-sub', d).textContent = b.subtitle || ''; $('.bv-sub', d).hidden = !b.subtitle;
   $('.bv-author', d).textContent = 'by ' + b.author;
+  fillSeries(b);
   const facts = $('.bv-facts', d); facts.replaceChildren();
   const add = (k, v) => { if (v) { facts.append(el('dt', '', k), el('dd', '', v)); } };
   add('Call number', callNumber(b)); add('First published', b.year < 0 ? '' : String(b.year || ''));
@@ -499,6 +504,24 @@ function fillInfo(b) {
   $('.bv-note', d).textContent = '';
   const pk = $('.bv-peek', d); pk.hidden = true; pk.replaceChildren();
   $('[data-act="peek"]', d).disabled = false;
+}
+// "Book 3 of 25 in Kinsey Millhone", with a way to the books on either side of it
+async function fillSeries(b) {
+  const box = $('.bv-series', dlg()); box.replaceChildren(); box.hidden = !b.series; if (!b.series) return;
+  box.append(el('span', '', seriesLine(b)));
+  const hit = byIsbn.get(b.isbn13), c = hit && chunks.get(hit.chunkId); if (!c || !b.series_no) return;
+  const all = (await load(c)).filter(x => x.series === b.series && x.series_no), i = all.findIndex(x => x.isbn13 === b.isbn13);
+  if (!current || current.book !== b || i < 0) return;
+  for (const [x, word] of [[all[i - 1], 'Previous'], [all[i + 1], 'Next']]) {
+    if (!x) continue;
+    const go = el('button', 'btn', `${word}: ${x.series_no}. ${x.title}`); go.type = 'button';
+    go.addEventListener('click', () => walkTo(x.isbn13, hit.chunkId)); box.append(go);
+  }
+}
+async function walkTo(isbn, chunkId) {
+  putBack();
+  for (let t = 0; t < 30 && current; t++) await new Promise(r => setTimeout(r, 50));
+  if (!current) findAndOpen(isbn, chunkId);
 }
 function openBook(b, from) {
   if (current) return;
@@ -653,6 +676,8 @@ async function findAndOpen(isbn, chunkId) {
   if (!c) { for (const x of order) { const bs = await load(x); if (bs.some(b => b.isbn13 === isbn)) { c = x; break; } } }
   if (!c) return;
   await jumpTo(c.meta.id, true);
+  const mine = pin = {};   // from here on, stay with the book instead of the start of its shelf
+  for (const t of [250, 700, 1400]) setTimeout(() => { const now = pin === mine && spineFor(isbn); if (now) now.scrollIntoView({ block: 'center', behavior: 'instant' }); if (t === 1400 && jumpKeep === c.meta.id) jumpKeep = null; }, t);
   for (let tries = 0; tries < 6 && !current; tries++) {   // the shelf can redraw while we get there, so find the book again each time
     const s = spineFor(isbn);
     if (s) s.scrollIntoView({ block: 'center', behavior: 'instant' });

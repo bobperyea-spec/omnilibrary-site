@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Omni Library</title>
-<link rel="stylesheet" href="library.css?v=28">
-<link rel="stylesheet" href="hall.css?v=28">
-<link rel="stylesheet" href="gate.css?v=29">
+<link rel="stylesheet" href="library.css?v=30">
+<link rel="stylesheet" href="hall.css?v=30">
+<link rel="stylesheet" href="gate.css?v=30">
 </head>
 <body>
 <div id="gate" hidden>
@@ -26,6 +26,7 @@
     <nav class="hall-links" aria-label="More ways to browse">
       <button type="button" data-hall="shelves" hidden>Back to the shelves</button>
       <button type="button" data-hall="front" hidden>Front hall</button>
+      <a class="how" href="how.html">How it works</a>
       <button type="button" data-hall="new">New books</button>
       <button type="button" data-hall="free">Free books</button>
       <button type="button" data-hall="map">Map</button>
@@ -78,13 +79,14 @@
     <h2 id="bvTitle"></h2>
     <p class="bv-sub"></p>
     <p class="bv-author"></p>
+    <div class="bv-series" hidden></div>
     <dl class="bv-facts"></dl>
     <div class="bv-acts">
       <button type="button" class="btn" data-act="turn">Turn it over</button>
       <button type="button" class="btn" data-act="peek">Look inside</button>
       <button type="button" class="btn" data-act="stack" aria-pressed="false">Set it aside</button>
       <a class="btn free-btn" data-act="free" rel="noopener" hidden>Read it free</a>
-      <div class="borrow" role="group" aria-labelledby="borrowLbl"><p id="borrowLbl">Buy it, or borrow it with a library card</p>
+      <div class="borrow" role="group" aria-labelledby="borrowLbl"><p id="borrowLbl">Buy it, or borrow it with your own library card</p>
         <a class="btn main" data-act="buy" rel="noopener">Amazon Kindle</a>
         <a class="btn" data-act="libby" rel="noopener">Libby</a>
         <a class="btn" data-act="hoopla" rel="noopener">Hoopla</a></div>
@@ -128,10 +130,10 @@
 </dialog>
 
 <script src="moved.js?v=1"></script>
-<script src="search.js?v=28"></script>
-<script src="hall.js?v=29"></script>
-<script src="gate.js?v=29"></script>
+<script src="search.js?v=30"></script>
+<script src="hall.js?v=30"></script>
+<script src="gate.js?v=30"></script>
 <script src="sounds.js?v=4"></script>
-<script src="library.js?v=29"></script>
+<script src="library.js?v=30"></script>
 </body>
 </html>

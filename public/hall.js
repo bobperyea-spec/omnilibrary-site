@@ -252,7 +252,9 @@ function drawFrontWide(vw, vh) {
   const sgw = Math.min(300, x3 - x2 - dw0 - 26); sv('path', { d: `M${cx - sgw * .36} 400V452M${cx + sgw * .36} 400V452`, stroke: '#c79d4d', 'stroke-width': 4 }, c); sv('rect', { x: cx - sgw * .45, y: 394, width: sgw * .9, height: 8, rx: 4, fill: 'url(#h-brass)' }, c);
   sv('rect', { x: cx - sgw / 2, y: 450, width: sgw, height: 74, rx: 5, fill: '#1f3d2d', stroke: '#d9b465', 'stroke-width': 4 }, c); text(c, cx, 499, 'Help Desk', 'hall-sign', Math.min(38, sgw / 5.4));
   const lp = sv('g', { 'pointer-events': 'none' }, svg); for (const x of [x1 + sw + gap / 2, x4 - gap / 2, x2 + dw0 + gap, x3 - gap]) lamp(lp, x, 300);
-  settle(svg, vw, vh, W, H, desk(svg, W, cx, deskLift(vw, vh, W, H)));
+  const lift = deskLift(vw, vh, W, H), lw = Math.min(158, sgw * .62, 166 - lift), her = sv('a', { href: 'how.html', class: 'hall-her', 'aria-label': 'The librarian. How the library works' }, svg);
+  if (lw > 80) { sv('title', {}, her).textContent = 'How the library works'; sv('image', { href: 'librarian.svg?v=30', x: cx - lw / 2, y: 695 - lift - lw, width: lw, height: lw }, her); } else her.remove();
+  settle(svg, vw, vh, W, H, desk(svg, W, cx, lift));
 }
 function drawFrontTall() {
   const W = 390, [n1, n2] = doorNotes(), one = (box, h, label, f) => { const svg = sv('svg', { viewBox: `0 0 ${W} ${h}`, role: 'group', 'aria-label': label }); defs(svg); f(svg); sv('rect', { y: h - 22, width: W, height: 22, fill: 'url(#h-floor)', 'pointer-events': 'none' }, svg); sv('rect', { y: h - 22, width: W, height: 4, fill: '#b98a4b', 'pointer-events': 'none' }, svg); box.replaceChildren(svg); };

@@ -25,6 +25,7 @@ function open() {
   if (opening) return finish();       // a second tap skips the walk in
   opening = true; gate.classList.add('opening'); setTimeout(finish, calm() ? 420 : 3250);
 }
+if (/\/how\.html/.test(document.referrer) && !performance.getEntriesByType('navigation').some(n => n.type === 'reload')) { finish(); return; }   // back from the How it works page: already inside
 gate.hidden = false; hall.inert = true; size();
 addEventListener('resize', size); addEventListener('library:leave', finish);
 gate.addEventListener('click', open);

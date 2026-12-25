@@ -332,3 +332,14 @@ html.big .book3d .rear{font-size:18px}
 /* the Free sticker sits higher when the number tag is a long one */
 .spine:has(.tag.long) .free{bottom:84px}.spine.is-free:has(.tag.long){padding-bottom:104px}
 .faceout:has(.tag.long) .free{bottom:74px}
+
+/* books in a series: the number at the top of the spine, like a boxed set */
+.num{position:absolute;left:0;right:0;top:0;z-index:2;height:24px;border-radius:3px 3px 0 0;font:bold 16px/24px Georgia,serif;text-align:center;color:#2a1a0c;background:linear-gradient(#f0d793,#cfa552);box-shadow:0 1px 2px #0007;overflow:hidden}
+.spine.is-num{padding-top:32px}
+.book3d .side .num{height:26px;line-height:26px}
+.book3d .side:has(.num){padding-top:34px}
+.faceout .num{left:6px;right:auto;width:34px;border-radius:0 0 4px 4px}
+.bv-series{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bv-series[hidden]{display:none}
+.bv-series span{flex-basis:100%;font-style:italic}
+.bv-series .btn{font-size:15px;min-height:44px;padding:6px 12px}

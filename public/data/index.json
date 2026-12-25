@@ -1,8 +1,8 @@
 {
  "version": 3,
- "built": "2026-12-24",
- "total": 17689,
- "fiction": 9822,
+ "built": "2026-12-25",
+ "total": 17688,
+ "fiction": 9821,
  "rooms": [
   {
    "id": "000",
@@ -2282,7 +2282,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 1212,
+   "count": 1214,
    "code": "LIT"
   },
   {
@@ -2301,7 +2301,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 401,
+   "count": 402,
    "code": "WOM"
   },
   {
@@ -2320,7 +2320,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 894,
+   "count": 899,
    "code": "MYS"
   },
   {
@@ -2339,7 +2339,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 751,
+   "count": 750,
    "code": "THR"
   },
   {
@@ -2377,7 +2377,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 599,
+   "count": 596,
    "code": "ROM"
   },
   {
@@ -2396,7 +2396,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 661,
+   "count": 662,
    "code": "SCI"
   },
   {
@@ -2415,7 +2415,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 687,
+   "count": 692,
    "code": "FAN"
   },
   {
@@ -2434,7 +2434,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 707,
+   "count": 703,
    "code": "HIS"
   },
   {
@@ -2453,7 +2453,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 572,
+   "count": 573,
    "code": "YA"
   },
   {
@@ -2472,7 +2472,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 368,
+   "count": 364,
    "code": "FUN"
   },
   {
@@ -2491,7 +2491,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 220,
+   "count": 219,
    "code": "WES"
   },
   {
@@ -2510,7 +2510,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 326,
+   "count": 325,
    "code": "SHO"
   },
   {
@@ -2567,7 +2567,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 1092,
+   "count": 1090,
    "code": "KID"
   },
   {
@@ -2645,7 +2645,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 852,
+   "count": 851,
    "code": "C",
    "az": "C"
   },
@@ -2725,7 +2725,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 515,
+   "count": 524,
    "code": "G",
    "az": "G"
   },
@@ -2825,7 +2825,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 510,
+   "count": 501,
    "code": "L",
    "az": "L"
   },
@@ -2925,7 +2925,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 44,
+   "count": 45,
    "code": "Q",
    "az": "Q"
   },
@@ -2945,7 +2945,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 485,
+   "count": 484,
    "code": "R",
    "az": "R"
   },
@@ -5600,7 +5600,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 1212,
+   "count": 1214,
    "code": "LIT",
    "from": "2001",
    "to": "2001",
@@ -5622,7 +5622,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 401,
+   "count": 402,
    "code": "WOM",
    "from": "2002",
    "to": "2002",
@@ -5644,7 +5644,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 894,
+   "count": 899,
    "code": "MYS",
    "from": "2003",
    "to": "2003",
@@ -5666,7 +5666,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 751,
+   "count": 750,
    "code": "THR",
    "from": "2004",
    "to": "2004",
@@ -5710,7 +5710,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 599,
+   "count": 596,
    "code": "ROM",
    "from": "2006",
    "to": "2006",
@@ -5732,7 +5732,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 661,
+   "count": 662,
    "code": "SCI",
    "from": "2007",
    "to": "2007",
@@ -5754,7 +5754,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 687,
+   "count": 692,
    "code": "FAN",
    "from": "2008",
    "to": "2008",
@@ -5776,7 +5776,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 707,
+   "count": 703,
    "code": "HIS",
    "from": "2009",
    "to": "2009",
@@ -5798,7 +5798,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 572,
+   "count": 573,
    "code": "YA",
    "from": "2010",
    "to": "2010",
@@ -5820,7 +5820,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 368,
+   "count": 364,
    "code": "FUN",
    "from": "2011",
    "to": "2011",
@@ -5842,7 +5842,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 220,
+   "count": 219,
    "code": "WES",
    "from": "2012",
    "to": "2012",
@@ -5864,7 +5864,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 326,
+   "count": 325,
    "code": "SHO",
    "from": "2013",
    "to": "2013",
@@ -5930,7 +5930,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 1092,
+   "count": 1090,
    "code": "KID",
    "from": "2016",
    "to": "2016",
@@ -6020,7 +6020,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 852,
+   "count": 851,
    "code": "C",
    "az": "C",
    "from": "2103",
@@ -6112,7 +6112,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 515,
+   "count": 524,
    "code": "G",
    "az": "G",
    "from": "2107",
@@ -6227,7 +6227,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 510,
+   "count": 501,
    "code": "L",
    "az": "L",
    "from": "2112",
@@ -6342,7 +6342,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 44,
+   "count": 45,
    "code": "Q",
    "az": "Q",
    "from": "2117",
@@ -6365,7 +6365,7 @@
    "nook": "",
    "door": "",
    "door_sign": "",
-   "count": 485,
+   "count": 484,
    "code": "R",
    "az": "R",
    "from": "2118",
