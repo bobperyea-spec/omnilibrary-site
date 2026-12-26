@@ -5,17 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>How Omni Library works</title>
-<link rel="stylesheet" href="how.css?v=33">
+<link rel="stylesheet" href="how.css?v=34">
 </head>
 <body>
 <header class="room">
   <a class="back" href="./">Back to the front hall</a>
   <div class="scene">
-    <div class="who"><p class="sign">Help Desk</p><img src="librarian.svg?v=33" alt="A gray-haired librarian in glasses and a green cardigan, smiling from behind the help desk" width="300" height="300"></div>
-    <div class="says">
+    <div class="who"><div class="ask" id="ask" hidden></div><p class="sign">Help Desk</p><img src="librarian.svg?v=33" alt="A gray-haired librarian in glasses and a green cardigan, smiling from behind the help desk" width="300" height="300"></div>
+    <div class="says"><div id="hello">
       <h1>How the library works</h1>
       <p>Welcome in! Wander as long as you like. You can look at any book on these shelves, turn it over, and read what it's about.</p>
       <p><strong>One thing to know first: we don't lend the books ourselves.</strong> A book on our shelf means we can tell you about it and point you to it. When you find one you want, I'll show you where to read it, borrow it or buy it.</p>
+    </div>
+    <div class="tour" id="tour" hidden tabindex="-1" role="region" aria-label="The librarian explains"><div class="lines" tabindex="0" role="group" aria-label="What she's saying">
+      <p data-t="0">Hi, welcome to Omni Library! It's a library built for you, so you can enjoy browsing a library or a bookstore without actually having to leave your home.</p>
+      <p data-t="10.64">Out front, we've set up several display tables with books we think are important, or just plain interesting. There's a shelf of new books, and a shelf of free ones. Click a free book and you can start reading it right away, thanks to the great folks at Project Gutenberg and Google Books.</p>
+      <p data-t="28.04">The library itself is divided into fiction and nonfiction. Fiction is sorted by the type of story, like mystery or romance, and you can also look up authors from A to Z anytime you'd like.</p>
+      <p data-t="41.05">Nonfiction is broken into rooms that are really easy to understand. We made up our own call numbers, so you don't have to guess. The Kitchen is KIT. Home and Garden is HOM. You'll see them on the white tag at the bottom of each book.</p>
+      <p data-t="57.41">When a book catches your eye, tap it to take it off the shelf, then turn it over to read what it's about. We don't lend the books ourselves, but we'll point you to them. You can borrow through Libby or Hoopla with your own library card, or buy a copy on Amazon.</p>
+      <p data-t="73.13">Not sure what you want? Just ask me! Tell me what you're in the mood for, and I'll pull a few books.</p>
+      <p data-t="78.88">And if you can't find something, please let us know. Our email is at the bottom of the page, and we'll put more books in the library for you. Have a good time, and thanks for visiting Omni Library!</p>
+      </div><p class="tour-b"><button type="button" id="tPause">Pause</button> <button type="button" id="tStop">Stop</button></p>
+    </div>
     </div>
   </div>
   <div class="desk" aria-hidden="true"></div>
@@ -70,5 +81,6 @@
   <p><a href="copyright.html">Copyright and credits</a></p>
 </footer>
 <script src="contact.js?v=33" defer></script>
+<script src="welcome.js?v=34" defer></script>
 </body>
 </html>

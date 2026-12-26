@@ -57,3 +57,18 @@ dl{margin:0}dt{font-weight:bold}dd{margin:0 0 14px}
 .g-n{flex:none;font-size:.88em;color:#5a4a30}
 .g section{scroll-margin-top:10px}
 @media (max-width:560px){.g-n{display:none}}
+
+/* the librarian offers to explain, then talks you through it */
+.who{position:relative}
+.ask{position:absolute;z-index:2;left:0;right:0;bottom:calc(100% - 62px);padding:16px 18px;border-radius:14px;background:#fffaf0;color:#2a1f16;box-shadow:0 8px 22px #0008;text-align:center;font-size:20px;line-height:1.35}
+.ask[hidden],.tour[hidden],#hello[hidden]{display:none}
+.ask::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:13px solid transparent;border-top-color:#fffaf0}
+.ask p{margin:0 0 12px}.ask.small{padding:8px;left:30px;right:30px}
+.ask button,.tour button{min-height:48px;padding:8px 18px;border:2px solid #6b3a1c;border-radius:6px;background:#fff;color:#2a1f16;font:18px Georgia,serif;cursor:pointer}
+.ask button.yes{background:#1f6b3a;border-color:#1f6b3a;color:#fff}.ask.small button{border:0;background:none;text-decoration:underline}
+.ask button:focus-visible,.tour button:focus-visible{outline:4px solid #8a3b2a;outline-offset:2px}
+.tour{outline:0}.lines{position:relative;max-height:330px;overflow:auto}.tour p{padding:4px 12px;margin:0 0 4px;border-left:4px solid transparent}
+.tour p.now{border-color:#1f6b3a;background:#efe2c0}.tour .tour-b{margin:14px 0 10px}
+@media (min-width:761px){.scene{padding-top:120px}}
+@media (max-width:760px){.ask,.ask.small{position:relative;left:auto;right:auto;bottom:auto;max-width:340px;margin:0 auto 18px}.lines{max-height:46vh}}
+@media (prefers-reduced-motion:no-preference){.ask{animation:askin .35s ease-out}@keyframes askin{from{opacity:0;transform:translateY(8px)}}}
