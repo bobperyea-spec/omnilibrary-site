@@ -6,10 +6,12 @@
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://omnilibrary.world%{REQUEST_URI} [R=301,L]
 </IfModule>
-# Keep Omni Library out of search engines, even if someone links to it.
-<IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow, noarchive"
-</IfModule>
+# Search engines are welcome (Dec 28, 2026). Only the "closed" page and the contact file stay out.
+<FilesMatch "^(closed\.html|contact\.txt)$">
+  <IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  </IfModule>
+</FilesMatch>
 AddType application/json .json
 # Always check for a newer front page, so updates show up right away.
 <FilesMatch "^index\.(html|json)$">
