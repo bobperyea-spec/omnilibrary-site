@@ -6,7 +6,7 @@
 // ---- settings ----
 const AMAZON_TAG = '';            // Affiliate tag, for example 'bnbperyea-20'. Leave blank for none.
 const DATA = 'data/';
-const VER = '?v=33';                 // raise this number after every rebuild so browsers fetch the new shelves
+const VER = '?v=34';                 // raise this number after every rebuild so browsers fetch the new shelves
 const ROW_EST = 62;               // average spine width used to guess the height of shelves not drawn yet
 
 const $ = (s, r = document) => r.querySelector(s);

@@ -17,12 +17,16 @@ html.hall-open #hall{display:block;position:fixed;inset:0;z-index:30;overflow:au
 .hall-links button:hover,.hall-links .how:hover{background:#38533f}
 /* wide screens: one picture that fills the window */
 .hall-view.wide{height:100dvh;min-height:560px;overflow:hidden}
-.wide .hall-scene{position:absolute;inset:0}
+.wide .hall-scene{position:absolute;inset:0 0 var(--foot,64px)}
 .wide .hall-scene svg{width:100%;height:100%}
 .wide .hall-top{position:absolute;z-index:2;left:0;right:0;top:1.6vh;text-align:center;pointer-events:none}
-.wide .hall-top h1{font-size:clamp(30px,6vh,60px)}
+.wide .hall-top h1{font-size:clamp(28px,6vh,60px)}
+@media (max-height:760px){.wide .hall-top{top:4px}.wide .hall-top h1{font-size:5.2vh}.wide .hall-top p{margin-top:0;font-size:16px}}
+@media (max-height:620px){.wide .hall-top p{display:none}.wide .hall-top h1{font-size:36px;margin-top:6px}}
 .wide .hall-desk{position:absolute;z-index:2;transform:translateX(-50%)}
-.wide .hall-links{position:absolute;z-index:2;left:0;right:0;bottom:6px}
+.wide .hall-links{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(#5c3417,#2b180b);border-top:4px solid #c79d4d}
+.wide.front .hall-links [data-hall=new],.wide.front .hall-links [data-hall=free]{display:none} /* the two bookcases in the picture already open these */
+@media (min-width:561px) and (max-width:1360px){.hr-nav{padding-right:112px}}   /* keeps clear of the sound button */
 /* phones and tall tablets: a tower of rooms */
 .hall-view.tall{display:flex;flex-direction:column;padding:26px 0 0;background:linear-gradient(var(--sky1,#0f1c38),var(--sky2,#33425e) 130px,#1b2d23 290px,#2f4a3a)}
 .tall .hall-top{text-align:center;padding:0 16px}

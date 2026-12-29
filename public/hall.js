@@ -77,7 +77,10 @@ function drawTables(key) {
   const T = front && front.tables || [], t = T.find(x => x.key === key);
   if (t) {
     if (t.staff) { const g = el('div', 'nb-list wide'); t.books.forEach(b => g.append(noteBook(b, b.note || b.about, b.by))); page('t-' + key, t.name, t.note, g); }
-    else { const g = el('div', 'dt-top'); t.books.forEach(b => g.append(caseBook(b))); page('t-' + key, t.name, t.note, g); }
+    else { const g = el('div', 'dt-top'), picks = t.books.filter(b => b.by && b.note), parts = [g];   // a book somebody picked keeps their words beside it
+      t.books.forEach(b => { if (!picks.includes(b)) g.append(caseBook(b)); });
+      if (picks.length) { const n = el('div', 'nb-list wide'); n.style.marginBottom = '22px'; picks.forEach(b => n.append(noteBook(b, b.note, b.by))); parts.unshift(n); }
+      page('t-' + key, t.name, t.note, ...parts); }
     return;
   }
   const g = el('div', 'dt-list');
@@ -183,12 +186,13 @@ function wideFloor(svg, W, cx) {
   for (let i = -14; i <= 14; i++) sv('path', { d: `M${cx + i * 78} 762L${cx + i * 150} 900`, stroke: '#1f1007', 'stroke-width': 1.6, opacity: .6 }, svg);
   sv('ellipse', { cx, cy: 868, rx: W * .4, ry: 60, fill: '#6b2424' }, svg); sv('ellipse', { cx, cy: 868, rx: W * .4 - 16, ry: 50, fill: 'none', stroke: '#c79d4d', 'stroke-width': 3 }, svg);
 }
-// on a short window the desk stands a little higher, so its search box clears the buttons below
-function deskLift(vw, vh, W, H) { const k = Math.max(vw / W, vh / H), y0 = (vh - H * k) / 2; return Math.max(0, (y0 + 716 * k + (root.classList.contains('big') ? 126 : 112) - (vh - 58)) / k); }
+// on a short window the desk stands a little higher, so its search box stays in the picture
+let deskFit = 0;
+function deskLift(vw, vh, W, H) { const k = Math.max(vw / W, vh / H), y0 = (vh - H * k) / 2; return Math.max(0, (y0 + 716 * k + (deskFit = root.classList.contains('big') ? 126 : 112) - (vh - 6)) / k); }
 function desk(svg, W, cx, lift = 0) {
   // the desk
-  const dw = Math.min(590, W * .42), dk = sv('g', { transform: `translate(0 ${-lift})` }, svg);
-  sv('rect', { x: cx - dw / 2, y: 706, width: dw, height: 118 + lift, rx: 4, fill: 'url(#h-wood)', stroke: '#2b1609', 'stroke-width': 2 }, dk); sv('rect', { x: cx - dw / 2 - 14, y: 694, width: dw + 28, height: 15, rx: 4, fill: '#a4683a', stroke: '#2b1609' }, dk);
+  const dw = Math.min(590, W * .42), tall = Math.max(118 + lift, 10 + deskFit / Math.max(hall.clientWidth / W, (hall.clientHeight - $('.hall-links').offsetHeight) / 900)), dk = sv('g', { transform: `translate(0 ${-lift})` }, svg);
+  sv('rect', { x: cx - dw / 2, y: 706, width: dw, height: tall, rx: 4, fill: 'url(#h-wood)', stroke: '#2b1609', 'stroke-width': 2 }, dk); sv('rect', { x: cx - dw / 2 - 14, y: 694, width: dw + 28, height: 15, rx: 4, fill: '#a4683a', stroke: '#2b1609' }, dk);
   sv('circle', { cx: cx - dw / 2 + 40, cy: 668, r: 64, fill: 'url(#h-glow)' }, dk); sv('path', { d: `M${cx - dw / 2 + 40} 694v-26M${cx - dw / 2 + 24} 694h32`, stroke: '#c79d4d', 'stroke-width': 5 }, dk); sv('path', { d: `M${cx - dw / 2 + 8} 670q32 -26 64 0z`, fill: '#2f7a55', stroke: '#c79d4d' }, dk);
   [['#7b2d26', 58, 0], ['#1f3a5f', 50, 3], ['#e3c27a', 54, -2]].forEach(([c, w, o], i) => sv('rect', { x: cx + dw / 2 - 86 + o, y: 683 - i * 11, width: w, height: 11, rx: 1, fill: c, stroke: '#0005' }, dk));
   return dw;
@@ -317,10 +321,11 @@ let last = '';
 function draw(force) {
   if (!ready || !root.classList.contains('hall-open')) return;
   const w = hall.clientWidth, h = hall.clientHeight, wide = w >= 1000 && w / h > 1.2 && h >= 560 && !(root.classList.contains('big') && h < 640);
-  const key = [w, h, wide, wing].join(); if (!force && key === last) return; last = key;
-  view.classList.toggle('wide', wide); view.classList.toggle('tall', !wide); deskForm.style.cssText = '';
-  view.classList.toggle('front', !wing); view.classList.toggle('wing', !!wing);
-  if (wing) wide ? drawWide(w, h) : drawTall(); else wide ? drawFrontWide(w, h) : drawFrontTall();
+  view.classList.toggle('wide', wide); view.classList.toggle('tall', !wide); view.classList.toggle('front', !wing); view.classList.toggle('wing', !!wing);
+  const foot = wide ? $('.hall-links').offsetHeight : 0, room = h - foot;   // the buttons have a strip of their own, so the picture stops above them
+  const key = [w, h, wide, wing, foot].join(); if (!force && key === last) return; last = key;
+  view.style.setProperty('--foot', foot + 'px'); deskForm.style.cssText = '';
+  if (wing) wide ? drawWide(w, room) : drawTall(); else wide ? drawFrontWide(w, room) : drawFrontTall();
 }
 
 // ---- going into a room ----
